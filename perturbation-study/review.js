@@ -7,9 +7,9 @@
 // nvrd/affordance-test/code/model_probing/perturbation_recognition.py) and its last recognised level.
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
-const FOLDERS = ["deform", "add", "remove", "style", "texture"];
+const FOLDERS = ["deform", "add", "remove", "texture"];
 const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal",
-                style: "style degradation", texture: "texture shift" };
+                texture: "texture shift" };
 const STORE = "perturbation-review-v1";
 
 function load() {
