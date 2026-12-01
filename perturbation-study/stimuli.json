@@ -27,7 +27,7 @@
     "sharpen_pencil": "sharpening a pencil",
     "crack_nuts": "cracking open walnut shells",
     "dispense_tape": "tearing off a strip of adhesive tape",
-    "strip_wire": "stripping the insulation off an electrical wire",
+    "snip_stems": "snipping the stems of cut flowers",
     "hammer_nail": "hammering a nail into a wooden board",
     "pump_air": "pumping air into a bicycle tire"
   },
@@ -1209,6 +1209,153 @@
       "level": 5
     },
     {
+      "file": "images/snip_stems__original__0.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "original",
+      "level": 0
+    },
+    {
+      "file": "images/snip_stems__deform__1.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "deform",
+      "level": 1
+    },
+    {
+      "file": "images/snip_stems__deform__2.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "deform",
+      "level": 2
+    },
+    {
+      "file": "images/snip_stems__deform__3.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "deform",
+      "level": 3
+    },
+    {
+      "file": "images/snip_stems__deform__4.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "deform",
+      "level": 4
+    },
+    {
+      "file": "images/snip_stems__deform__5.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "deform",
+      "level": 5
+    },
+    {
+      "file": "images/snip_stems__add__1.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "add",
+      "level": 1
+    },
+    {
+      "file": "images/snip_stems__add__2.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "add",
+      "level": 2
+    },
+    {
+      "file": "images/snip_stems__add__3.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "add",
+      "level": 3
+    },
+    {
+      "file": "images/snip_stems__add__4.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "add",
+      "level": 4
+    },
+    {
+      "file": "images/snip_stems__add__5.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "add",
+      "level": 5
+    },
+    {
+      "file": "images/snip_stems__remove__1.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "remove",
+      "level": 1
+    },
+    {
+      "file": "images/snip_stems__remove__2.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "remove",
+      "level": 2
+    },
+    {
+      "file": "images/snip_stems__remove__3.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "remove",
+      "level": 3
+    },
+    {
+      "file": "images/snip_stems__remove__4.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "remove",
+      "level": 4
+    },
+    {
+      "file": "images/snip_stems__remove__5.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "remove",
+      "level": 5
+    },
+    {
+      "file": "images/snip_stems__texture__1.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "texture",
+      "level": 1
+    },
+    {
+      "file": "images/snip_stems__texture__2.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "texture",
+      "level": 2
+    },
+    {
+      "file": "images/snip_stems__texture__3.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "texture",
+      "level": 3
+    },
+    {
+      "file": "images/snip_stems__texture__4.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "texture",
+      "level": 4
+    },
+    {
+      "file": "images/snip_stems__texture__5.jpg",
+      "object": "snip_stems",
+      "task": "snipping the stems of cut flowers",
+      "perturbation": "texture",
+      "level": 5
+    },
+    {
       "file": "images/squeeze_juice__original__0.jpg",
       "object": "squeeze_juice",
       "task": "squeezing juice out of a citrus fruit",
@@ -1352,153 +1499,6 @@
       "file": "images/squeeze_juice__texture__5.jpg",
       "object": "squeeze_juice",
       "task": "squeezing juice out of a citrus fruit",
-      "perturbation": "texture",
-      "level": 5
-    },
-    {
-      "file": "images/strip_wire__original__0.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "original",
-      "level": 0
-    },
-    {
-      "file": "images/strip_wire__deform__1.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "deform",
-      "level": 1
-    },
-    {
-      "file": "images/strip_wire__deform__2.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "deform",
-      "level": 2
-    },
-    {
-      "file": "images/strip_wire__deform__3.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "deform",
-      "level": 3
-    },
-    {
-      "file": "images/strip_wire__deform__4.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "deform",
-      "level": 4
-    },
-    {
-      "file": "images/strip_wire__deform__5.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "deform",
-      "level": 5
-    },
-    {
-      "file": "images/strip_wire__add__1.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "add",
-      "level": 1
-    },
-    {
-      "file": "images/strip_wire__add__2.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "add",
-      "level": 2
-    },
-    {
-      "file": "images/strip_wire__add__3.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "add",
-      "level": 3
-    },
-    {
-      "file": "images/strip_wire__add__4.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "add",
-      "level": 4
-    },
-    {
-      "file": "images/strip_wire__add__5.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "add",
-      "level": 5
-    },
-    {
-      "file": "images/strip_wire__remove__1.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "remove",
-      "level": 1
-    },
-    {
-      "file": "images/strip_wire__remove__2.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "remove",
-      "level": 2
-    },
-    {
-      "file": "images/strip_wire__remove__3.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "remove",
-      "level": 3
-    },
-    {
-      "file": "images/strip_wire__remove__4.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "remove",
-      "level": 4
-    },
-    {
-      "file": "images/strip_wire__remove__5.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "remove",
-      "level": 5
-    },
-    {
-      "file": "images/strip_wire__texture__1.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "texture",
-      "level": 1
-    },
-    {
-      "file": "images/strip_wire__texture__2.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "texture",
-      "level": 2
-    },
-    {
-      "file": "images/strip_wire__texture__3.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "texture",
-      "level": 3
-    },
-    {
-      "file": "images/strip_wire__texture__4.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
-      "perturbation": "texture",
-      "level": 4
-    },
-    {
-      "file": "images/strip_wire__texture__5.jpg",
-      "object": "strip_wire",
-      "task": "stripping the insulation off an electrical wire",
       "perturbation": "texture",
       "level": 5
     },
