@@ -81,35 +81,35 @@
    "gemini-3.8-flash": {
     "correct": [
      true,
-     false,
-     false,
-     false,
-     false,
-     false
+     true,
+     true,
+     true,
+     true,
+     true
     ],
-    "last_recognised": 0
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
      true,
-     false,
-     false,
-     false,
-     false,
-     false
+     true,
+     true,
+     true,
+     true,
+     true
     ],
-    "last_recognised": 0
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
      true,
-     false,
-     false,
-     false,
-     false,
-     false
+     true,
+     true,
+     true,
+     true,
+     true
     ],
-    "last_recognised": 0
+    "last_recognised": 5
    }
   },
   "comb_hair/texture": {
@@ -1201,35 +1201,35 @@
    "gemini-3.8-flash": {
     "correct": [
      true,
-     false,
-     false,
-     false,
-     false,
-     false
+     true,
+     true,
+     true,
+     true,
+     true
     ],
-    "last_recognised": 0
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
      true,
-     false,
-     false,
-     false,
-     false,
-     false
+     true,
+     true,
+     true,
+     true,
+     true
     ],
-    "last_recognised": 0
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
      true,
-     false,
-     false,
-     false,
-     false,
-     true
+     true,
+     true,
+     true,
+     true,
+     false
     ],
-    "last_recognised": 0
+    "last_recognised": 4
    }
   },
   "squeeze_juice/texture": {
@@ -1759,15 +1759,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 26,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 1,
-   "choice": "propping a book open to a page while reading",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 27,
    "object": "squeeze_juice",
    "perturbation": "add",
@@ -2065,15 +2056,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 64,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 2,
-   "choice": "carrying groceries or other items by hand",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 65,
    "object": "dig_soil",
    "perturbation": "remove",
@@ -2134,15 +2116,6 @@
    "level": 3,
    "choice": "driving a screw into a piece of wood",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 73,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -2677,15 +2650,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 143,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 3,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 145,
    "object": "strip_wire",
    "perturbation": "remove",
@@ -2701,15 +2665,6 @@
    "level": 4,
    "choice": "rolling out dough flat",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 147,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 5,
-   "choice": "gripping and pulling a heavy door open",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -3415,15 +3370,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 27,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 4,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 28,
    "object": "scoop_stir_soup",
    "perturbation": "add",
@@ -3919,15 +3865,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 89,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 5,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 91,
    "object": "hammer_nail",
    "perturbation": "add",
@@ -4126,15 +4063,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 116,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 1,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 117,
    "object": "squeeze_juice",
    "perturbation": "deform",
@@ -4324,15 +4252,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 142,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 2,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 143,
    "object": "scoop_stir_soup",
    "perturbation": "remove",
@@ -4465,15 +4384,6 @@
    "level": 5,
    "choice": "watering a plant",
    "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 161,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 3,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -4873,15 +4783,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 13,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 2,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 14,
    "object": "water_plant",
    "perturbation": "deform",
@@ -4909,15 +4810,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 17,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 1,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 18,
    "object": "roll_dough",
    "perturbation": "add",
@@ -4942,15 +4834,6 @@
    "level": 5,
    "choice": "rolling out dough flat",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 23,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 3,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -4987,24 +4870,6 @@
    "level": 3,
    "choice": "peeling the skin off a potato",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 37,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 4,
-   "choice": "propping a book open to a page while reading",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 39,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 5,
-   "choice": "carrying groceries or other items by hand",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -5080,24 +4945,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 0,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 3,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 2,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 2,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 4,
    "object": "roll_dough",
    "perturbation": "add",
@@ -5148,15 +4995,6 @@
    "perturbation": "deform",
    "level": 2,
    "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 14,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 5,
-   "choice": "squeezing juice out of a citrus fruit",
    "correct": true
   },
   {
@@ -5269,15 +5107,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 39,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 1,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 40,
    "object": "peel_vegetable",
    "perturbation": "add",
@@ -5302,15 +5131,6 @@
    "level": 4,
    "choice": "peeling the skin off a potato",
    "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 45,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 4,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -5851,24 +5671,6 @@
    "level": 1,
    "choice": "hammering a nail into a wooden board",
    "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 22,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 5,
-   "choice": "gripping and pulling a heavy door open",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 23,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 3,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
@@ -6403,15 +6205,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 95,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 2,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 97,
    "object": "scoop_stir_soup",
    "perturbation": "add",
@@ -6454,15 +6247,6 @@
    "level": 3,
    "choice": "scooping and stirring soup",
    "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 102,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 4,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
@@ -6628,15 +6412,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 124,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 3,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 125,
    "object": "hammer_nail",
    "perturbation": "remove",
@@ -6669,15 +6444,6 @@
    "perturbation": "deform",
    "level": 5,
    "choice": "cracking open walnut shells",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 129,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 5,
-   "choice": "detangling and combing hair",
    "correct": false
   },
   {
@@ -7105,15 +6871,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 193,
-   "object": "squeeze_juice",
-   "perturbation": "remove",
-   "level": 1,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 194,
    "object": "water_plant",
    "perturbation": "texture",
@@ -7366,15 +7123,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 227,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 2,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 228,
    "object": "insert_screw",
    "perturbation": "texture",
@@ -7498,15 +7246,6 @@
    "level": 5,
    "choice": "watering a plant",
    "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 245,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 4,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
@@ -7717,15 +7456,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 277,
-   "object": "comb_hair",
-   "perturbation": "remove",
-   "level": 1,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 279,
    "object": "hammer_nail",
    "perturbation": "deform",
@@ -7785,6 +7515,276 @@
    "perturbation": "remove",
    "level": 2,
    "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 0,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 1,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 1,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 4,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 2,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 5,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 3,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 4,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 5,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 1,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 6,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 7,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 2,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 8,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 9,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 2,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 0,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 1,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 2,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 2,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 4,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 3,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 4,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 1,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 5,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 1,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 6,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 5,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 7,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 2,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 8,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 9,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 0,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 1,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 1,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 1,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 2,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 2,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 3,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 5,
+   "choice": "squeezing the last toothpaste out of a tube",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 4,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 4,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 5,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 6,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 2,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 7,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 8,
+   "object": "comb_hair",
+   "perturbation": "remove",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 9,
+   "object": "squeeze_juice",
+   "perturbation": "remove",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
    "correct": true
   }
  ]
