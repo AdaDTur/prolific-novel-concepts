@@ -9,7 +9,7 @@
 // "perturbation" tab). Link: adjudicate.html?ID=<name or initials>
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
-const FOLDERS = ["deform", "add", "remove", "texture"];
+const FOLDERS = ["deform", "add", "remove"];  // texture shift hidden for now (user, 2026-12-02)
 const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal", texture: "texture shift" };
 const MODEL_NAMES = { "gemini-3.8-flash": "Gemini 3.8 Flash", "claude-sonnet-5.5": "Claude Sonnet 5.5",
                       "glm-5v-turbo": "GLM-5V Turbo" };

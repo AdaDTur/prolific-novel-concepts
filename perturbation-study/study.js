@@ -31,7 +31,7 @@ function shuffle(a) {
   const sequences = [];
   Object.keys(byObject).forEach(function (o) {
     const ob = byObject[o];
-    ["deform", "add", "remove", "texture"].forEach(function (p) {
+    ["deform", "add", "remove"].forEach(function (p) {  // texture shift hidden for now (2026-12-02)
       const files = LEVELS.map((k) => (k === 0 ? ob.files["original_0"] : ob.files[`${p}_${k}`]));
       if (files.every(Boolean)) sequences.push({ object: o, task: ob.task, perturbation: p, files: files });
     });

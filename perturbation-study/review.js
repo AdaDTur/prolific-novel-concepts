@@ -7,7 +7,7 @@
 // nvrd/affordance-test/code/model_probing/perturbation_recognition.py) and its last recognised level.
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
-const FOLDERS = ["deform", "add", "remove", "texture"];
+const FOLDERS = ["deform", "add", "remove"];  // texture shift hidden for now (user, 2026-12-02)
 const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal",
                 texture: "texture shift" };
 const STORE = "perturbation-review-v1";
@@ -21,6 +21,8 @@ function persist(state) {
 
 (async function () {
   const reviewer = new URLSearchParams(window.location.search).get("ID") || "reviewer";
+  const adj = document.getElementById("adjudicate-link");  // carry the reviewer's ID over to the adjudication page
+  if (adj) adj.href = "adjudicate.html?ID=" + encodeURIComponent(reviewer);
   const data = await fetch("stimuli.json").then((r) => r.json());
   // model recognition along each accepted sequence (nvrd/affordance-test/code/model_probing/perturbation_recognition.py)
   let recog = { sequences: {} };
