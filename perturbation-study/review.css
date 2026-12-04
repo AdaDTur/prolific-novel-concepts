@@ -77,3 +77,10 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 .lv.ok { background: #e3f1e5; color: var(--good); border: 1px solid #b9dcbe; }
 .lv.no { background: #fbe9e7; color: var(--bad); border: 1px solid #f1c3bd; text-decoration: line-through; }
 .recog-last { margin-left: 10px; }
+
+/* occlusion heatmap panel (occlusion.js) */
+.occl { display: inline-flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; padding: 10px; border: 1px solid var(--line);
+        border-radius: 8px; background: #fff; max-width: 280px; }
+.occl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
+.occl canvas { width: 260px; height: 260px; border-radius: 6px; }
+.occl-note { font-size: 0.78rem; color: var(--muted); }

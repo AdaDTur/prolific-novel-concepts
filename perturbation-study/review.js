@@ -28,6 +28,7 @@ function persist(state) {
   let recog = { sequences: {} };
   try { recog = await fetch("model_recognition.json").then((r) => (r.ok ? r.json() : recog)); } catch (e) {}
   const state = load();
+  const occl = window.OcclusionPanel ? await window.OcclusionPanel.load() : null;  // occlusion_maps.json
 
   // object -> {task, files: {"<pert>_<level>": file}}
   const byObject = {};
@@ -49,6 +50,12 @@ function persist(state) {
     h.className = "object-title";
     h.textContent = `${o} (${ob.task})`;
     list.appendChild(h);
+    if (occl) {  // where each model looks on the original (dropdown picks the model)
+      const ow = document.createElement("div");
+      ow.className = "occl-wrap";
+      ow.appendChild(window.OcclusionPanel.make(occl, o));
+      list.appendChild(ow);
+    }
     FOLDERS.forEach(function (p) {
       const key = `${o}/${p}`;
       const files = [ob.files["original_0"]].concat([1, 2, 3, 4, 5].map((k) => ob.files[`${p}_${k}`]));
@@ -155,7 +162,10 @@ function persist(state) {
     });
     document.querySelectorAll(".object-title").forEach(function (h) {
       let n = h.nextElementSibling, any = false;
-      while (n && n.classList.contains("card")) { if (n.style.display !== "none") any = true; n = n.nextElementSibling; }
+      while (n && (n.classList.contains("card") || n.classList.contains("occl-wrap"))) {
+        if (n.classList.contains("card") && n.style.display !== "none") any = true;
+        n = n.nextElementSibling;
+      }
       h.style.display = any ? "" : "none";
     });
   }

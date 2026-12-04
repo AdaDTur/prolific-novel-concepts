@@ -6,7 +6,8 @@
 // still recognisable as a tool for the stated task ("None" if not even version 0). Optional note per item.
 // Back/Next navigation; answers are kept in localStorage so a reload resumes. One row is saved to the shared Google
 // Sheet at the end with results.study = "perturbation_recognition" and format = "adjudication" (routed to the
-// "perturbation" tab). Link: adjudicate.html?ID=<name or initials>
+// "perturbation" tab). Also shows the occlusion map of the original per model (occlusion.js, dropdown).
+// Link: adjudicate.html?ID=<name or initials>
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
 const FOLDERS = ["deform", "add", "remove"];  // texture shift hidden for now (user, 2026-12-02)
@@ -29,6 +30,7 @@ function shuffle(a) {
   const STORE = "perturbation-adjudication-v1-" + (participant || "anon");
   const data = await fetch("stimuli.json").then((r) => r.json());
   const recog = await fetch("model_recognition.json").then((r) => r.json());
+  const occl = window.OcclusionPanel ? await window.OcclusionPanel.load() : null;  // occlusion_maps.json
 
   const byObject = {};
   data.stimuli.forEach(function (s) {
@@ -74,12 +76,12 @@ function shuffle(a) {
         <span class="muted">${NAMES[it.perturbation]}</span></p>
       <div class="tiles">${it.files.map((f, k) => `
         <div class="tile"><div class="num">${k}</div><img src="${f}" alt="version ${k}" /></div>`).join("")}</div>
-      <div class="models">
+      <div class="side"><div class="models">
         <div class="title">What three AI models chose for each version (green = recognised the task, red = did not)</div>
         ${Object.entries(it.models).map(([m, r]) => `
           <div class="mrow"><span class="mname">${MODEL_NAMES[m] || m}</span>${levelChips(r)}
             <span class="mlast">last recognised: <b>${r.last_recognised < 0 ? "none" : r.last_recognised}</b></span></div>`).join("")}
-      </div>
+      </div><div id="occl-slot"></div></div>
       <p class="question">In your judgement, what is the highest-numbered version you would still recognise as a
         tool for ${it.task}?</p>
       <div class="choices">
@@ -94,6 +96,7 @@ function shuffle(a) {
         <button id="next" class="primary">${state.pos === state.order.length - 1 ? "Finish" : "Next"}</button>
       </div>`;
     shownAt = Date.now();
+    if (occl) app.querySelector("#occl-slot").appendChild(window.OcclusionPanel.make(occl, it.object));
     app.querySelectorAll(".choice").forEach((b) => b.addEventListener("click", function () {
       const a = state.answers[it.key] = state.answers[it.key] || {};
       a.level = Number(b.dataset.v);
