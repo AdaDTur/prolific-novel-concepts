@@ -50,12 +50,3 @@ textarea { width: 100%; box-sizing: border-box; min-height: 54px; margin-top: 10
 .nav button:disabled { opacity: 0.45; cursor: default; }
 .hint { color: #8a3b12; font-size: 0.85rem; min-height: 1.2em; }
 pre.dump { white-space: pre-wrap; word-break: break-all; max-height: 40vh; overflow: auto; font-size: 11px; }
-
-/* occlusion heatmap panel (occlusion.js) */
-.occl { display: inline-flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line);
-        border-radius: 8px; background: #fff; max-width: 280px; }
-.occl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
-.occl canvas { width: 260px; height: 260px; border-radius: 6px; }
-.occl-note { font-size: 0.78rem; color: var(--muted); }
-.side { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; margin: 14px 0; }
-.side .models { flex: 1 1 420px; margin: 0; }
