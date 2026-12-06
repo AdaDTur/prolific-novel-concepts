@@ -7,6 +7,9 @@
 // Back/Next navigation; answers are kept in localStorage per ID so a reload resumes, and a finished ID is remembered. One row is saved to the shared Google
 // Sheet at the end with results.study = "perturbation_recognition" and format = "adjudication" (routed to the
 // "perturbation" tab). (Occlusion maps are on the review page only, user 2026-12-06.)
+// Partial snapshots (2026-12-06): every SNAPSHOT_EVERY newly answered items, and when the tab is hidden or closed with
+// unsent answers, a row with the answers so far is sent too (results.partial = true, group "adjudication-partial").
+// Take the final row per ID if there is one, otherwise its latest partial row.
 // Link: adjudicate.html?ID=<name or initials>
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
@@ -118,19 +121,43 @@ function shuffle(a) {
         document.getElementById("hint").textContent = "Please choose a version (or None) before continuing.";
         return;
       }
-      if (state.pos < state.order.length - 1) { state.pos++; persist(); render(); window.scrollTo(0, 0); }
-      else finish();
+      if (state.pos < state.order.length - 1) {
+        state.pos++; persist(); maybeSnapshot(false); render(); window.scrollTo(0, 0);
+      } else finish();
     });
   }
 
-  function finish() {
-    const trials = state.order.map((k, i) => {
+  function buildTrials(onlyAnswered) {
+    return state.order.map((k, i) => {
       const it = items[k], a = state.answers[k] || {};
       return { position: i + 1, object: it.object, task: it.task, perturbation: it.perturbation, disagree: it.disagree,
                disagreement: ["all agree", "one model disagrees", "all models disagree"][it.tier],
                last_recognisable: a.level, note: (a.note || "").trim(), rt_ms: a.rt_ms,
                model_last_recognised: Object.fromEntries(Object.entries(it.models).map(([m, r]) => [m, r.last_recognised])) };
-    });
+    }).filter((t) => !onlyAnswered || t.last_recognisable !== undefined);
+  }
+
+  const SNAPSHOT_EVERY = 3;
+  const nAnswered = () => state.order.filter((k) => (state.answers[k] || {}).level !== undefined).length;
+  function maybeSnapshot(force) {  // send the answers so far when enough are new (or force, e.g. tab hidden)
+    if (state.submitted) return;
+    const n = nAnswered(), sent = state.snapshot_n || 0;
+    if (n === sent || (!force && n - sent < SNAPSHOT_EVERY)) return;
+    const trials = buildTrials(true);
+    const results = { study: "perturbation_recognition", format: "adjudication", partial: true, n_answered: n,
+                      n_items: state.order.length, participant_id: participant, start_time: state.start,
+                      snapshot_time: new Date().toISOString(), trials };
+    state.snapshot_n = n;
+    persist();
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
+                       body: JSON.stringify({ participant: participant || "(no ID)", group: "adjudication-partial", results }) })
+      .catch(() => { state.snapshot_n = sent; persist(); });  // retry with the next snapshot
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") maybeSnapshot(true); });
+  window.addEventListener("pagehide", () => maybeSnapshot(true));
+
+  function finish() {
+    const trials = buildTrials(false);
     const results = { study: "perturbation_recognition", format: "adjudication", participant_id: participant,
                       start_time: state.start, end_time: new Date().toISOString(), trials };
     app.innerHTML = `<h2>Thank you!</h2><p id="status">Saving your answers… please keep this tab open.</p>`;

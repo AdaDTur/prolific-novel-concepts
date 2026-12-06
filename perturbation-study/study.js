@@ -6,6 +6,9 @@
 // One row per participant is saved to the shared Google Sheet web app with results.study =
 // "perturbation_recognition" (routed to the "perturbation" tab). Progress is saved in localStorage per ID
 // (2026-12-06): a reload resumes at the first unanswered set in the same order, and a finished ID is remembered.
+// Partial snapshots: every SNAPSHOT_EVERY new answers, and when the tab is hidden or closed with unsent answers, a row
+// with the answers so far is sent too (results.partial = true, group "perturbation-partial"). Take the final row per
+// ID if there is one, otherwise its latest partial row.
 // Link: index.html?ID=<name or initials>
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
@@ -77,6 +80,7 @@ function shuffle(a) {
         d.last_recognisable = d.response === LEVELS.length ? -1 : LEVELS[d.response];
         state.answers[keyOf(sq)] = { last_recognisable: d.last_recognisable, rt_ms: d.rt };
         persist();
+        maybeSnapshot(false);
       },
     });
   });
@@ -91,6 +95,26 @@ function shuffle(a) {
     choices: [],
     on_load: submit,
   });
+
+  const SNAPSHOT_EVERY = 3;
+  function maybeSnapshot(force) {  // send the answers so far when enough are new (or force, e.g. tab hidden)
+    if (state.submitted || submitted) return;
+    const n = Object.keys(state.answers).length, sent = state.snapshot_n || 0;
+    if (n === sent || (!force && n - sent < SNAPSHOT_EVERY)) return;
+    const trials = order.map((sq, i) => ({ position: i + 1, object: sq.object, task: sq.task, perturbation: sq.perturbation,
+      last_recognisable: (state.answers[keyOf(sq)] || {}).last_recognisable, rt_ms: (state.answers[keyOf(sq)] || {}).rt_ms }))
+      .filter((t) => t.last_recognisable !== undefined);
+    const results = { study: "perturbation_recognition", format: "threshold", partial: true, n_answered: n,
+                      n_items: order.length, participant_id: participant, start_time: state.start,
+                      snapshot_time: new Date().toISOString(), trials };
+    state.snapshot_n = n;
+    persist();
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
+                       body: JSON.stringify({ participant: participant || "(no ID)", group: "perturbation-partial", results }) })
+      .catch(() => { state.snapshot_n = sent; persist(); });  // retry with the next snapshot
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") maybeSnapshot(true); });
+  window.addEventListener("pagehide", () => maybeSnapshot(true));
 
   let submitted = false;
   function submit() {
