@@ -84,3 +84,17 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 .occl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; }
 .occl canvas { width: 260px; height: 260px; border-radius: 6px; }
 .occl-note { font-size: 0.78rem; color: var(--muted); }
+
+/* occlusion grid per sequence: versions 0-5 across, models + average down (occlusion.js makeGrid) */
+.occl-grid-wrap { margin: 4px 0 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.occl-grid-title { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.85rem; }
+.occl-grid { display: grid; grid-template-columns: 120px repeat(6, 1fr); gap: 6px; align-items: center; }
+.occl-colhead { text-align: center; font-weight: 700; font-size: 0.85rem; }
+.occl-rowhead { font-size: 0.82rem; font-weight: 600; }
+.occl-cell { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; }
+.occl-cell canvas { width: 100%; height: auto; aspect-ratio: 1 / 1; display: block; }
+.occl-cell.unrecognised canvas { opacity: 0.35; filter: grayscale(1); }
+.occl-cell.missing { min-height: 60px; }
+.occl-tag { position: absolute; left: 4px; bottom: 3px; font-size: 0.68rem; color: var(--muted); background: rgba(255,255,255,0.85);
+            padding: 0 3px; border-radius: 3px; }
+@media (max-width: 760px) { .occl-grid { grid-template-columns: 70px repeat(6, 1fr); } .occl-tag { display: none; } }

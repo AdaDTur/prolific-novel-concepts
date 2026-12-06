@@ -6,6 +6,7 @@
 // A dropdown picks the model (or the average of the models); with a perturbation given, a second dropdown picks the
 // version (0 = original, 1-5 = that perturbation's levels, from objects[id].levels["<pert>/<k>"]).
 // Usage: OcclusionPanel.load().then((maps) => el.appendChild(OcclusionPanel.make(maps, objectId, perturbation)))
+//        OcclusionPanel.makeGrid(maps, objectId, perturbation): every version x every model at once (review page)
 window.OcclusionPanel = (function () {
   const NAMES = { "gemini-3.8-flash": "Gemini 3.8 Flash", "claude-sonnet-5.5": "Claude Sonnet 5.5",
                   "glm-5v-turbo": "GLM-5V Turbo" };
@@ -113,5 +114,65 @@ window.OcclusionPanel = (function () {
     return wrap;
   }
 
-  return { load, make };
+  // Grid of all maps for one sequence: columns = versions 0-5, rows = each model + the average (2026-12-06).
+  // Cells render lazily when the grid scrolls into view (33 sequences x 24 maps on the review page).
+  function makeGrid(maps, objectId, perturbation) {
+    const wrap = document.createElement("div");
+    wrap.className = "occl-grid-wrap";
+    const obj = maps && maps.objects && maps.objects[objectId];
+    if (!obj) {
+      wrap.innerHTML = '<span class="occl-note">No occlusion maps for this object.</span>';
+      return wrap;
+    }
+    const keep = maps.method === "keep", rgb = keep ? [16, 150, 60] : [220, 38, 38];
+    const models = Object.keys(obj.models);
+    const entries = [obj].concat([1, 2, 3, 4, 5].map((k) => (obj.levels || {})[`${perturbation}/${k}`] || null));
+    const rows = models.concat([AVG]);
+    wrap.innerHTML = `
+      <div class="occl-grid-title"><b>Where the models look</b>
+        <span class="occl-note">${keep ? "Green = shown on its own (rest erased), this region was enough to recognise the object."
+          : "Red = hiding this region made the model lose the object."} Grey cell = the model did not recognise that
+          version as a whole.</span></div>
+      <div class="occl-grid">
+        <div></div>${entries.map((_, k) => `<div class="occl-colhead">${k}</div>`).join("")}
+        ${rows.map((m) => `<div class="occl-rowhead">${m === AVG ? "Average" : (NAMES[m] || m)}</div>` +
+          entries.map((e, k) => `<div class="occl-cell" data-m="${m}" data-k="${k}"><canvas width="140" height="140"></canvas>
+            <span class="occl-tag"></span></div>`).join("")).join("")}
+      </div>`;
+    function render() {
+      entries.forEach(function (e, k) {
+        const cells = wrap.querySelectorAll(`.occl-cell[data-k="${k}"]`);
+        if (!e) { cells.forEach((c) => { c.classList.add("missing"); c.querySelector(".occl-tag").textContent = "no data"; }); return; }
+        const img = new Image();
+        img.onload = function () {
+          cells.forEach(function (cell) {
+            const m = cell.dataset.m, canvas = cell.querySelector("canvas");
+            draw(canvas, img, grid(maps, e, m), rgb);
+            if (m !== AVG) {
+              const v = e.models[m];
+              if (!v.baseline_correct) {
+                cell.classList.add("unrecognised");
+                cell.querySelector(".occl-tag").textContent = "not recognised";
+              } else {
+                cell.querySelector(".occl-tag").textContent =
+                  `${v.masks.filter((x) => x.correct === keep).length}/${v.masks.length}`;
+              }
+            }
+          });
+        };
+        img.src = e.image;
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(function (es) {
+        if (es.some((x) => x.isIntersecting)) { io.disconnect(); render(); }
+      }, { rootMargin: "400px" });
+      io.observe(wrap);
+    } else {
+      render();
+    }
+    return wrap;
+  }
+
+  return { load, make, makeGrid };
 })();

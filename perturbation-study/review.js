@@ -98,7 +98,7 @@ function persist(state) {
           <div><textarea placeholder="What's wrong / what to change"></textarea>
             <div class="status"></div></div>
         </div>`;
-      if (occl) card.querySelector(".tiles").after(window.OcclusionPanel.make(occl, o, p));  // version + model dropdowns
+      if (occl) card.querySelector(".tiles").after(window.OcclusionPanel.makeGrid(occl, o, p));  // 6 versions x models
       list.appendChild(card);
       cards.push(card);
 
