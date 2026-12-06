@@ -4,7 +4,9 @@
 // They pick the highest-numbered version they would still recognise as a tool for that function, or "None"
 // if not even version 0 is. Trials come in a random order; the six images are always shown 0-5 in order.
 // One row per participant is saved to the shared Google Sheet web app with results.study =
-// "perturbation_recognition" (routed to the "perturbation" tab). Link: index.html?ID=<name or initials>
+// "perturbation_recognition" (routed to the "perturbation" tab). Progress is saved in localStorage per ID
+// (2026-12-06): a reload resumes at the first unanswered set in the same order, and a finished ID is remembered.
+// Link: index.html?ID=<name or initials>
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
 const LEVELS = [0, 1, 2, 3, 4, 5];
@@ -36,12 +38,29 @@ function shuffle(a) {
       if (files.every(Boolean)) sequences.push({ object: o, task: ob.task, perturbation: p, files: files });
     });
   });
-  const order = shuffle(sequences);
+  // saved progress for this ID: {order: [keys], answers: {key: {last_recognisable, rt_ms}}, start, submitted}
+  const STORE = "perturbation-threshold-v1-" + (participant || "anon");
+  const keyOf = (sq) => `${sq.object}/${sq.perturbation}`;
+  const byKey = Object.fromEntries(sequences.map((sq) => [keyOf(sq), sq]));
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(STORE)); } catch (e) { state = null; }
+  if (!state || !state.order || !state.order.every((k) => byKey[k])) {
+    state = { order: shuffle(sequences).map(keyOf), answers: {}, start: new Date().toISOString() };
+  }
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* blocked */ } };
+  persist();
+  if (state.submitted) {
+    document.body.innerHTML = `<div class="intro"><h2>Already finished</h2><p>The answers for ID
+      <b>${participant || "(no ID)"}</b> were already submitted from this browser. Thank you!</p></div>`;
+    return;
+  }
+  const order = state.order.map((k) => byKey[k]);
 
   const jsPsych = initJsPsych({});
   const timeline = [];
 
   order.forEach(function (sq, i) {
+    if (state.answers[keyOf(sq)]) return;  // answered before a reload
     const tiles = sq.files.map((f, k) => `
       <div class="tile"><div class="tile-num">${k}</div><img src="${f}" alt="version ${k}" /></div>`).join("");
     timeline.push({
@@ -56,6 +75,8 @@ function shuffle(a) {
       data: { object: sq.object, task: sq.task, perturbation: sq.perturbation, position: i + 1, is_item: true },
       on_finish: function (d) {
         d.last_recognisable = d.response === LEVELS.length ? -1 : LEVELS[d.response];
+        state.answers[keyOf(sq)] = { last_recognisable: d.last_recognisable, rt_ms: d.rt };
+        persist();
       },
     });
   });
@@ -75,15 +96,16 @@ function shuffle(a) {
   function submit() {
     if (submitted) return;
     submitted = true;
-    const trials = jsPsych.data.get().filter({ is_item: true }).values().map((t) => ({
-      position: t.position, object: t.object, task: t.task, perturbation: t.perturbation,
-      last_recognisable: t.last_recognisable, rt_ms: t.rt,
+    const trials = order.map((sq, i) => ({  // from the saved answers, so sets answered before a reload count too
+      position: i + 1, object: sq.object, task: sq.task, perturbation: sq.perturbation,
+      last_recognisable: (state.answers[keyOf(sq)] || {}).last_recognisable,
+      rt_ms: (state.answers[keyOf(sq)] || {}).rt_ms,
     }));
     const results = {
       study: "perturbation_recognition",
       format: "threshold",  // -1 = not even the original was recognisable
       participant_id: participant,
-      start_time: new Date(jsPsych.getStartTime()).toISOString(),
+      start_time: state.start,
       end_time: new Date().toISOString(),
       total_duration_ms: jsPsych.getTotalTime(),
       trials: trials,
@@ -98,6 +120,8 @@ function shuffle(a) {
     })
       .then(function () {
         if (status()) status().textContent = "Your answers are saved. You can close this tab.";
+        state.submitted = new Date().toISOString();
+        persist();
       })
       .catch(function () {
         if (status()) {

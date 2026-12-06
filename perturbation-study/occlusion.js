@@ -3,8 +3,9 @@
 //   method "keep": per cell, the share of show-only windows containing it (everything else erased) from which the
 //                  model still recognised the task. Green = this region is enough on its own.
 //   method "hide": per cell, the share of masks covering it that made the model lose the task. Red = needed.
-// A dropdown picks the model (or the average of the models).
-// Usage: OcclusionPanel.load().then((maps) => el.appendChild(OcclusionPanel.make(maps, objectId)))
+// A dropdown picks the model (or the average of the models); with a perturbation given, a second dropdown picks the
+// version (0 = original, 1-5 = that perturbation's levels, from objects[id].levels["<pert>/<k>"]).
+// Usage: OcclusionPanel.load().then((maps) => el.appendChild(OcclusionPanel.make(maps, objectId, perturbation)))
 window.OcclusionPanel = (function () {
   const NAMES = { "gemini-3.8-flash": "Gemini 3.8 Flash", "claude-sonnet-5.5": "Claude Sonnet 5.5",
                   "glm-5v-turbo": "GLM-5V Turbo" };
@@ -16,8 +17,8 @@ window.OcclusionPanel = (function () {
     return cache;
   }
 
-  function grid(maps, obj, model) {
-    const ms = obj.models;
+  function grid(maps, entry, model) {
+    const ms = entry.models;
     if (model !== AVG) return ms[model].importance;
     const keys = Object.keys(ms);
     return ms[keys[0]].importance.map((row, r) => row.map((_, c) =>
@@ -53,7 +54,7 @@ window.OcclusionPanel = (function () {
     ctx.drawImage(heat, 0, 0);
   }
 
-  function make(maps, objectId) {
+  function make(maps, objectId, perturbation) {
     const wrap = document.createElement("div");
     wrap.className = "occl";
     const obj = maps && maps.objects && maps.objects[objectId];
@@ -62,21 +63,27 @@ window.OcclusionPanel = (function () {
       return wrap;
     }
     const models = Object.keys(obj.models);
+    const levels = perturbation ? [1, 2, 3, 4, 5].filter((k) => obj.levels && obj.levels[`${perturbation}/${k}`]) : [];
+    const entryFor = (v) => (v === "0" ? obj : obj.levels[`${perturbation}/${v}`]);
     wrap.innerHTML = `
       <div class="occl-head">
         <b>Where the models look</b>
-        <select>${models.map((m) => `<option value="${m}">${NAMES[m] || m}</option>`).join("")}
+        <select class="occl-model">${models.map((m) => `<option value="${m}">${NAMES[m] || m}</option>`).join("")}
           <option value="${AVG}">Average of all models</option></select>
       </div>
+      ${levels.length ? `<div class="occl-head"><span>Version</span>
+        <select class="occl-level"><option value="0">0 (original)</option>
+          ${levels.map((k) => `<option value="${k}">${k}</option>`).join("")}</select></div>` : ""}
       <canvas width="260" height="260"></canvas>
       <div class="occl-note"></div>`;
-    const sel = wrap.querySelector("select"), canvas = wrap.querySelector("canvas"), note = wrap.querySelector(".occl-note");
+    const sel = wrap.querySelector(".occl-model"), lvl = wrap.querySelector(".occl-level");
+    const canvas = wrap.querySelector("canvas"), note = wrap.querySelector(".occl-note");
     const img = new Image();
-    img.src = obj.image;
+    let entry = obj;
     const keep = maps.method === "keep";
     function update() {
       const m = sel.value;
-      draw(canvas, img, grid(maps, obj, m), keep ? [16, 150, 60] : [220, 38, 38]);
+      draw(canvas, img, grid(maps, entry, m), keep ? [16, 150, 60] : [220, 38, 38]);
       const who = m === AVG ? "the models (averaged)" : (NAMES[m] || m);
       if (keep) {
         note.textContent = `Green = shown on its own (rest of the image erased), this region was enough for ${who} ` +
@@ -85,13 +92,24 @@ window.OcclusionPanel = (function () {
         note.textContent = `Red = hiding this region made ${who} lose the object.`;
       }
       if (m !== AVG) {
-        const v = obj.models[m], hit = v.masks.filter((x) => x.correct === keep).length;
-        note.textContent += keep ? ` (${hit} of ${v.masks.length} windows recognised` : ` (${hit} of ${v.masks.length} masked versions broke it`;
-        note.textContent += v.baseline_correct ? ")." : "; it did not recognise the full original either).";
+        const v = entry.models[m];
+        if (!v.baseline_correct && !v.masks.length) {
+          note.textContent += ` (${NAMES[m] || m} did not recognise this version as a whole, so no map.)`;
+        } else {
+          const hit = v.masks.filter((x) => x.correct === keep).length;
+          note.textContent += keep ? ` (${hit} of ${v.masks.length} windows recognised` : ` (${hit} of ${v.masks.length} masked versions broke it`;
+          note.textContent += v.baseline_correct ? ")." : "; it did not recognise the full image either).";
+        }
       }
+    }
+    function setEntry() {
+      entry = lvl ? entryFor(lvl.value) : obj;
+      img.src = entry.image;
     }
     img.onload = update;
     sel.addEventListener("change", update);
+    if (lvl) lvl.addEventListener("change", setEntry);
+    setEntry();
     return wrap;
   }
 

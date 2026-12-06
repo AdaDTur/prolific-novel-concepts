@@ -2,7 +2,8 @@
 // it shows versions 0-5 and lets the reviewer mark Good / Needs
 // regeneration, tick problem levels and add a note. Every change is saved as one row to the shared Google Sheet
 // web app with results.study = "perturbation_review" (routed to the "review" tab; latest row per sequence wins),
-// and mirrored in localStorage so the page reopens where you left off. Link: review.html?ID=<your initials>
+// and mirrored in localStorage per ID (2026-12-06), so the page reopens where that ID left off.
+// Link: review.html?ID=<your initials>
 // It also shows, per accepted sequence, which levels each model recognised (model_recognition.json, from
 // nvrd/affordance-test/code/model_probing/perturbation_recognition.py) and its last recognised level.
 const SHEET_URL =
@@ -10,10 +11,20 @@ const SHEET_URL =
 const FOLDERS = ["deform", "add", "remove"];  // texture shift hidden for now (user, 2026-12-02)
 const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal",
                 texture: "texture shift" };
-const STORE = "perturbation-review-v1";
+const OLD_STORE = "perturbation-review-v1";  // one shared slot before 2026-12-06
+const STORE_ID = new URLSearchParams(window.location.search).get("ID") || "reviewer";
+const STORE = "perturbation-review-v2-" + STORE_ID;
 
 function load() {
-  try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
+  try {
+    let s = localStorage.getItem(STORE);
+    if (!s && localStorage.getItem(OLD_STORE)) {  // first ID to open the page after the update adopts the old
+      s = localStorage.getItem(OLD_STORE);           // shared progress, once; other IDs then start empty
+      localStorage.setItem(STORE, s);
+      localStorage.removeItem(OLD_STORE);
+    }
+    return JSON.parse(s) || {};
+  } catch (e) { return {}; }
 }
 function persist(state) {
   try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* storage blocked: sheet still saves */ }
@@ -50,12 +61,7 @@ function persist(state) {
     h.className = "object-title";
     h.textContent = `${o} (${ob.task})`;
     list.appendChild(h);
-    if (occl) {  // where each model looks on the original (dropdown picks the model)
-      const ow = document.createElement("div");
-      ow.className = "occl-wrap";
-      ow.appendChild(window.OcclusionPanel.make(occl, o));
-      list.appendChild(ow);
-    }
+
     FOLDERS.forEach(function (p) {
       const key = `${o}/${p}`;
       const files = [ob.files["original_0"]].concat([1, 2, 3, 4, 5].map((k) => ob.files[`${p}_${k}`]));
@@ -92,6 +98,7 @@ function persist(state) {
           <div><textarea placeholder="What's wrong / what to change"></textarea>
             <div class="status"></div></div>
         </div>`;
+      if (occl) card.querySelector(".tiles").after(window.OcclusionPanel.make(occl, o, p));  // version + model dropdowns
       list.appendChild(card);
       cards.push(card);
 

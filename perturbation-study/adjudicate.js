@@ -4,7 +4,7 @@
 // their last recognised level (model_recognition.json, from
 // nvrd/affordance-test/code/model_probing/perturbation_recognition.py), and decides which version is the last one
 // still recognisable as a tool for the stated task ("None" if not even version 0). Optional note per item.
-// Back/Next navigation; answers are kept in localStorage so a reload resumes. One row is saved to the shared Google
+// Back/Next navigation; answers are kept in localStorage per ID so a reload resumes, and a finished ID is remembered. One row is saved to the shared Google
 // Sheet at the end with results.study = "perturbation_recognition" and format = "adjudication" (routed to the
 // "perturbation" tab). Also shows the occlusion map of the original per model (occlusion.js, dropdown).
 // Link: adjudicate.html?ID=<name or initials>
@@ -62,6 +62,11 @@ function shuffle(a) {
   }
   const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) { /* blocked */ } };
   const app = document.getElementById("app");
+  if (state.submitted) {  // this ID already finished in this browser: don't start a second submission
+    app.innerHTML = `<h2>Already finished</h2><p>The answers for ID <b>${participant || "(no ID)"}</b> were already
+      submitted from this browser on ${new Date(state.submitted).toLocaleString()}. Thank you!</p>`;
+    return;
+  }
   let shownAt = Date.now();
 
   function render() {
@@ -96,7 +101,7 @@ function shuffle(a) {
         <button id="next" class="primary">${state.pos === state.order.length - 1 ? "Finish" : "Next"}</button>
       </div>`;
     shownAt = Date.now();
-    if (occl) app.querySelector("#occl-slot").appendChild(window.OcclusionPanel.make(occl, it.object));
+    if (occl) app.querySelector("#occl-slot").appendChild(window.OcclusionPanel.make(occl, it.object, it.perturbation));
     app.querySelectorAll(".choice").forEach((b) => b.addEventListener("click", function () {
       const a = state.answers[it.key] = state.answers[it.key] || {};
       a.level = Number(b.dataset.v);
@@ -135,7 +140,8 @@ function shuffle(a) {
                        body: JSON.stringify({ participant: participant || "(no ID)", group: "adjudication", results }) })
       .then(() => {
         document.getElementById("status").textContent = "Your answers are saved. You can close this tab.";
-        try { localStorage.removeItem(STORE); } catch (e) { /* blocked */ }
+        state.submitted = new Date().toISOString();
+        persist();
       })
       .catch(() => {
         document.getElementById("status").textContent =
