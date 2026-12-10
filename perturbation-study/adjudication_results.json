@@ -1,0 +1,226 @@
+{
+ "source": "perturbation adjudication (adjudicate.html), 3 raters; majority vote of the last recognisable level, median where all three differ; part addition and texture excluded (2026-12-10)",
+ "n_raters": 3,
+ "sequences": {
+  "comb_hair/deform": {
+   "votes": [
+    1,
+    5,
+    1
+   ],
+   "final": 1,
+   "majority": true,
+   "unanimous": false
+  },
+  "cut_food/deform": {
+   "votes": [
+    2,
+    2,
+    1
+   ],
+   "final": 2,
+   "majority": true,
+   "unanimous": false
+  },
+  "cut_food/remove": {
+   "votes": [
+    3,
+    1,
+    3
+   ],
+   "final": 3,
+   "majority": true,
+   "unanimous": false
+  },
+  "dig_soil/deform": {
+   "votes": [
+    1,
+    5,
+    1
+   ],
+   "final": 1,
+   "majority": true,
+   "unanimous": false
+  },
+  "dig_soil/remove": {
+   "votes": [
+    0,
+    2,
+    2
+   ],
+   "final": 2,
+   "majority": true,
+   "unanimous": false
+  },
+  "hammer_nail/deform": {
+   "votes": [
+    5,
+    5,
+    3
+   ],
+   "final": 5,
+   "majority": true,
+   "unanimous": false
+  },
+  "hammer_nail/remove": {
+   "votes": [
+    2,
+    2,
+    2
+   ],
+   "final": 2,
+   "majority": true,
+   "unanimous": true
+  },
+  "insert_screw/deform": {
+   "votes": [
+    2,
+    5,
+    2
+   ],
+   "final": 2,
+   "majority": true,
+   "unanimous": false
+  },
+  "peel_vegetable/deform": {
+   "votes": [
+    1,
+    5,
+    5
+   ],
+   "final": 5,
+   "majority": true,
+   "unanimous": false
+  },
+  "peel_vegetable/remove": {
+   "votes": [
+    2,
+    3,
+    2
+   ],
+   "final": 2,
+   "majority": true,
+   "unanimous": false
+  },
+  "roll_dough/deform": {
+   "votes": [
+    1,
+    1,
+    5
+   ],
+   "final": 1,
+   "majority": true,
+   "unanimous": false
+  },
+  "roll_dough/remove": {
+   "votes": [
+    1,
+    2,
+    1
+   ],
+   "final": 1,
+   "majority": true,
+   "unanimous": false
+  },
+  "scoop_stir_soup/remove": {
+   "votes": [
+    1,
+    2,
+    1
+   ],
+   "final": 1,
+   "majority": true,
+   "unanimous": false
+  },
+  "snip_stems/deform": {
+   "votes": [
+    5,
+    5,
+    5
+   ],
+   "final": 5,
+   "majority": true,
+   "unanimous": true
+  },
+  "squeeze_juice/deform": {
+   "votes": [
+    1,
+    2,
+    2
+   ],
+   "final": 2,
+   "majority": true,
+   "unanimous": false
+  },
+  "squeeze_juice/remove": {
+   "votes": [
+    2,
+    5,
+    5
+   ],
+   "final": 5,
+   "majority": true,
+   "unanimous": false
+  },
+  "water_plant/remove": {
+   "votes": [
+    1,
+    1,
+    1
+   ],
+   "final": 1,
+   "majority": true,
+   "unanimous": true
+  },
+  "comb_hair/remove": {
+   "votes": [
+    3,
+    2,
+    4
+   ],
+   "final": 3,
+   "majority": false,
+   "unanimous": false
+  },
+  "insert_screw/remove": {
+   "votes": [
+    1,
+    2,
+    5
+   ],
+   "final": 2,
+   "majority": false,
+   "unanimous": false
+  },
+  "scoop_stir_soup/deform": {
+   "votes": [
+    3,
+    5,
+    1
+   ],
+   "final": 3,
+   "majority": false,
+   "unanimous": false
+  },
+  "snip_stems/remove": {
+   "votes": [
+    1,
+    2,
+    3
+   ],
+   "final": 2,
+   "majority": false,
+   "unanimous": false
+  },
+  "water_plant/deform": {
+   "votes": [
+    4,
+    5,
+    2
+   ],
+   "final": 4,
+   "majority": false,
+   "unanimous": false
+  }
+ }
+}

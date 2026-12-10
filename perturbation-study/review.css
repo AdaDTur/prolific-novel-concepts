@@ -98,3 +98,15 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 .occl-tag { position: absolute; left: 4px; bottom: 3px; font-size: 0.68rem; color: var(--muted); background: rgba(255,255,255,0.85);
             padding: 0 3px; border-radius: 3px; }
 @media (max-width: 760px) { .occl-grid { grid-template-columns: 70px repeat(6, 1fr); } .occl-tag { display: none; } }
+
+/* selected-sequences view (2026-12-10): final level, adjudicator votes, no-majority marking */
+.final { font-size: 0.95rem; }
+.final .how { color: var(--muted); font-size: 0.85rem; }
+.tag-nomaj { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem;
+             background: #fdf0e6; color: #8a3b12; border: 1px solid #f3cfb5; font-weight: 600; }
+.card.nomajority { border-left: 5px solid #e8892e; }
+.votes { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+.votes .vote { margin-right: 14px; }
+.tile.final { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.tile.final .num { color: var(--accent); }
+.tile.past img { opacity: 0.35; }

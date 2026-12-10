@@ -10,19 +10,18 @@
 </head>
 <body>
   <header>
-    <h1>Perturbation review</h1>
-    <p class="sub">Mark each sequence <b>Good</b> or <b>Needs regeneration</b>, tick the problem levels and add a note.
-      Every change saves to the <code>review</code> tab of the response sheet (latest save per sequence wins).</p>
+    <h1>Perturbation review: selected sequences</h1>
+    <p class="sub">Shape deformation and part removal only. For each sequence, the <b>final level</b> is the last version
+      still recognisable as a tool for its task: the majority vote of the adjudicators, or the <b>median</b> where all of
+      them chose differently (marked <span class="tag-nomaj">no majority</span>). Versions after the final level are faded.</p>
     <div class="toolbar">
       <label>Show
         <select id="filter">
-          <option value="all">all sequences</option>
-          <option value="unreviewed">only ones I haven't reviewed</option>
-          <option value="regen">only ones I marked for regeneration</option>
+          <option value="all">all selected sequences</option>
+          <option value="nomajority">only those with no majority</option>
         </select>
       </label>
       <span id="counts"></span>
-      <a id="adjudicate-link" href="adjudicate.html">Open the adjudication page &rarr;</a>
     </div>
   </header>
   <main id="list"></main>
