@@ -1,93 +1,135 @@
-// Perturbation review page, selected sequences (2026-12-10; replaces the Good / Needs-regeneration review). Shows the
-// shape-deformation and part-removal sequences (part addition and texture excluded) with their FINAL level: the
-// majority vote of the adjudicators' last recognisable level, or the median where all of them chose differently
-// (marked "no majority"). Data: adjudication_results.json (anonymised votes; built from the adjudication rows in the
-// "perturbation" tab of the response sheet). Each card also shows the models' per-level recognition
-// (model_recognition.json) and the occlusion grid (occlusion.js, occlusion_maps.json).
-// Link: review.html
-const FOLDERS = ["deform", "remove"];
-const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal", texture: "texture shift" };
+// Perturbation review page, 3D meshes (2026-12-10; replaces the selected-sequences view). For each object, its
+// shape-deformation and part-removal sequences, versions 0-5, each shown as a render of its 3D mesh
+// (meshes/<id>__<original|deform|remove>__<k>.glb, listed in meshes.json; Hunyuan3D-2 shape only, from
+// nvrd/embodied/batch_shapes.py). Tile renders are made in the browser, lazily per card. Clicking a tile opens that
+// mesh in the floating 3D window (three.js OrbitControls: drag to rotate, scroll to zoom, right-drag to pan).
+// No model judgments or human ratings on this page.  Link: review.html
+const PERTS = ["deform", "remove"];
+const NAMES = { deform: "shape deformation", remove: "part removal" };
+const MESH_COLOR = 0x8f96a3;
 
 (async function () {
   const data = await fetch("stimuli.json").then((r) => r.json());
-  const adj = await fetch("adjudication_results.json").then((r) => r.json());
-  let recog = { sequences: {} };
-  try { recog = await fetch("model_recognition.json").then((r) => (r.ok ? r.json() : recog)); } catch (e) {}
-  const occl = window.OcclusionPanel ? await window.OcclusionPanel.load() : null;
+  let available = [];
+  try { available = await fetch("meshes.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
+  const have = new Set(available);
+  const meshUrl = (name) => `meshes/${name}.glb`;
+  const loader = new THREE.GLTFLoader();
+  const cache = {};
+  function loadMesh(name) {  // -> Promise<THREE.Object3D>, grey material, centred, unit size
+    if (!cache[name]) {
+      cache[name] = new Promise((res, rej) => loader.load(meshUrl(name), (g) => {
+        const obj = g.scene;
+        obj.traverse((n) => {
+          if (!n.isMesh) return;
+          n.geometry.computeVertexNormals();  // the exported meshes carry no normals (lighting renders them black)
+          n.material = new THREE.MeshStandardMaterial({ color: MESH_COLOR, roughness: 0.6, metalness: 0.05,
+                                                       side: THREE.DoubleSide });
+        });
+        const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3());
+        obj.position.sub(box.getCenter(new THREE.Vector3()));
+        const wrap = new THREE.Group();
+        wrap.add(obj);
+        wrap.scale.setScalar(1 / Math.max(size.x, size.y, size.z));
+        res(wrap);
+      }, undefined, rej));
+    }
+    return cache[name];
+  }
+  function lights(scene) {
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 0.65));
+    const d = new THREE.DirectionalLight(0xffffff, 0.9);
+    d.position.set(1.5, 2, 2.5);
+    scene.add(d);
+  }
 
+  // ---- tile renders: one offscreen renderer, renders queued one at a time
+  const thumbR = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  thumbR.setSize(220, 220);
+  thumbR.setClearColor(0xffffff, 1);
+  const thumbCam = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  thumbCam.position.set(1.1, 0.7, 1.9);
+  thumbCam.lookAt(0, 0, 0);
+  let queue = Promise.resolve();
+  function renderThumb(name, img) {
+    queue = queue.then(() => loadMesh(name).then((obj) => {
+      const scene = new THREE.Scene();
+      lights(scene);
+      scene.add(obj);
+      thumbR.render(scene, thumbCam);
+      img.src = thumbR.domElement.toDataURL("image/png");
+      scene.remove(obj);
+    }).catch(() => { img.alt = "load failed"; }));
+  }
+
+  // ---- floating viewer
+  const host = document.getElementById("viewer-canvas");
+  const vr = new THREE.WebGLRenderer({ antialias: true });
+  vr.setPixelRatio(window.devicePixelRatio || 1);
+  vr.setClearColor(0xffffff, 1);
+  host.appendChild(vr.domElement);
+  const vScene = new THREE.Scene();
+  lights(vScene);
+  const vCam = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  const controls = new THREE.OrbitControls(vCam, vr.domElement);
+  controls.enableDamping = true;
+  function resetView() { vCam.position.set(1.1, 0.7, 1.9); controls.target.set(0, 0, 0); controls.update(); }
+  resetView();
+  function size() { const w = host.clientWidth; vr.setSize(w, w); vCam.aspect = 1; vCam.updateProjectionMatrix(); }
+  size();
+  window.addEventListener("resize", size);
+  (function loop() { requestAnimationFrame(loop); controls.update(); vr.render(vScene, vCam); })();
+  let current = null;
+  document.getElementById("viewer-reset").onclick = resetView;
+  function open(name, title) {
+    document.getElementById("viewer-title").textContent = title + " (loading…)";
+    loadMesh(name).then((obj) => {
+      if (current) vScene.remove(current);
+      current = obj.clone();
+      vScene.add(current);
+      resetView();
+      document.getElementById("viewer-title").textContent = title;
+    }).catch(() => (document.getElementById("viewer-title").textContent = title + ": failed to load"));
+  }
+
+  // ---- cards
   const byObject = {};
-  data.stimuli.forEach(function (s) {
-    (byObject[s.object] = byObject[s.object] || { task: s.task, files: {} }).files[`${s.perturbation}_${s.level}`] = s.file;
-  });
-
+  data.stimuli.forEach((s) => { (byObject[s.object] = byObject[s.object] || { task: s.task }); });
   const list = document.getElementById("list");
-  const zoom = document.createElement("div");
-  zoom.id = "zoom";
-  zoom.innerHTML = "<img alt='zoomed' />";
-  zoom.onclick = () => (zoom.style.display = "none");
-  document.body.appendChild(zoom);
-
-  const cards = [];
+  let nTiles = 0, nReady = 0;
   Object.keys(byObject).sort().forEach(function (o) {
-    const ob = byObject[o];
-    const seqs = FOLDERS.filter((p) => adj.sequences[`${o}/${p}`]);
-    if (!seqs.length) return;
     const h = document.createElement("h2");
     h.className = "object-title";
-    h.textContent = `${o} (${ob.task})`;
+    h.textContent = `${o} (${byObject[o].task})`;
     list.appendChild(h);
-
-    seqs.forEach(function (p) {
-      const key = `${o}/${p}`, a = adj.sequences[key];
-      const files = [ob.files["original_0"]].concat([1, 2, 3, 4, 5].map((k) => ob.files[`${p}_${k}`]));
-      if (!files.every(Boolean)) return;
-      const rs = recog.sequences[key];
-      const recogHtml = rs ? `
-        <div class="recog"><span class="recog-title">Model recognition (task picked from ${recog.bank_size} options;
-          last recognised = highest level with 0..k all correct)</span>
-          ${Object.entries(rs).map(([m, r]) => `
-            <div class="recog-row"><span class="recog-model">${m}</span>
-              ${r.correct.map((c, k) => `<span class="lv ${c ? "ok" : "no"}" title="level ${k}: ${c ? "correct" : "wrong"}">${k}</span>`).join("")}
-              <span class="recog-last">last recognised: <b>${r.last_recognised < 0 ? "none" : r.last_recognised}</b></span></div>`).join("")}
-        </div>` : "";
-      const finalTxt = a.final < 0 ? "none (not even 0)" : a.final;
-      const how = a.unanimous ? "all raters agree" : a.majority ? `majority (${a.votes.filter((v) => v === a.final).length} of ${a.votes.length})`
-        : "median";
+    PERTS.forEach(function (p) {
+      const names = [0, 1, 2, 3, 4, 5].map((k) => (k === 0 ? `${o}__original__0` : `${o}__${p}__${k}`));
       const card = document.createElement("section");
-      card.className = "card" + (a.majority ? "" : " nomajority");
-      card.dataset.key = key;
-      card.dataset.majority = a.majority ? "1" : "0";
-      card.innerHTML = `
-        <div class="card-head">
-          <span class="name">${o} · ${NAMES[p]}</span>
-          <span class="final">Final level: <b>${finalTxt}</b> <span class="how">(${how})</span>
-            ${a.majority ? "" : '<span class="tag-nomaj">no majority</span>'}</span>
-        </div>
-        <div class="votes">Adjudicators: ${a.votes.map((v, i) => `<span class="vote">Rater ${i + 1}: <b>${v < 0 ? "none" : v}</b></span>`).join("")}</div>
-        <div class="tiles">${files.map((f, k) => `
-          <div class="tile ${k === a.final ? "final" : ""} ${k > a.final ? "past" : ""}"><div class="num">${k}${k === a.final ? " · final" : ""}</div>
-            <img src="${f}" alt="version ${k}" /></div>`).join("")}
-        </div>${recogHtml}`;
-      if (occl) card.querySelector(".tiles").after(window.OcclusionPanel.makeGrid(occl, o, p));
+      card.className = "card";
+      card.innerHTML = `<div class="card-head"><span class="name">${o} · ${NAMES[p]}</span></div>
+        <div class="tiles">${names.map((n, k) => `
+          <div class="tile ${have.has(n) ? "has-mesh" : "pending"}" data-name="${n}" data-k="${k}">
+            <div class="num">${k}</div>${have.has(n) ? `<img alt="version ${k} mesh" />` : '<div class="pending-note">mesh pending</div>'}</div>`).join("")}
+        </div>`;
       list.appendChild(card);
-      cards.push(card);
-      card.querySelectorAll(".tiles img").forEach((im) => (im.onclick = () => {
-        zoom.querySelector("img").src = im.src;
-        zoom.style.display = "flex";
-      }));
+      card.querySelectorAll(".tile.has-mesh").forEach((t) => {
+        t.onclick = () => {
+          document.querySelectorAll(".tile.selected").forEach((x) => x.classList.remove("selected"));
+          t.classList.add("selected");
+          open(t.dataset.name, `${o} · ${NAMES[p]} · version ${t.dataset.k}`);
+        };
+      });
+      nTiles += 6;
+      nReady += names.filter((n) => have.has(n)).length;
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((x) => x.isIntersecting)) return;
+        io.disconnect();
+        card.querySelectorAll(".tile.has-mesh").forEach((t) => renderThumb(t.dataset.name, t.querySelector("img")));
+      }, { rootMargin: "300px" });
+      io.observe(card);
     });
   });
-
-  const nomaj = cards.filter((c) => c.dataset.majority === "0").length;
-  document.getElementById("counts").textContent =
-    `${cards.length} sequences · ${cards.length - nomaj} with a majority · ${nomaj} without (median shown) · ${adj.n_raters} adjudicators`;
-  const filter = document.getElementById("filter");
-  filter.addEventListener("change", function () {
-    cards.forEach((c) => (c.style.display = filter.value === "all" || c.dataset.majority === "0" ? "" : "none"));
-    document.querySelectorAll(".object-title").forEach(function (h) {
-      let n = h.nextElementSibling, any = false;
-      while (n && n.classList.contains("card")) { if (n.style.display !== "none") any = true; n = n.nextElementSibling; }
-      h.style.display = any ? "" : "none";
-    });
-  });
+  const unique = new Set([...document.querySelectorAll(".tile")].map((t) => t.dataset.name));
+  const ready = [...unique].filter((n) => have.has(n)).length;
+  document.getElementById("counts").textContent = `${ready} of ${unique.size} meshes generated so far`;
 })();

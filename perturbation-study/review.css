@@ -110,3 +110,21 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 .tile.final { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
 .tile.final .num { color: var(--accent); }
 .tile.past img { opacity: 0.35; }
+
+/* 3D mesh view (2026-12-10): mesh tiles + floating orbit viewer */
+.tile.has-mesh { cursor: pointer; }
+.tile.has-mesh:hover { border-color: var(--accent); }
+.tile.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.tile img { cursor: inherit; }
+.tile.pending { color: var(--muted); }
+.pending-note { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+#viewer { position: fixed; right: 16px; bottom: 16px; width: 340px; background: #fff; border: 1px solid var(--line);
+          border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); padding: 8px; z-index: 4; }
+.viewer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; margin-bottom: 6px; }
+.viewer-head button { font: inherit; font-size: 0.8rem; padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+#viewer-canvas { width: 100%; border-radius: 6px; overflow: hidden; touch-action: none; }
+#viewer-canvas canvas { display: block; cursor: grab; }
+#viewer-canvas canvas:active { cursor: grabbing; }
+.viewer-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+main { padding-bottom: 380px; }
+@media (max-width: 760px) { #viewer { width: calc(100vw - 32px); } }

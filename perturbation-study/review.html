@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Perturbation Review</title>
   <link href="review.css" rel="stylesheet" type="text/css" />
-  <script src="occlusion.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="review.js" defer></script>
 </head>
 <body>
   <header>
-    <h1>Perturbation review: selected sequences</h1>
-    <p class="sub">Shape deformation and part removal only. For each sequence, the <b>final level</b> is the last version
-      still recognisable as a tool for its task: the majority vote of the adjudicators, or the <b>median</b> where all of
-      them chose differently (marked <span class="tag-nomaj">no majority</span>). Versions after the final level are faded.</p>
-    <div class="toolbar">
-      <label>Show
-        <select id="filter">
-          <option value="all">all selected sequences</option>
-          <option value="nomajority">only those with no majority</option>
-        </select>
-      </label>
-      <span id="counts"></span>
-    </div>
+    <h1>Perturbation review: 3D meshes</h1>
+    <p class="sub">Shape deformation and part removal, versions 0 (original) to 5, each reconstructed as a 3D mesh
+      (Hunyuan3D-2, shape only, untextured). Click a version to open it in the 3D window; drag to rotate, scroll to
+      zoom, right-drag to pan.</p>
+    <div class="toolbar"><span id="counts"></span></div>
   </header>
   <main id="list"></main>
+  <aside id="viewer">
+    <div class="viewer-head"><span id="viewer-title">Click a version to view it in 3D</span>
+      <button id="viewer-reset" title="Reset the view">Reset</button></div>
+    <div id="viewer-canvas"></div>
+    <div class="viewer-hint">Drag to rotate · scroll to zoom · right-drag to pan</div>
+  </aside>
 </body>
 </html>
