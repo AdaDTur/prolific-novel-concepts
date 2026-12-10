@@ -1,5 +1,6 @@
 // Perturbation review page, 3D meshes (2026-12-10; replaces the selected-sequences view). For each object, its
-// shape-deformation and part-removal sequences, versions 0-5, each shown as a render of its 3D mesh
+// shape-deformation and part-removal sequences, each shown by its SELECTED version only (the final level from
+// adjudication_results.json; the ratings themselves are not shown), as a render of its 3D mesh
 // (meshes/<id>__<original|deform|remove>__<k>.glb, listed in meshes.json; Hunyuan3D-2 shape only, from
 // nvrd/embodied/batch_shapes.py). Tile renders are made in the browser, lazily per card. Clicking a tile opens that
 // mesh in the floating 3D window (three.js OrbitControls: drag to rotate, scroll to zoom, right-drag to pan).
@@ -10,6 +11,7 @@ const MESH_COLOR = 0x8f96a3;
 
 (async function () {
   const data = await fetch("stimuli.json").then((r) => r.json());
+  const adj = await fetch("adjudication_results.json").then((r) => r.json());  // which version is selected
   let available = [];
   try { available = await fetch("meshes.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
   const have = new Set(available);
@@ -103,13 +105,16 @@ const MESH_COLOR = 0x8f96a3;
     h.textContent = `${o} (${byObject[o].task})`;
     list.appendChild(h);
     PERTS.forEach(function (p) {
-      const names = [0, 1, 2, 3, 4, 5].map((k) => (k === 0 ? `${o}__original__0` : `${o}__${p}__${k}`));
+      const sel = adj.sequences[`${o}/${p}`];
+      if (!sel) return;
+      const ks = [Math.max(0, sel.final)];  // the selected version only
+      const names = ks.map((k) => (k === 0 ? `${o}__original__0` : `${o}__${p}__${k}`));
       const card = document.createElement("section");
       card.className = "card";
       card.innerHTML = `<div class="card-head"><span class="name">${o} · ${NAMES[p]}</span></div>
-        <div class="tiles">${names.map((n, k) => `
-          <div class="tile ${have.has(n) ? "has-mesh" : "pending"}" data-name="${n}" data-k="${k}">
-            <div class="num">${k}</div>${have.has(n) ? `<img alt="version ${k} mesh" />` : '<div class="pending-note">mesh pending</div>'}</div>`).join("")}
+        <div class="tiles single">${names.map((n, i) => `
+          <div class="tile ${have.has(n) ? "has-mesh" : "pending"}" data-name="${n}" data-k="${ks[i]}">
+            <div class="num">version ${ks[i]}</div>${have.has(n) ? `<img alt="version ${ks[i]} mesh" />` : '<div class="pending-note">mesh pending</div>'}</div>`).join("")}
         </div>`;
       list.appendChild(card);
       card.querySelectorAll(".tile.has-mesh").forEach((t) => {
@@ -119,7 +124,7 @@ const MESH_COLOR = 0x8f96a3;
           open(t.dataset.name, `${o} · ${NAMES[p]} · version ${t.dataset.k}`);
         };
       });
-      nTiles += 6;
+      nTiles += names.length;
       nReady += names.filter((n) => have.has(n)).length;
       const io = new IntersectionObserver((es) => {
         if (!es.some((x) => x.isIntersecting)) return;

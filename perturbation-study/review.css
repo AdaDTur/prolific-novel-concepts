@@ -128,3 +128,4 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 .viewer-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
 main { padding-bottom: 380px; }
 @media (max-width: 760px) { #viewer { width: calc(100vw - 32px); } }
+.tiles.single { grid-template-columns: minmax(180px, 260px); }
