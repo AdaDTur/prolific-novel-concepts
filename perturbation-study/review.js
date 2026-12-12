@@ -25,8 +25,10 @@ const MESH_COLOR = 0x8f96a3;
         obj.traverse((n) => {
           if (!n.isMesh) return;
           n.geometry.computeVertexNormals();  // the exported meshes carry no normals (lighting renders them black)
-          n.material = new THREE.MeshStandardMaterial({ color: MESH_COLOR, roughness: 0.6, metalness: 0.05,
-                                                       side: THREE.DoubleSide });
+          const tex = n.material && n.material.map;  // textured meshes (Hunyuan3D-Paint) keep their colours
+          n.material = tex ? new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, metalness: 0.0, side: THREE.DoubleSide })
+            : new THREE.MeshStandardMaterial({ color: MESH_COLOR, roughness: 0.6, metalness: 0.05, side: THREE.DoubleSide });
+          if (tex) tex.encoding = THREE.sRGBEncoding;
         });
         const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3());
         obj.position.sub(box.getCenter(new THREE.Vector3()));
@@ -48,6 +50,7 @@ const MESH_COLOR = 0x8f96a3;
   // ---- tile renders: one offscreen renderer, renders queued one at a time
   const thumbR = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   thumbR.setSize(220, 220);
+  thumbR.outputEncoding = THREE.sRGBEncoding;
   thumbR.setClearColor(0xffffff, 1);
   const thumbCam = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
   thumbCam.position.set(1.1, 0.7, 1.9);
@@ -67,6 +70,7 @@ const MESH_COLOR = 0x8f96a3;
   // ---- floating viewer
   const host = document.getElementById("viewer-canvas");
   const vr = new THREE.WebGLRenderer({ antialias: true });
+  vr.outputEncoding = THREE.sRGBEncoding;
   vr.setPixelRatio(window.devicePixelRatio || 1);
   vr.setClearColor(0xffffff, 1);
   host.appendChild(vr.domElement);
