@@ -102,6 +102,37 @@ const MESH_COLOR = 0x8f96a3;
   const byObject = {};
   data.stimuli.forEach((s) => { (byObject[s.object] = byObject[s.object] || { task: s.task }); });
   const list = document.getElementById("list");
+
+  // ---- part addition preview (2026-12-14): objects regenerated with the open prompt "Add a new functional part to
+  // this object." (add_preview.json), shown as images 0-5 at the top; click to enlarge
+  let addPreview = [];
+  try { addPreview = await fetch("add_preview.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
+  const files = {};
+  data.stimuli.forEach((s) => { files[`${s.object}/${s.perturbation}/${s.level}`] = s.file; });
+  if (addPreview.length) {
+    const zoom = document.createElement("div");
+    zoom.id = "zoom";
+    zoom.innerHTML = "<img alt='zoomed' />";
+    zoom.onclick = () => (zoom.style.display = "none");
+    document.body.appendChild(zoom);
+    const h = document.createElement("h2");
+    h.className = "object-title";
+    h.textContent = 'Part addition (open prompt: "Add a new functional part to this object.")';
+    list.appendChild(h);
+    addPreview.forEach(function (o) {
+      const imgs = [files[`${o}/original/0`]].concat([1, 2, 3, 4, 5].map((k) => files[`${o}/add/${k}`]));
+      if (!imgs.every(Boolean)) return;
+      const card = document.createElement("section");
+      card.className = "card";
+      card.innerHTML = `<div class="card-head"><span class="name">${o} · part addition</span></div>
+        <div class="tiles">${imgs.map((f, k) => `<div class="tile"><div class="num">${k}</div><img src="${f}" alt="version ${k}" /></div>`).join("")}</div>`;
+      card.querySelectorAll("img").forEach((im) => (im.onclick = () => {
+        zoom.querySelector("img").src = im.src;
+        zoom.style.display = "flex";
+      }));
+      list.appendChild(card);
+    });
+  }
   let nTiles = 0, nReady = 0;
   Object.keys(byObject).sort().forEach(function (o) {
     const h = document.createElement("h2");
@@ -138,7 +169,7 @@ const MESH_COLOR = 0x8f96a3;
       io.observe(card);
     });
   });
-  const unique = new Set([...document.querySelectorAll(".tile")].map((t) => t.dataset.name));
+  const unique = new Set([...document.querySelectorAll(".tile[data-name]")].map((t) => t.dataset.name));
   const ready = [...unique].filter((n) => have.has(n)).length;
   document.getElementById("counts").textContent = `${ready} of ${unique.size} meshes generated so far`;
 })();
