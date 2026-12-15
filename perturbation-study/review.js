@@ -1,6 +1,7 @@
 // Perturbation review page, 3D meshes (2026-12-10; replaces the selected-sequences view). For each object, its
 // shape-deformation and part-removal sequences, each shown by its SELECTED version only (the final level from
-// adjudication_results.json; the ratings themselves are not shown), as a render of its 3D mesh
+// adjudication_results.json; the ratings themselves are not shown), as a render of its 3D mesh; each object also
+// gets a card with its original (novel) and canonical (standard) meshes
 // (meshes/<id>__<original|deform|remove>__<k>.glb, listed in meshes.json; Hunyuan3D-2 shape only, from
 // nvrd/embodied/batch_shapes.py). Tile renders are made in the browser, lazily per card. Clicking a tile opens that
 // mesh in the floating 3D window (three.js OrbitControls: drag to rotate, scroll to zoom, right-drag to pan).
@@ -139,6 +140,29 @@ const MESH_COLOR = 0x8f96a3;
     h.className = "object-title";
     h.textContent = `${o} (${byObject[o].task})`;
     list.appendChild(h);
+    // the novel original and its canonical (vanilla) counterpart, side by side (2026-12-15)
+    const base = [[`${o}__original__0`, "original (novel)"], [`${o}__canonical__0`, "canonical (standard)"]];
+    const bcard = document.createElement("section");
+    bcard.className = "card";
+    bcard.innerHTML = `<div class="card-head"><span class="name">${o} · original and canonical</span></div>
+      <div class="tiles pair">${base.map(([n, label]) => `
+        <div class="tile ${have.has(n) ? "has-mesh" : "pending"}" data-name="${n}" data-label="${label}">
+          <div class="num">${label}</div>${have.has(n) ? `<img alt="${label} mesh" />` : '<div class="pending-note">mesh pending</div>'}</div>`).join("")}
+      </div>`;
+    list.appendChild(bcard);
+    bcard.querySelectorAll(".tile.has-mesh").forEach((t) => {
+      t.onclick = () => {
+        document.querySelectorAll(".tile.selected").forEach((x) => x.classList.remove("selected"));
+        t.classList.add("selected");
+        open(t.dataset.name, `${o} · ${t.dataset.label}`);
+      };
+    });
+    const bio = new IntersectionObserver((es) => {
+      if (!es.some((x) => x.isIntersecting)) return;
+      bio.disconnect();
+      bcard.querySelectorAll(".tile.has-mesh").forEach((t) => renderThumb(t.dataset.name, t.querySelector("img")));
+    }, { rootMargin: "300px" });
+    bio.observe(bcard);
     PERTS.forEach(function (p) {
       const sel = adj.sequences[`${o}/${p}`];
       if (!sel) return;
