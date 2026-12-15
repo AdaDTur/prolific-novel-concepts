@@ -13,33 +13,33 @@
      true,
      true,
      true,
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
-    "last_recognised": 2
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
      true,
      true,
      true,
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
-    "last_recognised": 2
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
      true,
      true,
-     true,
-     true,
      false,
-     false
+     true,
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 1
    }
   },
   "comb_hair/deform": {
@@ -155,9 +155,9 @@
      true,
      true,
      true,
-     false
+     true
     ],
-    "last_recognised": 4
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
@@ -166,9 +166,9 @@
      true,
      true,
      true,
-     false
+     true
     ],
-    "last_recognised": 4
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
@@ -177,9 +177,9 @@
      true,
      true,
      true,
-     false
+     true
     ],
-    "last_recognised": 4
+    "last_recognised": 5
    }
   },
   "cut_food/deform": {
@@ -305,21 +305,21 @@
      true,
      true,
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
      true,
      true,
      true,
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
-    "last_recognised": 2
+    "last_recognised": 5
    }
   },
   "dig_soil/deform": {
@@ -574,10 +574,10 @@
      true,
      true,
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
@@ -585,10 +585,10 @@
      true,
      true,
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
@@ -596,10 +596,10 @@
      true,
      true,
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 5
    }
   },
   "insert_screw/deform": {
@@ -735,11 +735,11 @@
      true,
      true,
      true,
-     true,
-     true,
-     true
+     false,
+     false,
+     false
     ],
-    "last_recognised": 5
+    "last_recognised": 2
    }
   },
   "peel_vegetable/deform": {
@@ -851,13 +851,13 @@
    "gemini-3.8-flash": {
     "correct": [
      true,
-     true,
-     true,
      false,
      false,
-     true
+     false,
+     false,
+     false
     ],
-    "last_recognised": 2
+    "last_recognised": 0
    },
    "claude-sonnet-5.5": {
     "correct": [
@@ -865,19 +865,19 @@
      true,
      true,
      true,
-     true,
-     true
+     false,
+     false
     ],
-    "last_recognised": 5
+    "last_recognised": 3
    },
    "glm-5v-turbo": {
     "correct": [
      true,
      false,
-     true,
-     true,
      false,
-     true
+     false,
+     false,
+     false
     ],
     "last_recognised": 0
    }
@@ -994,7 +994,7 @@
      true,
      false,
      false,
-     true,
+     false,
      false
     ],
     "last_recognised": 1
@@ -1004,22 +1004,22 @@
      true,
      true,
      true,
-     true,
-     true,
-     false
-    ],
-    "last_recognised": 4
-   },
-   "glm-5v-turbo": {
-    "correct": [
-     true,
-     true,
-     true,
      false,
      false,
      false
     ],
     "last_recognised": 2
+   },
+   "glm-5v-turbo": {
+    "correct": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "last_recognised": 0
    }
   },
   "scoop_stir_soup/deform": {
@@ -1153,13 +1153,13 @@
    "glm-5v-turbo": {
     "correct": [
      true,
-     false,
      true,
-     false,
+     true,
+     true,
      true,
      true
     ],
-    "last_recognised": 0
+    "last_recognised": 5
    }
   },
   "snip_stems/deform": {
@@ -1275,31 +1275,31 @@
      true,
      true,
      true,
-     false
+     true
     ],
-    "last_recognised": 4
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
      true,
      true,
      true,
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
-    "last_recognised": 2
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
      true,
      true,
      true,
-     false,
-     false,
-     false
+     true,
+     true,
+     true
     ],
-    "last_recognised": 2
+    "last_recognised": 5
    }
   },
   "squeeze_juice/deform": {
@@ -1558,15 +1558,6 @@
    "level": 3,
    "choice": "peeling the skin off a potato",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 2,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "carrying groceries or other items by hand",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -2020,15 +2011,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 64,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 65,
    "object": "snip_stems",
    "perturbation": "deform",
@@ -2061,24 +2043,6 @@
    "perturbation": "texture",
    "level": 4,
    "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 70,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 71,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "rolling out dough flat",
    "correct": true
   },
   {
@@ -2151,15 +2115,6 @@
    "perturbation": "deform",
    "level": 4,
    "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 83,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "peeling the skin off a potato",
    "correct": true
   },
   {
@@ -2443,15 +2398,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 123,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "watering a plant",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 125,
    "object": "squeeze_juice",
    "perturbation": "remove",
@@ -2494,15 +2440,6 @@
    "level": 1,
    "choice": "rolling out dough flat",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 131,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -2569,29 +2506,11 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 139,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "scooping and stirring soup",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 140,
    "object": "peel_vegetable",
    "perturbation": "deform",
    "level": 5,
    "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 141,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "rolling out dough flat",
    "correct": true
   },
   {
@@ -2668,15 +2587,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 150,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 151,
    "object": "hammer_nail",
    "perturbation": "remove",
@@ -2701,15 +2611,6 @@
    "level": 2,
    "choice": "watering a plant",
    "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 156,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "watering a plant",
-   "correct": false
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -2947,15 +2848,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 187,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 189,
    "object": "snip_stems",
    "perturbation": "deform",
@@ -3015,24 +2907,6 @@
    "perturbation": "texture",
    "level": 2,
    "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 198,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 199,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "peeling the skin off a potato",
    "correct": true
   },
   {
@@ -3253,15 +3127,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 229,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "scooping and stirring soup",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 230,
    "object": "squeeze_juice",
    "perturbation": "original",
@@ -3367,15 +3232,6 @@
    "level": 3,
    "choice": "driving a screw into a piece of wood",
    "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 13,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
@@ -3505,15 +3361,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 32,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 34,
    "object": "squeeze_juice",
    "perturbation": "deform",
@@ -3537,15 +3384,6 @@
    "perturbation": "texture",
    "level": 3,
    "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 37,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "scooping and stirring soup",
    "correct": true
   },
   {
@@ -3613,15 +3451,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 47,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 48,
    "object": "insert_screw",
    "perturbation": "remove",
@@ -3663,15 +3492,6 @@
    "perturbation": "texture",
    "level": 3,
    "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 55,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "scooping and stirring soup",
    "correct": true
   },
   {
@@ -3744,15 +3564,6 @@
    "perturbation": "texture",
    "level": 1,
    "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 66,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "peeling the skin off a potato",
    "correct": true
   },
   {
@@ -4153,15 +3964,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 116,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 117,
    "object": "snip_stems",
    "perturbation": "remove",
@@ -4207,15 +4009,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 123,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "scooping and stirring soup",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 124,
    "object": "scoop_stir_soup",
    "perturbation": "deform",
@@ -4257,15 +4050,6 @@
    "perturbation": "remove",
    "level": 2,
    "choice": "driving a screw into a piece of wood",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 131,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "peeling the skin off a potato",
    "correct": true
   },
   {
@@ -4365,15 +4149,6 @@
    "perturbation": "remove",
    "level": 2,
    "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 145,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "scooping and stirring soup",
    "correct": true
   },
   {
@@ -4621,15 +4396,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 182,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 184,
    "object": "peel_vegetable",
    "perturbation": "deform",
@@ -4747,15 +4513,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 199,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 200,
    "object": "insert_screw",
    "perturbation": "texture",
@@ -4792,30 +4549,12 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 204,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 205,
    "object": "roll_dough",
    "perturbation": "texture",
    "level": 3,
    "choice": "rolling out dough flat",
    "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 206,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
@@ -4950,15 +4689,6 @@
    "perturbation": "deform",
    "level": 3,
    "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 226,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "rolling out dough flat",
    "correct": true
   },
   {
@@ -5341,15 +5071,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 46,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 47,
    "object": "insert_screw",
    "perturbation": "deform",
@@ -5365,15 +5086,6 @@
    "level": 1,
    "choice": "rolling out dough flat",
    "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 49,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "pouring liquid into a narrow-necked bottle without spilling",
-   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -5440,15 +5152,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 61,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 62,
    "object": "dig_soil",
    "perturbation": "deform",
@@ -5485,30 +5188,12 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 66,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 67,
    "object": "hammer_nail",
    "perturbation": "texture",
    "level": 2,
    "choice": "hammering a nail into a wooden board",
    "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 68,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -5535,15 +5220,6 @@
    "perturbation": "texture",
    "level": 3,
    "choice": "driving a screw into a piece of wood",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 72,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "scooping and stirring soup",
    "correct": true
   },
   {
@@ -5581,15 +5257,6 @@
    "level": 3,
    "choice": "scooping and stirring soup",
    "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 78,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -5881,15 +5548,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 122,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 123,
    "object": "hammer_nail",
    "perturbation": "texture",
@@ -5922,15 +5580,6 @@
    "perturbation": "deform",
    "level": 4,
    "choice": "detangling and combing hair",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 128,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "scooping and stirring soup",
    "correct": true
   },
   {
@@ -6079,15 +5728,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 149,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "peeling the skin off a potato",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 150,
    "object": "roll_dough",
    "perturbation": "remove",
@@ -6175,15 +5815,6 @@
    "level": 4,
    "choice": "squeezing juice out of a citrus fruit",
    "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 161,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -6322,15 +5953,6 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 180,
-   "object": "roll_dough",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "rolling out dough flat",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 181,
    "object": "peel_vegetable",
    "perturbation": "remove",
@@ -6345,15 +5967,6 @@
    "perturbation": "remove",
    "level": 2,
    "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 183,
-   "object": "scoop_stir_soup",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "supporting a human or item",
    "correct": false
   },
   {
@@ -6444,15 +6057,6 @@
    "perturbation": "remove",
    "level": 2,
    "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 195,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "peeling the skin off a potato",
    "correct": true
   },
   {
@@ -6553,15 +6157,6 @@
    "level": 2,
    "choice": "supporting a human or item",
    "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 208,
-   "object": "peel_vegetable",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "peeling the skin off a potato",
-   "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
@@ -6709,57 +6304,12 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 0,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "propping a book open to a page while reading",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 1,
    "object": "hammer_nail",
    "perturbation": "add",
    "level": 4,
    "choice": "watering a plant",
    "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 2,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 3,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "propping a book open to a page while reading",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 4,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "detangling and combing hair",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 5,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "detangling and combing hair",
-   "correct": true
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -6787,42 +6337,6 @@
    "level": 5,
    "choice": "watering a plant",
    "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 9,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 10,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 11,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 12,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
-   "correct": true
   },
   {
    "model": "google/gemini-3.8-flash",
@@ -6834,78 +6348,6 @@
    "correct": true
   },
   {
-   "model": "google/gemini-3.8-flash",
-   "position": 14,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 0,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "detangling and combing hair",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 1,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 2,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 3,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 4,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 5,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 6,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "detangling and combing hair",
-   "correct": true
-  },
-  {
    "model": "anthropic/claude-sonnet-5.5",
    "position": 7,
    "object": "hammer_nail",
@@ -6934,15 +6376,6 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 10,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
    "position": 11,
    "object": "hammer_nail",
    "perturbation": "add",
@@ -6957,24 +6390,6 @@
    "perturbation": "add",
    "level": 1,
    "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 13,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 14,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "watering a plant",
    "correct": true
   },
   {
@@ -7006,92 +6421,11 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 3,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 4,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 5,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
    "position": 6,
    "object": "hammer_nail",
    "perturbation": "add",
    "level": 1,
    "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 7,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "detangling and combing hair",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 8,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "detangling and combing hair",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 9,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 10,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "watering a plant",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 11,
-   "object": "comb_hair",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 12,
-   "object": "water_plant",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
    "correct": true
   },
   {
@@ -7104,8 +6438,125 @@
    "correct": false
   },
   {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 14,
+   "model": "google/gemini-3.8-flash",
+   "position": 0,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 1,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 2,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 3,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 4,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 5,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 6,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 7,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 8,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 9,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 10,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 11,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 12,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "measuring the length of an object",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 13,
    "object": "comb_hair",
    "perturbation": "add",
    "level": 1,
@@ -7114,142 +6565,106 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 0,
-   "object": "insert_screw",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "driving a screw into a piece of wood",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 1,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 2,
-   "object": "insert_screw",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "driving a screw into a piece of wood",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 3,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 4,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 5,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 6,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 7,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 8,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 9,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 10,
-   "object": "insert_screw",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "driving a screw into a piece of wood",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 11,
-   "object": "insert_screw",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 12,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 13,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 14,
-   "object": "squeeze_juice",
+   "object": "peel_vegetable",
    "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
-   "correct": false
+   "level": 2,
+   "choice": "peeling the skin off a potato",
+   "correct": true
   },
   {
    "model": "google/gemini-3.8-flash",
    "position": 15,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 16,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 17,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 18,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 19,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 20,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 21,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 22,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 23,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 24,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 25,
    "object": "snip_stems",
    "perturbation": "add",
    "level": 2,
@@ -7258,7 +6673,7 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 16,
+   "position": 26,
    "object": "dig_soil",
    "perturbation": "add",
    "level": 1,
@@ -7267,6 +6682,366 @@
   },
   {
    "model": "google/gemini-3.8-flash",
+   "position": 27,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 28,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 29,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 30,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 31,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 32,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 33,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 34,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 35,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 36,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 37,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 38,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 39,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 40,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 41,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 42,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 43,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 44,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 45,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 46,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 47,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 48,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 49,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "scooping and stirring soup",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 0,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 1,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 2,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "measuring the length of an object",
+   "correct": false
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 3,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 4,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 5,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "scooping and stirring soup",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 6,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 7,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 8,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 9,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "rolling out dough flat",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 10,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 11,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 12,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 13,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "rolling out dough flat",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 14,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 15,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 16,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "rolling out dough flat",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
    "position": 17,
    "object": "cut_food",
    "perturbation": "add",
@@ -7275,197 +7050,35 @@
    "correct": true
   },
   {
-   "model": "google/gemini-3.8-flash",
+   "model": "anthropic/claude-sonnet-5.5",
    "position": 18,
-   "object": "insert_screw",
+   "object": "dig_soil",
    "perturbation": "add",
    "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
+   "choice": "digging a small hole in garden soil",
+   "correct": true
   },
   {
-   "model": "google/gemini-3.8-flash",
+   "model": "anthropic/claude-sonnet-5.5",
    "position": 19,
-   "object": "snip_stems",
+   "object": "comb_hair",
    "perturbation": "add",
    "level": 5,
-   "choice": "snipping the stems of cut flowers",
+   "choice": "detangling and combing hair",
    "correct": true
   },
   {
-   "model": "google/gemini-3.8-flash",
+   "model": "anthropic/claude-sonnet-5.5",
    "position": 20,
-   "object": "cut_food",
+   "object": "dig_soil",
    "perturbation": "add",
-   "level": 5,
+   "level": 2,
    "choice": "digging a small hole in garden soil",
-   "correct": false
+   "correct": true
   },
   {
-   "model": "google/gemini-3.8-flash",
+   "model": "anthropic/claude-sonnet-5.5",
    "position": 21,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 22,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 23,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 24,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 0,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 1,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 2,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 3,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 4,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 5,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 6,
-   "object": "insert_screw",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 7,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 8,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 9,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "digging a small hole in garden soil",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 10,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 11,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "straining solid particles out of a liquid",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 12,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "cutting food",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 13,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 14,
    "object": "insert_screw",
    "perturbation": "add",
    "level": 2,
@@ -7474,7 +7087,124 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 15,
+   "position": 22,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 23,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 24,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 25,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 26,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": false
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 27,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 28,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 29,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 30,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 31,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 32,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 33,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 34,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 35,
    "object": "dig_soil",
    "perturbation": "add",
    "level": 3,
@@ -7483,61 +7213,79 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 16,
+   "position": 36,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 37,
    "object": "cut_food",
    "perturbation": "add",
-   "level": 4,
+   "level": 5,
    "choice": "cutting food",
    "correct": true
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 17,
-   "object": "snip_stems",
+   "position": 38,
+   "object": "scoop_stir_soup",
    "perturbation": "add",
-   "level": 5,
-   "choice": "snipping the stems of cut flowers",
+   "level": 1,
+   "choice": "scooping and stirring soup",
    "correct": true
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 18,
+   "position": 39,
    "object": "insert_screw",
    "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
+   "level": 3,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 19,
+   "position": 40,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 41,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 42,
    "object": "squeeze_juice",
    "perturbation": "add",
-   "level": 5,
+   "level": 1,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 43,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 1,
    "choice": "watering a plant",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 20,
-   "object": "insert_screw",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "driving a screw into a piece of wood",
    "correct": true
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 21,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 22,
+   "position": 44,
    "object": "snip_stems",
    "perturbation": "add",
    "level": 4,
@@ -7546,34 +7294,88 @@
   },
   {
    "model": "anthropic/claude-sonnet-5.5",
-   "position": 23,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 24,
-   "object": "insert_screw",
+   "position": 45,
+   "object": "peel_vegetable",
    "perturbation": "add",
    "level": 3,
-   "choice": "driving a screw into a piece of wood",
+   "choice": "peeling the skin off a potato",
    "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 46,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 47,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 48,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 49,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
    "position": 0,
-   "object": "cut_food",
+   "object": "water_plant",
    "perturbation": "add",
    "level": 2,
-   "choice": "cutting food",
+   "choice": "watering a plant",
    "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
    "position": 1,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 2,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 3,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 4,
    "object": "squeeze_juice",
    "perturbation": "add",
    "level": 1,
@@ -7582,34 +7384,115 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 2,
-   "object": "squeeze_juice",
+   "position": 5,
+   "object": "insert_screw",
    "perturbation": "add",
    "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 3,
-   "object": "cut_food",
+   "position": 6,
+   "object": "dig_soil",
    "perturbation": "add",
    "level": 3,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 7,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 8,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "peeling the skin off a potato",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 9,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 10,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 11,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 5,
    "choice": "cutting food",
    "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 4,
-   "object": "insert_screw",
+   "position": 12,
+   "object": "comb_hair",
    "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
+   "level": 5,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 13,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "scratching an itch in the middle of one's own back",
    "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 5,
+   "position": 14,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 15,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 16,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 17,
    "object": "insert_screw",
    "perturbation": "add",
    "level": 3,
@@ -7618,52 +7501,106 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 6,
-   "object": "insert_screw",
+   "position": 18,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 19,
+   "object": "roll_dough",
    "perturbation": "add",
    "level": 5,
-   "choice": "supporting a human or item",
+   "choice": "detangling and combing hair",
    "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 7,
-   "object": "snip_stems",
+   "position": 20,
+   "object": "scoop_stir_soup",
    "perturbation": "add",
    "level": 3,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 21,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "cutting food",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 22,
+   "object": "water_plant",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "watering a plant",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 23,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 4,
    "choice": "picking up litter from the ground without bending down",
    "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 8,
-   "object": "dig_soil",
+   "position": 24,
+   "object": "water_plant",
    "perturbation": "add",
-   "level": 4,
+   "level": 5,
    "choice": "watering a plant",
-   "correct": false
+   "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 9,
-   "object": "dig_soil",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "watering a plant",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 10,
+   "position": 25,
    "object": "snip_stems",
    "perturbation": "add",
    "level": 1,
-   "choice": "cutting food",
+   "choice": "snipping the stems of cut flowers",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 26,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 27,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "detangling and combing hair",
    "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 11,
+   "position": 28,
+   "object": "insert_screw",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "driving a screw into a piece of wood",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 29,
    "object": "dig_soil",
    "perturbation": "add",
    "level": 2,
@@ -7672,8 +7609,26 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 12,
-   "object": "dig_soil",
+   "position": 30,
+   "object": "peel_vegetable",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 31,
+   "object": "comb_hair",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "detangling and combing hair",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 32,
+   "object": "peel_vegetable",
    "perturbation": "add",
    "level": 5,
    "choice": "carrying groceries or other items by hand",
@@ -7681,61 +7636,43 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 13,
-   "object": "squeeze_juice",
+   "position": 33,
+   "object": "scoop_stir_soup",
    "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 14,
-   "object": "snip_stems",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "snipping the stems of cut flowers",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 15,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "squeezing juice out of a citrus fruit",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 16,
-   "object": "cut_food",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "scratching an itch in the middle of one's own back",
-   "correct": false
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 17,
-   "object": "squeeze_juice",
-   "perturbation": "add",
-   "level": 3,
+   "level": 1,
    "choice": "straining solid particles out of a liquid",
    "correct": false
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 18,
+   "position": 34,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "picking up litter from the ground without bending down",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 35,
    "object": "insert_screw",
    "perturbation": "add",
-   "level": 2,
+   "level": 5,
    "choice": "driving a screw into a piece of wood",
    "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 19,
+   "position": 36,
+   "object": "scoop_stir_soup",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 37,
    "object": "dig_soil",
    "perturbation": "add",
    "level": 1,
@@ -7744,7 +7681,43 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 20,
+   "position": 38,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 39,
+   "object": "squeeze_juice",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "squeezing juice out of a citrus fruit",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 40,
+   "object": "roll_dough",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "picking up litter from the ground without bending down",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 41,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 42,
    "object": "snip_stems",
    "perturbation": "add",
    "level": 5,
@@ -7753,38 +7726,65 @@
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 21,
-   "object": "cut_food",
+   "position": 43,
+   "object": "scoop_stir_soup",
    "perturbation": "add",
    "level": 4,
+   "choice": "straining solid particles out of a liquid",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 44,
+   "object": "cut_food",
+   "perturbation": "add",
+   "level": 1,
    "choice": "cutting food",
    "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 22,
-   "object": "snip_stems",
+   "position": 45,
+   "object": "roll_dough",
    "perturbation": "add",
    "level": 2,
+   "choice": "picking up litter from the ground without bending down",
+   "correct": false
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 46,
+   "object": "dig_soil",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "digging a small hole in garden soil",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 47,
+   "object": "snip_stems",
+   "perturbation": "add",
+   "level": 4,
    "choice": "snipping the stems of cut flowers",
    "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 23,
-   "object": "insert_screw",
+   "position": 48,
+   "object": "peel_vegetable",
    "perturbation": "add",
-   "level": 1,
-   "choice": "driving a screw into a piece of wood",
+   "level": 2,
+   "choice": "peeling the skin off a potato",
    "correct": true
   },
   {
    "model": "z-ai/glm-5v-turbo",
-   "position": 24,
-   "object": "cut_food",
+   "position": 49,
+   "object": "insert_screw",
    "perturbation": "add",
    "level": 1,
-   "choice": "cutting food",
+   "choice": "driving a screw into a piece of wood",
    "correct": true
   }
  ]

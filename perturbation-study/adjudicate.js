@@ -13,7 +13,10 @@
 // Link: adjudicate.html?ID=<name or initials>
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
-const FOLDERS = ["deform", "add", "remove"];  // texture shift hidden for now (user, 2026-12-02)
+// Round 2 (2026-12-15): only the part-addition sequences, regenerated with the open prompt "Add a new functional part
+// to this object." and re-scored. Round 1 (deform / add / remove, 33 sequences) rows carry no "round" field.
+const FOLDERS = ["add"];
+const ROUND = "part_addition_open_prompt";
 const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal", texture: "texture shift" };
 const MODEL_NAMES = { "gemini-3.8-flash": "Gemini 3.8 Flash", "claude-sonnet-5.5": "Claude Sonnet 5.5",
                       "glm-5v-turbo": "GLM-5V Turbo" };
@@ -30,7 +33,7 @@ function shuffle(a) {
 
 (async function () {
   const participant = new URLSearchParams(window.location.search).get("ID") || "";
-  const STORE = "perturbation-adjudication-v1-" + (participant || "anon");
+  const STORE = "perturbation-adjudication-" + ROUND + "-" + (participant || "anon");  // new slot per round
   const data = await fetch("stimuli.json").then((r) => r.json());
   const recog = await fetch("model_recognition.json").then((r) => r.json());
 
@@ -144,7 +147,7 @@ function shuffle(a) {
     const n = nAnswered(), sent = state.snapshot_n || 0;
     if (n === sent || (!force && n - sent < SNAPSHOT_EVERY)) return;
     const trials = buildTrials(true);
-    const results = { study: "perturbation_recognition", format: "adjudication", partial: true, n_answered: n,
+    const results = { study: "perturbation_recognition", format: "adjudication", round: ROUND, partial: true, n_answered: n,
                       n_items: state.order.length, participant_id: participant, start_time: state.start,
                       snapshot_time: new Date().toISOString(), trials };
     state.snapshot_n = n;
@@ -158,7 +161,7 @@ function shuffle(a) {
 
   function finish() {
     const trials = buildTrials(false);
-    const results = { study: "perturbation_recognition", format: "adjudication", participant_id: participant,
+    const results = { study: "perturbation_recognition", format: "adjudication", round: ROUND, participant_id: participant,
                       start_time: state.start, end_time: new Date().toISOString(), trials };
     app.innerHTML = `<h2>Thank you!</h2><p id="status">Saving your answers… please keep this tab open.</p>`;
     fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
