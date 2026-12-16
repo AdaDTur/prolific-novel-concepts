@@ -14,12 +14,12 @@ const NAMES = { deform: "shape deformation", remove: "part removal" };
 const MESH_COLOR = 0x8f96a3;
 
 (async function () {
-  const data = await fetch("stimuli.json").then((r) => r.json());
-  const adj = await fetch("adjudication_results.json").then((r) => r.json());  // which version is selected
+  const data = await fetch("stimuli.json", { cache: "no-cache" }).then((r) => r.json());
+  const adj = await fetch("adjudication_results.json", { cache: "no-cache" }).then((r) => r.json());  // which version is selected
   let available = [];
-  try { available = await fetch("meshes.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
+  try { available = await fetch("meshes.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])); } catch (e) {}
   const have = new Set(available);
-  const meshUrl = (name) => `meshes/${name}.glb`;
+  const meshUrl = (name) => `meshes/${name}.glb${data.build ? `?v=${data.build}` : ""}`;  // see bust below
   const loader = new THREE.GLTFLoader();
   const cache = {};
   function loadMesh(name) {  // -> Promise<THREE.Object3D>, grey material, centred, unit size
@@ -110,14 +110,15 @@ const MESH_COLOR = 0x8f96a3;
   const IMG_PERTS = ["deform", "add", "remove"];
   const IMG_NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal" };
   const files = {};
-  data.stimuli.forEach((s) => { files[`${s.object}/${s.perturbation}/${s.level}`] = s.file; });
+  const bust = data.build ? `?v=${data.build}` : "";  // rebuilt images keep their names; see build_perturbation_study.py
+  data.stimuli.forEach((s) => { files[`${s.object}/${s.perturbation}/${s.level}`] = s.file + bust; });
   const zoom = document.createElement("div");
   zoom.id = "zoom";
   zoom.innerHTML = "<img alt='zoomed' />";
   zoom.onclick = () => (zoom.style.display = "none");
   document.body.appendChild(zoom);
   let variants = [];  // earlier versions of a sequence kept for comparison (variants.json, 2026-12-16)
-  try { variants = await fetch("variants.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
+  try { variants = await fetch("variants.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])); } catch (e) {}
   const listImages = document.getElementById("list-images");
   const listMeshes = document.getElementById("list-meshes");
   let nSeq = 0;
@@ -132,7 +133,7 @@ const MESH_COLOR = 0x8f96a3;
       nSeq += 1;
       const vs = variants.filter((v) => v.object === o && v.perturbation === p);
       const seqs = [[`${IMG_NAMES[p]}${vs.length ? " · current" : ""}`, imgs, ""]].concat(
-        vs.map((v) => [`${IMG_NAMES[p]} · ${v.label}`, [imgs[0]].concat(v.files), "variant"]));
+        vs.map((v) => [`${IMG_NAMES[p]} · ${v.label}`, [imgs[0]].concat(v.files.map((f) => f + bust)), "variant"]));
       seqs.forEach(function ([label, fs, cls]) {
         const card = document.createElement("section");
         card.className = "card " + cls;
