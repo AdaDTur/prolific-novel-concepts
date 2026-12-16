@@ -11,5 +11,44 @@
       "images/variants/comb_hair__deform__open__5.jpg"
     ],
     "label": "earlier open prompt: \"Deform the shape of this object in a new way.\""
+  },
+  {
+    "object": "comb_hair",
+    "perturbation": "deform",
+    "name": "ops",
+    "files": [
+      "images/variants/comb_hair__deform__ops__1.jpg",
+      "images/variants/comb_hair__deform__ops__2.jpg",
+      "images/variants/comb_hair__deform__ops__3.jpg",
+      "images/variants/comb_hair__deform__ops__4.jpg",
+      "images/variants/comb_hair__deform__ops__5.jpg"
+    ],
+    "label": "one named deformation per level (stretch, widen, bend, skew, dent)"
+  },
+  {
+    "object": "comb_hair",
+    "perturbation": "deform",
+    "name": "original_ref",
+    "files": [
+      "images/variants/comb_hair__deform__original_ref__1.jpg",
+      "images/variants/comb_hair__deform__original_ref__2.jpg",
+      "images/variants/comb_hair__deform__original_ref__3.jpg",
+      "images/variants/comb_hair__deform__original_ref__4.jpg",
+      "images/variants/comb_hair__deform__original_ref__5.jpg"
+    ],
+    "label": "open prompt, original shown as a reference from level 2"
+  },
+  {
+    "object": "comb_hair",
+    "perturbation": "deform",
+    "name": "varied",
+    "files": [
+      "images/variants/comb_hair__deform__varied__1.jpg",
+      "images/variants/comb_hair__deform__varied__2.jpg",
+      "images/variants/comb_hair__deform__varied__3.jpg",
+      "images/variants/comb_hair__deform__varied__4.jpg",
+      "images/variants/comb_hair__deform__varied__5.jpg"
+    ],
+    "label": "prompt with a list of deformation types (\"stretching, compressing, bending, ... rather than making it wavy or curly\")"
   }
 ]
