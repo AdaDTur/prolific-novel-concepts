@@ -2,15 +2,28 @@
   {
     "object": "comb_hair",
     "perturbation": "deform",
-    "name": "open",
+    "name": "history",
     "files": [
-      "images/variants/comb_hair__deform__open__1.jpg",
-      "images/variants/comb_hair__deform__open__2.jpg",
-      "images/variants/comb_hair__deform__open__3.jpg",
-      "images/variants/comb_hair__deform__open__4.jpg",
-      "images/variants/comb_hair__deform__open__5.jpg"
+      "images/variants/comb_hair__deform__history__1.jpg",
+      "images/variants/comb_hair__deform__history__2.jpg",
+      "images/variants/comb_hair__deform__history__3.jpg",
+      "images/variants/comb_hair__deform__history__4.jpg",
+      "images/variants/comb_hair__deform__history__5.jpg"
     ],
-    "label": "earlier open prompt: \"Deform the shape of this object in a new way.\""
+    "label": "open prompt + hint, all earlier levels shown"
+  },
+  {
+    "object": "comb_hair",
+    "perturbation": "deform",
+    "name": "large",
+    "files": [
+      "images/variants/comb_hair__deform__large__1.jpg",
+      "images/variants/comb_hair__deform__large__2.jpg",
+      "images/variants/comb_hair__deform__large__3.jpg",
+      "images/variants/comb_hair__deform__large__4.jpg",
+      "images/variants/comb_hair__deform__large__5.jpg"
+    ],
+    "label": "history + hint + \"Make it a large, obvious change to the overall shape.\""
   },
   {
     "object": "comb_hair",
