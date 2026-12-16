@@ -6,6 +6,9 @@
 // nvrd/embodied/batch_shapes.py). Tile renders are made in the browser, lazily per card. Clicking a tile opens that
 // mesh in the floating 3D window (three.js OrbitControls: drag to rotate, scroll to zoom, right-drag to pan).
 // No model judgments or human ratings on this page.  Link: review.html
+// 2026-12-16: two views, picked with the dropdown at the top (and kept in the URL hash, #images / #meshes):
+//   images  every object's deform / add / remove sequence as images 0-5 (from stimuli.json), click to enlarge
+//   meshes  the 3D mesh cards below, with the floating viewer
 const PERTS = ["deform", "remove"];
 const NAMES = { deform: "shape deformation", remove: "part removal" };
 const MESH_COLOR = 0x8f96a3;
@@ -102,44 +105,46 @@ const MESH_COLOR = 0x8f96a3;
   // ---- cards
   const byObject = {};
   data.stimuli.forEach((s) => { (byObject[s.object] = byObject[s.object] || { task: s.task }); });
-  const list = document.getElementById("list");
 
-  // ---- part addition preview (2026-12-14): objects regenerated with the open prompt "Add a new functional part to
-  // this object." (add_preview.json), shown as images 0-5 at the top; click to enlarge
-  let addPreview = [];
-  try { addPreview = await fetch("add_preview.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
+  // ---- image view: every perturbation sequence, versions 0-5
+  const IMG_PERTS = ["deform", "add", "remove"];
+  const IMG_NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal" };
   const files = {};
   data.stimuli.forEach((s) => { files[`${s.object}/${s.perturbation}/${s.level}`] = s.file; });
-  if (addPreview.length) {
-    const zoom = document.createElement("div");
-    zoom.id = "zoom";
-    zoom.innerHTML = "<img alt='zoomed' />";
-    zoom.onclick = () => (zoom.style.display = "none");
-    document.body.appendChild(zoom);
+  const zoom = document.createElement("div");
+  zoom.id = "zoom";
+  zoom.innerHTML = "<img alt='zoomed' />";
+  zoom.onclick = () => (zoom.style.display = "none");
+  document.body.appendChild(zoom);
+  const listImages = document.getElementById("list-images");
+  const listMeshes = document.getElementById("list-meshes");
+  let nSeq = 0;
+  Object.keys(byObject).sort().forEach(function (o) {
     const h = document.createElement("h2");
     h.className = "object-title";
-    h.textContent = 'Part addition (open prompt: "Add a new functional part to this object.")';
-    list.appendChild(h);
-    addPreview.forEach(function (o) {
-      const imgs = [files[`${o}/original/0`]].concat([1, 2, 3, 4, 5].map((k) => files[`${o}/add/${k}`]));
+    h.textContent = `${o} (${byObject[o].task})`;
+    listImages.appendChild(h);
+    IMG_PERTS.forEach(function (p) {
+      const imgs = [files[`${o}/original/0`]].concat([1, 2, 3, 4, 5].map((k) => files[`${o}/${p}/${k}`]));
       if (!imgs.every(Boolean)) return;
+      nSeq += 1;
       const card = document.createElement("section");
       card.className = "card";
-      card.innerHTML = `<div class="card-head"><span class="name">${o} · part addition</span></div>
-        <div class="tiles">${imgs.map((f, k) => `<div class="tile"><div class="num">${k}</div><img src="${f}" alt="version ${k}" /></div>`).join("")}</div>`;
+      card.innerHTML = `<div class="card-head"><span class="name">${o} · ${IMG_NAMES[p]}</span></div>
+        <div class="tiles">${imgs.map((f, k) => `<div class="tile"><div class="num">${k}</div><img loading="lazy" src="${f}" alt="version ${k}" /></div>`).join("")}</div>`;
       card.querySelectorAll("img").forEach((im) => (im.onclick = () => {
         zoom.querySelector("img").src = im.src;
         zoom.style.display = "flex";
       }));
-      list.appendChild(card);
+      listImages.appendChild(card);
     });
-  }
+  });
   let nTiles = 0, nReady = 0;
   Object.keys(byObject).sort().forEach(function (o) {
     const h = document.createElement("h2");
     h.className = "object-title";
     h.textContent = `${o} (${byObject[o].task})`;
-    list.appendChild(h);
+    listMeshes.appendChild(h);
     // the novel original and its canonical (vanilla) counterpart, side by side (2026-12-15)
     const base = [[`${o}__original__0`, "original (novel)"], [`${o}__canonical__0`, "canonical (standard)"]];
     const bcard = document.createElement("section");
@@ -149,7 +154,7 @@ const MESH_COLOR = 0x8f96a3;
         <div class="tile ${have.has(n) ? "has-mesh" : "pending"}" data-name="${n}" data-label="${label}">
           <div class="num">${label}</div>${have.has(n) ? `<img alt="${label} mesh" />` : '<div class="pending-note">mesh pending</div>'}</div>`).join("")}
       </div>`;
-    list.appendChild(bcard);
+    listMeshes.appendChild(bcard);
     bcard.querySelectorAll(".tile.has-mesh").forEach((t) => {
       t.onclick = () => {
         document.querySelectorAll(".tile.selected").forEach((x) => x.classList.remove("selected"));
@@ -175,7 +180,7 @@ const MESH_COLOR = 0x8f96a3;
           <div class="tile ${have.has(n) ? "has-mesh" : "pending"}" data-name="${n}" data-k="${ks[i]}">
             <div class="num">version ${ks[i]}</div>${have.has(n) ? `<img alt="version ${ks[i]} mesh" />` : '<div class="pending-note">mesh pending</div>'}</div>`).join("")}
         </div>`;
-      list.appendChild(card);
+      listMeshes.appendChild(card);
       card.querySelectorAll(".tile.has-mesh").forEach((t) => {
         t.onclick = () => {
           document.querySelectorAll(".tile.selected").forEach((x) => x.classList.remove("selected"));
@@ -195,5 +200,28 @@ const MESH_COLOR = 0x8f96a3;
   });
   const unique = new Set([...document.querySelectorAll(".tile[data-name]")].map((t) => t.dataset.name));
   const ready = [...unique].filter((n) => have.has(n)).length;
-  document.getElementById("counts").textContent = `${ready} of ${unique.size} meshes generated so far`;
+  const counts = {
+    images: `${nSeq} sequences from ${Object.keys(byObject).length} objects`,
+    meshes: `${ready} of ${unique.size} meshes generated so far`,
+  };
+
+  // ---- view switch
+  const modeSel = document.getElementById("mode");
+  function setMode(m) {
+    if (!counts[m]) m = "images";
+    modeSel.value = m;
+    listImages.hidden = m !== "images";
+    document.getElementById("sub-images").hidden = m !== "images";
+    listMeshes.hidden = m !== "meshes";
+    document.getElementById("sub-meshes").hidden = m !== "meshes";
+    document.getElementById("viewer").hidden = m !== "meshes";
+    document.getElementById("list").classList.toggle("with-viewer", m === "meshes");
+    document.getElementById("page-title").textContent = m === "meshes" ? "Mesh review: 3D meshes" : "Perturbation review";
+    document.getElementById("counts").textContent = counts[m];
+    if (location.hash !== "#" + m) history.replaceState(null, "", "#" + m);
+    if (m === "meshes") size();  // the viewer canvas has no width while hidden
+  }
+  modeSel.onchange = () => setMode(modeSel.value);
+  window.addEventListener("hashchange", () => setMode(location.hash.slice(1)));
+  setMode(location.hash.slice(1));
 })();

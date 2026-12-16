@@ -126,7 +126,14 @@ main { max-width: 1200px; margin: 0 auto; padding: 16px; }
 #viewer-canvas canvas { display: block; cursor: grab; }
 #viewer-canvas canvas:active { cursor: grabbing; }
 .viewer-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-main { padding-bottom: 380px; }
+main.with-viewer { padding-bottom: 380px; }
 @media (max-width: 760px) { #viewer { width: calc(100vw - 32px); } }
 .tiles.single { grid-template-columns: minmax(180px, 260px); }
 .tiles.pair { grid-template-columns: repeat(2, minmax(180px, 260px)); }
+
+/* view switch (2026-12-16) */
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.title-row h1 { margin: 0; }
+.mode { font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+.mode select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+[hidden] { display: none !important; }

@@ -12,14 +12,27 @@
 </head>
 <body>
   <header>
-    <h1>Perturbation review: 3D meshes</h1>
-    <p class="sub">The selected version of each shape-deformation and part-removal sequence, reconstructed as a 3D mesh
-      (Hunyuan3D-2 shape, coloured with Hunyuan3D-Paint). Click a mesh to open it in the 3D window; drag to rotate, scroll to zoom,
-      right-drag to pan.</p>
+    <div class="title-row">
+      <h1 id="page-title">Perturbation review</h1>
+      <label class="mode">View
+        <select id="mode">
+          <option value="images">Perturbation review (images)</option>
+          <option value="meshes">Mesh review (3D)</option>
+        </select>
+      </label>
+    </div>
+    <p class="sub" id="sub-images">Each object's shape-deformation, part-addition and part-removal sequences: the original
+      (version 0) and the five chained edits (versions 1-5). Click an image to enlarge it.</p>
+    <p class="sub" id="sub-meshes" hidden>Each object's original and canonical meshes, and the selected version of its
+      shape-deformation and part-removal sequences, reconstructed in 3D (Hunyuan3D-2 shape, coloured with Hunyuan3D-Paint).
+      Click a mesh to open it in the 3D window; drag to rotate, scroll to zoom, right-drag to pan.</p>
     <div class="toolbar"><span id="counts"></span></div>
   </header>
-  <main id="list"></main>
-  <aside id="viewer">
+  <main id="list">
+    <div id="list-images"></div>
+    <div id="list-meshes" hidden></div>
+  </main>
+  <aside id="viewer" hidden>
     <div class="viewer-head"><span id="viewer-title">Click a version to view it in 3D</span>
       <button id="viewer-reset" title="Reset the view">Reset</button></div>
     <div id="viewer-canvas"></div>
