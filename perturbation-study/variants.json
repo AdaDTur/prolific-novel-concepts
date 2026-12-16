@@ -1,0 +1,15 @@
+[
+  {
+    "object": "comb_hair",
+    "perturbation": "deform",
+    "name": "open",
+    "files": [
+      "images/variants/comb_hair__deform__open__1.jpg",
+      "images/variants/comb_hair__deform__open__2.jpg",
+      "images/variants/comb_hair__deform__open__3.jpg",
+      "images/variants/comb_hair__deform__open__4.jpg",
+      "images/variants/comb_hair__deform__open__5.jpg"
+    ],
+    "label": "earlier open prompt: \"Deform the shape of this object in a new way.\""
+  }
+]

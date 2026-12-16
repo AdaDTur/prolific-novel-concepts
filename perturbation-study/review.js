@@ -116,6 +116,8 @@ const MESH_COLOR = 0x8f96a3;
   zoom.innerHTML = "<img alt='zoomed' />";
   zoom.onclick = () => (zoom.style.display = "none");
   document.body.appendChild(zoom);
+  let variants = [];  // earlier versions of a sequence kept for comparison (variants.json, 2026-12-16)
+  try { variants = await fetch("variants.json").then((r) => (r.ok ? r.json() : [])); } catch (e) {}
   const listImages = document.getElementById("list-images");
   const listMeshes = document.getElementById("list-meshes");
   let nSeq = 0;
@@ -128,15 +130,20 @@ const MESH_COLOR = 0x8f96a3;
       const imgs = [files[`${o}/original/0`]].concat([1, 2, 3, 4, 5].map((k) => files[`${o}/${p}/${k}`]));
       if (!imgs.every(Boolean)) return;
       nSeq += 1;
-      const card = document.createElement("section");
-      card.className = "card";
-      card.innerHTML = `<div class="card-head"><span class="name">${o} · ${IMG_NAMES[p]}</span></div>
-        <div class="tiles">${imgs.map((f, k) => `<div class="tile"><div class="num">${k}</div><img loading="lazy" src="${f}" alt="version ${k}" /></div>`).join("")}</div>`;
-      card.querySelectorAll("img").forEach((im) => (im.onclick = () => {
-        zoom.querySelector("img").src = im.src;
-        zoom.style.display = "flex";
-      }));
-      listImages.appendChild(card);
+      const vs = variants.filter((v) => v.object === o && v.perturbation === p);
+      const seqs = [[`${IMG_NAMES[p]}${vs.length ? " · current" : ""}`, imgs, ""]].concat(
+        vs.map((v) => [`${IMG_NAMES[p]} · ${v.label}`, [imgs[0]].concat(v.files), "variant"]));
+      seqs.forEach(function ([label, fs, cls]) {
+        const card = document.createElement("section");
+        card.className = "card " + cls;
+        card.innerHTML = `<div class="card-head"><span class="name">${o} · ${label}</span></div>
+          <div class="tiles">${fs.map((f, k) => `<div class="tile"><div class="num">${k}</div><img loading="lazy" src="${f}" alt="version ${k}" /></div>`).join("")}</div>`;
+        card.querySelectorAll("img").forEach((im) => (im.onclick = () => {
+          zoom.querySelector("img").src = im.src;
+          zoom.style.display = "flex";
+        }));
+        listImages.appendChild(card);
+      });
     });
   });
   let nTiles = 0, nReady = 0;
