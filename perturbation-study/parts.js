@@ -151,7 +151,7 @@
       n.material.emissive && n.material.emissive.setHex(S.sel === i ? 0x3a3a3a : 0x000000);
     } }));
   }
-  const pretty = (p) => p.name.replace("_", " ");
+  const pretty = (p) => p.info.name || p.name.replace("_", " ");
   function list() {
     $("plist").replaceChildren(...S.parts.map((p, i) => {
       const li = document.createElement("li");

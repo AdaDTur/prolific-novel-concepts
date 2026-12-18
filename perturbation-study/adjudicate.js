@@ -15,8 +15,11 @@ const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
 // Round 2 (2026-12-15): only the part-addition sequences, regenerated with the open prompt "Add a new functional part
 // to this object." and re-scored. Round 1 (deform / add / remove, 33 sequences) rows carry no "round" field.
-const FOLDERS = ["add"];
-const ROUND = "part_addition_open_prompt";
+// Round 3 (2026-12-18): shape deformation (regenerated: named kinds of deformation, gentlest of two candidates per
+// level) and part addition, both re-scored by the models; new storage slot and "round" tag, so earlier progress and
+// rows stay separate.
+const FOLDERS = ["deform", "add"];
+const ROUND = "deform_and_add_1218";
 const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal", texture: "texture shift" };
 const MODEL_NAMES = { "gemini-3.8-flash": "Gemini 3.8 Flash", "claude-sonnet-5.5": "Claude Sonnet 5.5",
                       "glm-5v-turbo": "GLM-5V Turbo" };
