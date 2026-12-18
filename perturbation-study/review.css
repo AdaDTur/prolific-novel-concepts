@@ -138,3 +138,31 @@ main.with-viewer { padding-bottom: 380px; }
 .mode select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 [hidden] { display: none !important; }
 .card.variant { border-left: 5px solid #b9b4a8; background: #f6f5f2; }
+
+/* part-level meshes (parts.js, 2026-12-18) */
+.parts-card .card-head { align-items: center; }
+.part-now { font-size: 0.85rem; color: var(--accent); min-height: 1.2em; }
+.parts-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 8px; }
+@media (max-width: 760px) { .parts-grid { grid-template-columns: minmax(0, 1fr); } }
+.pv { position: relative; width: 100%; height: 420px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; touch-action: none; }
+.pv canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
+.pv-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.85rem; pointer-events: none; }
+.pv-status[hidden] { display: none; }
+.pcontrols { display: grid; gap: 10px; min-width: 0; font-size: 0.9rem; }
+.prow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.prow input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+.pcontrols select { font: inherit; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.pnote { font-size: 0.85rem; color: var(--muted); margin: 4px 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; width: fit-content; }
+.seg button { font: inherit; font-size: 0.85rem; border: 0; padding: 5px 10px; background: #fff; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.pbtn { font: inherit; font-size: 0.8rem; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--accent); cursor: pointer; }
+.pbtn:disabled { opacity: 0.5; cursor: default; }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; max-height: 300px; overflow-y: auto; }
+.plist li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; }
+.plist li.sel { border-color: var(--accent); background: var(--card); }
+.plist li.off .pname { color: var(--muted); text-decoration: line-through; }
+.chip { width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--line); }
+.pname { cursor: pointer; overflow-wrap: anywhere; }
+.pshare { color: var(--muted); font-variant-numeric: tabular-nums; }

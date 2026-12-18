@@ -92,6 +92,8 @@ const MESH_COLOR = 0x8f96a3;
   let current = null;
   document.getElementById("viewer-reset").onclick = resetView;
   function open(name, title) {
+    document.getElementById("viewer").hidden = false;
+    size();
     document.getElementById("viewer-title").textContent = title + " (loading…)";
     loadMesh(name).then((obj) => {
       if (current) vScene.remove(current);
@@ -222,7 +224,7 @@ const MESH_COLOR = 0x8f96a3;
     document.getElementById("sub-images").hidden = m !== "images";
     listMeshes.hidden = m !== "meshes";
     document.getElementById("sub-meshes").hidden = m !== "meshes";
-    document.getElementById("viewer").hidden = m !== "meshes";
+    document.getElementById("viewer").hidden = m !== "meshes" || !current;  // shown once a mesh tile is clicked
     document.getElementById("list").classList.toggle("with-viewer", m === "meshes");
     document.getElementById("page-title").textContent = m === "meshes" ? "Mesh review: 3D meshes" : "Perturbation review";
     document.getElementById("counts").textContent = counts[m];

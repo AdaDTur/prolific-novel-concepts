@@ -1,0 +1,36 @@
+{
+ "comb_hair__original__0": {
+  "n_parts": 7,
+  "generator": "tencent/Hunyuan3D-Part (P3-SAM + X-Part light)",
+  "parts": [
+   {
+    "part": "part_00",
+    "surface_share": 0.078
+   },
+   {
+    "part": "part_01",
+    "surface_share": 0.072
+   },
+   {
+    "part": "part_02",
+    "surface_share": 0.041
+   },
+   {
+    "part": "part_03",
+    "surface_share": 0.146
+   },
+   {
+    "part": "part_04",
+    "surface_share": 0.049
+   },
+   {
+    "part": "part_05",
+    "surface_share": 0.212
+   },
+   {
+    "part": "part_06",
+    "surface_share": 0.401
+   }
+  ]
+ }
+}
