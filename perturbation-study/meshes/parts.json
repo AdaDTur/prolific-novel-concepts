@@ -45,18 +45,36 @@
    "parts": [
     {
      "part": "part_00",
-     "name": "Handle",
-     "surface_share": 0.445
+     "name": "Spine",
+     "surface_share": 0.248
     },
     {
      "part": "part_01",
-     "name": "Spine",
-     "surface_share": 0.251
+     "name": "Teeth",
+     "surface_share": 0.306
     },
     {
      "part": "part_02",
-     "name": "Teeth",
-     "surface_share": 0.304
+     "name": "Handle",
+     "surface_share": 0.446
+    }
+   ]
+  }
+ },
+ "scoop_stir_soup__original__0": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Bowl",
+     "surface_share": 0.623
+    },
+    {
+     "part": "part_01",
+     "name": "Handle",
+     "surface_share": 0.377
     }
    ]
   }

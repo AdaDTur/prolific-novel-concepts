@@ -97,7 +97,7 @@
     S.parts = []; S.sel = null;
   }
   function homeView() {
-    cam.position.copy(S.center).add(new THREE.Vector3(S.radius * 0.9, S.radius * 0.35, S.radius * 0.9));
+    cam.position.copy(S.center).add(new THREE.Vector3(S.radius * 1.2, S.radius * 0.45, S.radius * 1.2));  // fits tall objects (ladle)
     ctl.target.copy(S.center); ctl.update();
   }
   function load() {
