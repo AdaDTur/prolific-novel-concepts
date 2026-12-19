@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part Regions</title>
+  <link href="regions.css" rel="stylesheet" type="text/css" />
+  <script src="regions.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <h1>Part regions</h1>
+      <label class="pick">Object <select id="obj"></select></label>
+    </div>
+    <p class="sub">Outline each part of the object, for example the handle, the spine and the tines of a comb. Rough is fine:
+      anything outside the object is ignored, gaps are filled from the nearest part, and where two regions overlap the smaller
+      one wins. Turn on <em>Show how it will be understood</em> to check the result.</p>
+  </header>
+  <main>
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="photo" width="512" height="512"></canvas>
+        <canvas id="fill" width="512" height="512"></canvas>
+        <canvas id="draw" width="512" height="512" aria-label="Drawing area: click to add points around a part"></canvas>
+      </div>
+      <p class="hint" id="hint">Pick a part name on the right, then click around that part. Click the first point, double-click or press Enter to close it.</p>
+    </div>
+    <aside class="panel">
+      <section>
+        <h2>Add a part</h2>
+        <div class="suggest" id="suggest"></div>
+        <form id="add-form" class="add-row">
+          <input id="new-name" type="text" placeholder="Part name" autocomplete="off" />
+          <button type="submit">Draw</button>
+        </form>
+      </section>
+      <section>
+        <h2>Parts</h2>
+        <ul id="regions" class="regions"></ul>
+        <p class="muted" id="empty">No parts yet.</p>
+      </section>
+      <section class="toggles">
+        <label><input type="checkbox" id="show-fill" checked /> Show how it will be understood</label>
+        <label><input type="checkbox" id="show-lines" checked /> Show my outlines</label>
+      </section>
+      <section class="actions">
+        <button type="button" id="save" class="primary">Save</button>
+        <button type="button" id="download">Download</button>
+        <p class="status" id="status" aria-live="polite"></p>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
