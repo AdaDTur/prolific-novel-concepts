@@ -23,7 +23,8 @@
     split: "The original textured mesh cut along the same parts. The texture is exact, but each part is an open shell: hiding one leaves a hole.",
     "split:hand-drawn regions": "The original textured mesh cut along hand-drawn part regions (regions.html), projected from the photo onto the mesh. The texture is exact, but each part is an open shell: hiding one leaves a hole.",
   };
-  const label = (n) => n.split("__")[0];
+  const KIND = { original: "novel", canonical: "canonical", remove: "part removal", deform: "shape deformation", add: "part addition" };
+  const label = (n) => { const [o, k, l] = n.split("__"); return `${o.replace(/_/g, " ")} · ${KIND[k] || k}${k === "original" || k === "canonical" ? "" : " " + l}`; };
   const deg = Math.PI / 180;
   const quatFor = (p) => new THREE.Quaternion().setFromEuler(new THREE.Euler(p[1] * deg, p[0] * deg, 0, "XYZ"));
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,8 +32,8 @@
   const sec = document.createElement("section");
   sec.className = "card parts-card";
   sec.innerHTML = `
-    <div class="card-head"><span class="name">Part-level meshes (original objects)</span><span class="part-now" id="part-now"></span></div>
-    <p class="pnote">The original object's mesh split into parts with Hunyuan3D-Part (P3-SAM finds the parts, X-Part generates each one).
+    <div class="card-head"><span class="name">Part-level meshes</span><span class="part-now" id="part-now"></span></div>
+    <p class="pnote">An object's mesh split into parts: from hand-drawn part regions (regions.html), or with Hunyuan3D-Part (P3-SAM finds the parts, X-Part generates each one).
       Hide a part to remove it, or inspect one part on its own with the same 10 poses as the Inspect action. Click a part in the view to select it.</p>
     <div class="parts-grid">
       <div class="pv-wrap"><div class="pv" id="pv"><div class="pv-status" id="pv-status">Loading parts…</div></div>

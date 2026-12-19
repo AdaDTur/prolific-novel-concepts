@@ -1,0 +1,469 @@
+[
+ {
+  "key": "comb_hair__canonical__0",
+  "object": "comb_hair",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/comb_hair.jpg",
+  "task": "detangling and combing hair",
+  "suggest": [
+   "Spine",
+   "Teeth"
+  ]
+ },
+ {
+  "key": "comb_hair__original__0",
+  "object": "comb_hair",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/comb_hair__original__0.jpg",
+  "task": "detangling and combing hair",
+  "suggest": [
+   "Loop handle",
+   "Comb spine",
+   "Teeth"
+  ]
+ },
+ {
+  "key": "comb_hair__remove__3",
+  "object": "comb_hair",
+  "kind": "remove",
+  "level": 3,
+  "label": "part removal, level 3 (selected)",
+  "image": "images/comb_hair__remove__3.jpg",
+  "task": "detangling and combing hair",
+  "suggest": [
+   "Grip / spine",
+   "Teeth"
+  ]
+ },
+ {
+  "key": "cut_food__canonical__0",
+  "object": "cut_food",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/cut_food.jpg",
+  "task": "cutting food",
+  "suggest": [
+   "Blade",
+   "Bolster",
+   "Handle"
+  ]
+ },
+ {
+  "key": "cut_food__original__0",
+  "object": "cut_food",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/cut_food__original__0.jpg",
+  "task": "cutting food",
+  "suggest": [
+   "Handle",
+   "Blade"
+  ]
+ },
+ {
+  "key": "cut_food__remove__3",
+  "object": "cut_food",
+  "kind": "remove",
+  "level": 3,
+  "label": "part removal, level 3 (selected)",
+  "image": "images/cut_food__remove__3.jpg",
+  "task": "cutting food",
+  "suggest": [
+   "Handle",
+   "Blade"
+  ]
+ },
+ {
+  "key": "dig_soil__canonical__0",
+  "object": "dig_soil",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/dig_soil.jpg",
+  "task": "digging a small hole in garden soil",
+  "suggest": [
+   "Handle",
+   "Ferrule",
+   "Shank",
+   "Blade"
+  ]
+ },
+ {
+  "key": "dig_soil__original__0",
+  "object": "dig_soil",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/dig_soil__original__0.jpg",
+  "task": "digging a small hole in garden soil",
+  "suggest": [
+   "Handle",
+   "Blade"
+  ]
+ },
+ {
+  "key": "dig_soil__remove__2",
+  "object": "dig_soil",
+  "kind": "remove",
+  "level": 2,
+  "label": "part removal, level 2 (selected)",
+  "image": "images/dig_soil__remove__2.jpg",
+  "task": "digging a small hole in garden soil",
+  "suggest": [
+   "Handle",
+   "Blade"
+  ]
+ },
+ {
+  "key": "hammer_nail__canonical__0",
+  "object": "hammer_nail",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/hammer_nail.jpg",
+  "task": "hammering a nail into a wooden board",
+  "suggest": [
+   "Striking end",
+   "Head body",
+   "Claw",
+   "Handle"
+  ]
+ },
+ {
+  "key": "hammer_nail__original__0",
+  "object": "hammer_nail",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/hammer_nail__original__0.jpg",
+  "task": "hammering a nail into a wooden board",
+  "suggest": [
+   "Striking head",
+   "Claw",
+   "Handle"
+  ]
+ },
+ {
+  "key": "hammer_nail__remove__2",
+  "object": "hammer_nail",
+  "kind": "remove",
+  "level": 2,
+  "label": "part removal, level 2 (selected)",
+  "image": "images/hammer_nail__remove__2.jpg",
+  "task": "hammering a nail into a wooden board",
+  "suggest": [
+   "Hammer head",
+   "Handle"
+  ]
+ },
+ {
+  "key": "insert_screw__canonical__0",
+  "object": "insert_screw",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/insert_screw.jpg",
+  "task": "driving a screw into a piece of wood",
+  "suggest": [
+   "Handle",
+   "Shaft",
+   "Phillips tip"
+  ]
+ },
+ {
+  "key": "insert_screw__original__0",
+  "object": "insert_screw",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/insert_screw__original__0.jpg",
+  "task": "driving a screw into a piece of wood",
+  "suggest": [
+   "Handle",
+   "Shaft",
+   "Phillips tip"
+  ]
+ },
+ {
+  "key": "insert_screw__remove__2",
+  "object": "insert_screw",
+  "kind": "remove",
+  "level": 2,
+  "label": "part removal, level 2 (selected)",
+  "image": "images/insert_screw__remove__2.jpg",
+  "task": "driving a screw into a piece of wood",
+  "suggest": [
+   "Handle",
+   "Shaft",
+   "Phillips tip"
+  ]
+ },
+ {
+  "key": "peel_vegetable__canonical__0",
+  "object": "peel_vegetable",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/peel_vegetable.jpg",
+  "task": "peeling the skin off a potato",
+  "suggest": [
+   "Handle",
+   "Blade support",
+   "Peeling blade"
+  ]
+ },
+ {
+  "key": "peel_vegetable__original__0",
+  "object": "peel_vegetable",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/peel_vegetable__original__0.jpg",
+  "task": "peeling the skin off a potato",
+  "suggest": [
+   "Handle",
+   "Peeler head",
+   "Blade assembly"
+  ]
+ },
+ {
+  "key": "peel_vegetable__remove__2",
+  "object": "peel_vegetable",
+  "kind": "remove",
+  "level": 2,
+  "label": "part removal, level 2 (selected)",
+  "image": "images/peel_vegetable__remove__2.jpg",
+  "task": "peeling the skin off a potato",
+  "suggest": [
+   "Handle and frame",
+   "Peeling blade",
+   "Blade pivots"
+  ]
+ },
+ {
+  "key": "roll_dough__canonical__0",
+  "object": "roll_dough",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/roll_dough.jpg",
+  "task": "rolling out dough flat",
+  "suggest": [
+   "Roller",
+   "Handles"
+  ]
+ },
+ {
+  "key": "roll_dough__original__0",
+  "object": "roll_dough",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/roll_dough__original__0.jpg",
+  "task": "rolling out dough flat",
+  "suggest": [
+   "Handle and frame",
+   "Rolling cylinder",
+   "Axle joints"
+  ]
+ },
+ {
+  "key": "roll_dough__remove__1",
+  "object": "roll_dough",
+  "kind": "remove",
+  "level": 1,
+  "label": "part removal, level 1 (selected)",
+  "image": "images/roll_dough__remove__1.jpg",
+  "task": "rolling out dough flat",
+  "suggest": [
+   "Roller",
+   "Handle and support frame",
+   "Axle connector"
+  ]
+ },
+ {
+  "key": "scoop_stir_soup__canonical__0",
+  "object": "scoop_stir_soup",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/scoop_stir_soup.jpg",
+  "task": "scooping and stirring soup",
+  "suggest": [
+   "Bowl",
+   "Handle"
+  ]
+ },
+ {
+  "key": "scoop_stir_soup__original__0",
+  "object": "scoop_stir_soup",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/scoop_stir_soup__original__0.jpg",
+  "task": "scooping and stirring soup",
+  "suggest": [
+   "Handle",
+   "Bowl"
+  ]
+ },
+ {
+  "key": "scoop_stir_soup__remove__1",
+  "object": "scoop_stir_soup",
+  "kind": "remove",
+  "level": 1,
+  "label": "part removal, level 1 (selected)",
+  "image": "images/scoop_stir_soup__remove__1.jpg",
+  "task": "scooping and stirring soup",
+  "suggest": [
+   "Handle",
+   "Bowl"
+  ]
+ },
+ {
+  "key": "snip_stems__canonical__0",
+  "object": "snip_stems",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/snip_stems.jpg",
+  "task": "snipping the stems of cut flowers",
+  "suggest": [
+   "Blades",
+   "Handles",
+   "Pivot",
+   "Return spring"
+  ]
+ },
+ {
+  "key": "snip_stems__original__0",
+  "object": "snip_stems",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/snip_stems__original__0.jpg",
+  "task": "snipping the stems of cut flowers",
+  "suggest": [
+   "Loop handle",
+   "Curved handle",
+   "Cutting jaws",
+   "Pivot bolt",
+   "Return spring"
+  ]
+ },
+ {
+  "key": "snip_stems__remove__2",
+  "object": "snip_stems",
+  "kind": "remove",
+  "level": 2,
+  "label": "part removal, level 2 (selected)",
+  "image": "images/snip_stems__remove__2.jpg",
+  "task": "snipping the stems of cut flowers",
+  "suggest": [
+   "Upper handle",
+   "Lower handle",
+   "Cutting head",
+   "Pivot bolt",
+   "Return spring"
+  ]
+ },
+ {
+  "key": "squeeze_juice__canonical__0",
+  "object": "squeeze_juice",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/squeeze_juice.jpg",
+  "task": "squeezing juice out of a citrus fruit",
+  "suggest": [
+   "Reaming cone",
+   "Strainer tray",
+   "Juice container",
+   "Handle",
+   "Pouring spout"
+  ]
+ },
+ {
+  "key": "squeeze_juice__original__0",
+  "object": "squeeze_juice",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/squeeze_juice__original__0.jpg",
+  "task": "squeezing juice out of a citrus fruit",
+  "suggest": [
+   "Reamer",
+   "Strainer",
+   "Juice bowl",
+   "Pouring spout",
+   "Handle",
+   "Feet"
+  ]
+ },
+ {
+  "key": "squeeze_juice__remove__5",
+  "object": "squeeze_juice",
+  "kind": "remove",
+  "level": 5,
+  "label": "part removal, level 5 (selected)",
+  "image": "images/squeeze_juice__remove__5.jpg",
+  "task": "squeezing juice out of a citrus fruit",
+  "suggest": [
+   "Reaming cone",
+   "Strainer base"
+  ]
+ },
+ {
+  "key": "water_plant__canonical__0",
+  "object": "water_plant",
+  "kind": "canonical",
+  "level": 0,
+  "label": "canonical (standard tool)",
+  "image": "images/canonical/water_plant.jpg",
+  "task": "watering a plant",
+  "suggest": [
+   "Handle",
+   "Reservoir",
+   "Spout",
+   "Sprinkler head"
+  ]
+ },
+ {
+  "key": "water_plant__original__0",
+  "object": "water_plant",
+  "kind": "original",
+  "level": 0,
+  "label": "novel object (level 0)",
+  "image": "images/water_plant__original__0.jpg",
+  "task": "watering a plant",
+  "suggest": [
+   "Water reservoir",
+   "Handle",
+   "Spout",
+   "Sprinkler head",
+   "Filling lid"
+  ]
+ },
+ {
+  "key": "water_plant__remove__1",
+  "object": "water_plant",
+  "kind": "remove",
+  "level": 1,
+  "label": "part removal, level 1 (selected)",
+  "image": "images/water_plant__remove__1.jpg",
+  "task": "watering a plant",
+  "suggest": [
+   "Water reservoir",
+   "Handle",
+   "Spout",
+   "Sprinkler head",
+   "Filling lid"
+  ]
+ }
+]

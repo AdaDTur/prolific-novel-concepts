@@ -6,36 +6,55 @@
 //   3. object pixels no region covers take the nearest labelled pixel (searching through the object first)
 // Points are stored as fractions of the image (0-1). Progress is kept per object in this browser; Save sends the
 // regions to the study sheet (group "part-regions"), Download saves the same JSON as a file.
-// Link: regions.html?ID=<initials>&obj=comb_hair
+// Items (2026-12-19): every image whose mesh is on the review page, from regions_items.json (built by
+// nvrd/affordance-test/code/study_assets/build_regions_items.py): per object the canonical tool, the novel object
+// (level 0) and part removal at its adjudicated level; suggested part names from the vision model.
+// Link: regions.html?ID=<initials>[&item=comb_hair__original__0]   (legacy &obj=comb_hair = that object's level 0)
 const SHEET_URL =
   "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
-const OBJECTS = {  // suggested names: the vision model's parts (vlm_parts.py)
-  comb_hair: { label: "comb", suggest: ["Handle", "Spine", "Teeth"] },
-  scoop_stir_soup: { label: "ladle", suggest: ["Handle", "Bowl"] },
-};
 const COLORS = ["#e6194b", "#3cb44b", "#4363d8", "#f58231", "#911eb4", "#42d4f4", "#f032e6", "#9a6324"];
 const N = 256;  // interpretation grid
 
-(function () {
+(async function () {
   const params = new URLSearchParams(location.search);
   const participant = (params.get("ID") || params.get("PROLIFIC_PID") || "").trim();
   const $ = (id) => document.getElementById(id);
+  const ITEMS = await fetch("regions_items.json", { cache: "no-cache" }).then((r) => r.json());
+  const byKey = Object.fromEntries(ITEMS.map((it) => [it.key, it]));
+  const savedKey = (k) => `part-regions-saved-${k}-${participant || "anon"}`;
+  const isSaved = (k) => { try { return !!localStorage.getItem(savedKey(k)); } catch (e) { return false; } };
   const sel = $("obj");
-  sel.innerHTML = Object.entries(OBJECTS).map(([k, o]) => `<option value="${k}">${o.label}</option>`).join("");
-  if (OBJECTS[params.get("obj")]) sel.value = params.get("obj");
+  function fillSelect() {
+    const cur = sel.value;
+    const groups = [...new Set(ITEMS.map((it) => it.object))];
+    sel.innerHTML = groups.map((o) => `<optgroup label="${o.replace(/_/g, " ")} (${ITEMS.find((it) => it.object === o).task})">${
+      ITEMS.filter((it) => it.object === o).map((it) => `<option value="${it.key}">${isSaved(it.key) ? "✓ " : ""}${it.label}</option>`).join("")
+    }</optgroup>`).join("");
+    if (cur) sel.value = cur;
+  }
+  fillSelect();
+  const wanted = params.get("item") || (params.get("obj") ? `${params.get("obj")}__original__0` : "");
+  if (byKey[wanted]) sel.value = wanted;
   const photoC = $("photo"), fillC = $("fill"), drawC = $("draw");
   const W = photoC.width, H = photoC.height;
-  let obj = sel.value, regions = [], current = null, active = -1, silhouette = null, img = null;
-  const key = () => `part-regions-${obj}-${participant || "anon"}`;
+  let item = byKey[sel.value], regions = [], current = null, active = -1, silhouette = null, img = null;
+  const key = () => `part-regions-${item.key}-${participant || "anon"}`;
   const save = () => { try { localStorage.setItem(key(), JSON.stringify(regions)); } catch (e) { /* blocked */ } };
-  const loadSaved = () => { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } };
+  const loadSaved = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key()));
+      if (v) return v;
+      // outlines drawn before items existed were kept per object (the novel object, level 0)
+      return item.kind === "original" ? JSON.parse(localStorage.getItem(`part-regions-${item.object}-${participant || "anon"}`)) || [] : [];
+    } catch (e) { return []; }
+  };
   const status = (t) => ($("status").textContent = t);
   const colourOf = (i) => COLORS[i % COLORS.length];
 
   // ---- photo + silhouette
   function loadObject() {
-    obj = sel.value; regions = loadSaved(); current = null; active = -1;
-    $("suggest").innerHTML = OBJECTS[obj].suggest.map((s) => `<button type="button" data-name="${s}">${s}</button>`).join("");
+    item = byKey[sel.value]; regions = loadSaved(); current = null; active = -1;
+    $("suggest").innerHTML = (item.suggest || []).map((s) => `<button type="button" data-name="${s}">${s}</button>`).join("");
     $("suggest").querySelectorAll("button").forEach((b) => (b.onclick = () => startRegion(b.dataset.name)));
     img = new Image();
     img.onload = () => {
@@ -47,7 +66,7 @@ const N = 256;  // interpretation grid
       for (let i = 0; i < N * N; i++) silhouette[i] = Math.min(d[4 * i], d[4 * i + 1], d[4 * i + 2]) < 235 ? 1 : 0;
       renderAll();
     };
-    img.src = `images/${obj}__original__0.jpg`;
+    img.src = item.image;
     status("");
   }
 
@@ -179,21 +198,25 @@ const N = 256;  // interpretation grid
   sel.onchange = () => { if (current) finishRegion(); loadObject(); };
 
   // ---- save / download
-  const payload = () => ({ study: "part_regions", object: obj, participant_id: participant, saved_at: new Date().toISOString(),
-                           image: `images/${obj}__original__0.jpg`, coords: "fractions of the image width / height",
-                           regions });
+  const payload = () => ({ study: "part_regions", object: item.object, item: item.key, kind: item.kind,
+                           level: item.level, participant_id: participant, saved_at: new Date().toISOString(),
+                           image: item.image, coords: "fractions of the image width / height", regions });
   $("save").onclick = () => {
     if (!regions.length) { status("Draw at least one part first."); return; }
     status("Saving…");
     fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
                        body: JSON.stringify({ participant: participant || "(no ID)", group: "part-regions", results: payload() }) })
-      .then(() => status(`Saved ${regions.length} part${regions.length === 1 ? "" : "s"} for the ${OBJECTS[obj].label}.`))
+      .then(() => {
+        try { localStorage.setItem(savedKey(item.key), new Date().toISOString()); } catch (e) { /* blocked */ }
+        fillSelect();
+        status(`Saved ${regions.length} part${regions.length === 1 ? "" : "s"} for ${item.object.replace(/_/g, " ")} · ${item.label}.`);
+      })
       .catch(() => status("Could not reach the sheet. Use Download instead, or try again."));
   };
   $("download").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(payload(), null, 1)], { type: "application/json" }));
-    a.download = `part_regions_${obj}.json`;
+    a.download = `part_regions_${item.key}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
