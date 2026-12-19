@@ -1,4 +1,22 @@
 {
+ "comb_hair__canonical__0": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Spine",
+     "surface_share": 0.54
+    },
+    {
+     "part": "part_01",
+     "name": "Teeth",
+     "surface_share": 0.559
+    }
+   ]
+  }
+ },
  "comb_hair__original__0": {
   "completed": {
    "source": "X-Part",
@@ -46,17 +64,122 @@
     {
      "part": "part_00",
      "name": "Spine",
-     "surface_share": 0.257
+     "surface_share": 0.256
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.312
+     "surface_share": 0.315
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.431
+     "surface_share": 0.443
+    }
+   ]
+  }
+ },
+ "comb_hair__remove__3": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Grip / spine",
+     "surface_share": 0.524
+    },
+    {
+     "part": "part_01",
+     "name": "Teeth",
+     "surface_share": 0.513
+    }
+   ]
+  }
+ },
+ "cut_food__canonical__0": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Blade",
+     "surface_share": 0.559
+    },
+    {
+     "part": "part_01",
+     "name": "Bolster",
+     "surface_share": 0.077
+    },
+    {
+     "part": "part_02",
+     "name": "Handle",
+     "surface_share": 0.393
+    }
+   ]
+  }
+ },
+ "cut_food__original__0": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Blade",
+     "surface_share": 0.58
+    },
+    {
+     "part": "part_01",
+     "name": "Handle",
+     "surface_share": 0.453
+    }
+   ]
+  }
+ },
+ "cut_food__remove__3": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Blade",
+     "surface_share": 0.206
+    },
+    {
+     "part": "part_01",
+     "name": "Handle",
+     "surface_share": 0.794
+    }
+   ]
+  }
+ },
+ "dig_soil__canonical__0": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Ferrule",
+     "surface_share": 0.048
+    },
+    {
+     "part": "part_01",
+     "name": "Shank",
+     "surface_share": 0.05
+    },
+    {
+     "part": "part_02",
+     "name": "Handle",
+     "surface_share": 0.348
+    },
+    {
+     "part": "part_03",
+     "name": "Blade",
+     "surface_share": 0.589
     }
    ]
   }
@@ -74,7 +197,7 @@
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.406
+     "surface_share": 0.428
     }
    ]
   }
