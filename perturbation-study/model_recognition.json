@@ -434,10 +434,10 @@
      true,
      true,
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 5
    },
    "claude-sonnet-5.5": {
     "correct": [
@@ -445,10 +445,10 @@
      true,
      true,
      true,
-     false,
-     false
+     true,
+     true
     ],
-    "last_recognised": 3
+    "last_recognised": 5
    },
    "glm-5v-turbo": {
     "correct": [
@@ -457,9 +457,9 @@
      true,
      true,
      true,
-     false
+     true
     ],
-    "last_recognised": 4
+    "last_recognised": 5
    }
   },
   "hammer_nail/deform": {
@@ -4819,141 +4819,6 @@
   },
   {
    "model": "google/gemini-3.8-flash",
-   "position": 1,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "watering a plant",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 6,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 7,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 8,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "watering a plant",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
-   "position": 13,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 7,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 8,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 9,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "supporting a human or item",
-   "correct": false
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 11,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.5",
-   "position": 12,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 0,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 3,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 1,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 4,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 2,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 2,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 6,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 1,
-   "choice": "hammering a nail into a wooden board",
-   "correct": true
-  },
-  {
-   "model": "z-ai/glm-5v-turbo",
-   "position": 13,
-   "object": "hammer_nail",
-   "perturbation": "add",
-   "level": 5,
-   "choice": "pouring liquid into a narrow-necked bottle without spilling",
-   "correct": false
-  },
-  {
-   "model": "google/gemini-3.8-flash",
    "position": 0,
    "object": "insert_screw",
    "perturbation": "add",
@@ -7786,6 +7651,141 @@
    "level": 5,
    "choice": "scratching an itch in the middle of one's own back",
    "correct": false
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 0,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 1,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 2,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 3,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "google/gemini-3.8-flash",
+   "position": 4,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 0,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 1,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 2,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 3,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "anthropic/claude-sonnet-5.5",
+   "position": 4,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 0,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 5,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 1,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 3,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 2,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 1,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 3,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 2,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
+  },
+  {
+   "model": "z-ai/glm-5v-turbo",
+   "position": 4,
+   "object": "hammer_nail",
+   "perturbation": "add",
+   "level": 4,
+   "choice": "hammering a nail into a wooden board",
+   "correct": true
   }
  ]
 }
