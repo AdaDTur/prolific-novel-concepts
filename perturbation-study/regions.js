@@ -20,9 +20,13 @@ const N = 256;  // interpretation grid
   const participant = (params.get("ID") || params.get("PROLIFIC_PID") || "").trim();
   const $ = (id) => document.getElementById(id);
   const ITEMS = await fetch("regions_items.json", { cache: "no-cache" }).then((r) => r.json());
+  // the newest save per item from the study sheet (nvrd/embodied/pull_regions.py): shown when this browser has no
+  // outlines of its own for an item, and counted as saved
+  let SAVED = {};
+  try { SAVED = await fetch("regions_saved.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})); } catch (e) {}
   const byKey = Object.fromEntries(ITEMS.map((it) => [it.key, it]));
   const savedKey = (k) => `part-regions-saved-${k}-${participant || "anon"}`;
-  const isSaved = (k) => { try { return !!localStorage.getItem(savedKey(k)); } catch (e) { return false; } };
+  const isSaved = (k) => { if (SAVED[k]) return true; try { return !!localStorage.getItem(savedKey(k)); } catch (e) { return false; } };
   const sel = $("obj");
   function fillSelect() {
     const cur = sel.value;
@@ -45,7 +49,9 @@ const N = 256;  // interpretation grid
       const v = JSON.parse(localStorage.getItem(key()));
       if (v) return v;
       // outlines drawn before items existed were kept per object (the novel object, level 0)
-      return item.kind === "original" ? JSON.parse(localStorage.getItem(`part-regions-${item.object}-${participant || "anon"}`)) || [] : [];
+      const legacy = item.kind === "original" ? JSON.parse(localStorage.getItem(`part-regions-${item.object}-${participant || "anon"}`)) : null;
+      if (legacy && legacy.length) return legacy;
+      return SAVED[item.key] ? JSON.parse(JSON.stringify(SAVED[item.key].regions)) : [];
     } catch (e) { return []; }
   };
   const status = (t) => ($("status").textContent = t);
