@@ -166,3 +166,4 @@ main.with-viewer { padding-bottom: 380px; }
 .chip { width: 13px; height: 13px; border-radius: 3px; border: 1px solid var(--line); }
 .pname { cursor: pointer; overflow-wrap: anywhere; }
 .pshare { color: var(--muted); font-variant-numeric: tabular-nums; }
+.seg button:disabled { color: #b8b8b8; cursor: default; }

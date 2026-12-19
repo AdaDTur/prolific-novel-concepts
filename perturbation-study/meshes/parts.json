@@ -1,36 +1,64 @@
 {
  "comb_hair__original__0": {
-  "n_parts": 7,
-  "generator": "tencent/Hunyuan3D-Part (P3-SAM + X-Part light)",
-  "parts": [
-   {
-    "part": "part_00",
-    "surface_share": 0.078
-   },
-   {
-    "part": "part_01",
-    "surface_share": 0.072
-   },
-   {
-    "part": "part_02",
-    "surface_share": 0.041
-   },
-   {
-    "part": "part_03",
-    "surface_share": 0.146
-   },
-   {
-    "part": "part_04",
-    "surface_share": 0.049
-   },
-   {
-    "part": "part_05",
-    "surface_share": 0.212
-   },
-   {
-    "part": "part_06",
-    "surface_share": 0.401
-   }
-  ]
+  "completed": {
+   "source": "X-Part",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": null,
+     "surface_share": 0.078
+    },
+    {
+     "part": "part_01",
+     "name": null,
+     "surface_share": 0.072
+    },
+    {
+     "part": "part_02",
+     "name": null,
+     "surface_share": 0.041
+    },
+    {
+     "part": "part_03",
+     "name": null,
+     "surface_share": 0.146
+    },
+    {
+     "part": "part_04",
+     "name": null,
+     "surface_share": 0.049
+    },
+    {
+     "part": "part_05",
+     "name": null,
+     "surface_share": 0.212
+    },
+    {
+     "part": "part_06",
+     "name": null,
+     "surface_share": 0.401
+    }
+   ]
+  },
+  "split": {
+   "source": "hand-drawn regions",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Handle",
+     "surface_share": 0.438
+    },
+    {
+     "part": "part_01",
+     "name": "Spine",
+     "surface_share": 0.27
+    },
+    {
+     "part": "part_02",
+     "name": "Teeth",
+     "surface_share": 0.292
+    }
+   ]
+  }
  }
 }
