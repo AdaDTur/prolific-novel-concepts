@@ -46,17 +46,17 @@
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.438
+     "surface_share": 0.445
     },
     {
      "part": "part_01",
      "name": "Spine",
-     "surface_share": 0.27
+     "surface_share": 0.251
     },
     {
      "part": "part_02",
      "name": "Teeth",
-     "surface_share": 0.292
+     "surface_share": 0.304
     }
    ]
   }
