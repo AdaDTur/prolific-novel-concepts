@@ -1,1 +1,10 @@
-{}
+{
+ "comb_hair__canonical__0|split": {
+  "verdict": "needs_fix",
+  "note": "End tines at both ends go with the spine: the photo outline lands about half a tine off on the 3D mesh (projection limit on thin repeated parts). Needs 3D painting.",
+  "at": "2026-12-19T15:00:39.000Z",
+  "mesh_updated": "2026-12-19T14:58:41Z",
+  "source": "hand-drawn regions",
+  "participant_id": "(flagged by Claude)"
+ }
+}
