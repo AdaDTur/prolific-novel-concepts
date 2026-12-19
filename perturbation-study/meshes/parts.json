@@ -3,16 +3,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:45:32Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spine",
-     "surface_share": 0.54
+     "surface_share": 0.476
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.559
+     "surface_share": 0.524
     }
    ]
   }
@@ -20,6 +21,7 @@
  "comb_hair__original__0": {
   "completed": {
    "source": "X-Part",
+   "updated": "2026-12-16T18:28:09Z",
    "parts": [
     {
      "part": "part_00",
@@ -60,6 +62,7 @@
   },
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:45:32Z",
    "parts": [
     {
      "part": "part_00",
@@ -69,12 +72,12 @@
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.315
+     "surface_share": 0.313
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.443
+     "surface_share": 0.431
     }
    ]
   }
@@ -83,16 +86,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:45:31Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Grip / spine",
-     "surface_share": 0.524
+     "surface_share": 0.506
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.513
+     "surface_share": 0.494
     }
    ]
   }
@@ -101,11 +105,12 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:45:28Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Blade",
-     "surface_share": 0.559
+     "surface_share": 0.546
     },
     {
      "part": "part_01",
@@ -115,7 +120,7 @@
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.393
+     "surface_share": 0.377
     }
    ]
   }
@@ -124,16 +129,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:45:56Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Blade",
-     "surface_share": 0.58
+     "surface_share": 0.563
     },
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.453
+     "surface_share": 0.437
     }
    ]
   }
@@ -142,6 +148,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:46:00Z",
    "parts": [
     {
      "part": "part_00",
@@ -160,6 +167,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:46:02Z",
    "parts": [
     {
      "part": "part_00",
@@ -169,17 +177,17 @@
     {
      "part": "part_01",
      "name": "Shank",
-     "surface_share": 0.05
+     "surface_share": 0.045
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.348
+     "surface_share": 0.33
     },
     {
      "part": "part_03",
      "name": "Blade",
-     "surface_share": 0.589
+     "surface_share": 0.577
     }
    ]
   }
@@ -188,6 +196,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
+   "updated": "2026-12-19T14:46:00Z",
    "parts": [
     {
      "part": "part_00",
@@ -197,7 +206,7 @@
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.428
+     "surface_share": 0.406
     }
    ]
   }

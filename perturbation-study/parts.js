@@ -11,6 +11,18 @@
   let index = {};
   try { index = await fetch("meshes/parts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})); } catch (e) {}
   const names = Object.keys(index).sort();
+  // verdicts (2026-12-19): Good / Needs fix + note per image and version, kept in this browser and sent to the study
+  // sheet (group "part-mesh-review"); part_verdicts.json (written by nvrd/embodied/pull_regions.py) holds the newest
+  // ones from the sheet, so they show on any browser
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbywIgg7tMNJVidcxyG25I9tU15H0CYPm_BQvs_DGCQIvBmGtjBsiIClNdRVg9ZNy9W5Rw/exec";
+  const participant = (new URLSearchParams(location.search).get("ID") || "").trim();
+  let SERVER_VERDICTS = {};
+  try { SERVER_VERDICTS = await fetch("part_verdicts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})); } catch (e) {}
+  const vKey = (n, m) => `part-verdict-${n}-${m}-${participant || "anon"}`;
+  const getVerdict = (n, m) => {
+    try { const v = JSON.parse(localStorage.getItem(vKey(n, m))); if (v) return v; } catch (e) {}
+    return SERVER_VERDICTS[`${n}|${m}`] || null;
+  };
   if (!names.length) return;
   const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const POSES = [[0, 15, "turn 0°"], [45, 15, "turn 45°"], [90, 15, "turn 90°"], [135, 15, "turn 135°"],
@@ -39,11 +51,18 @@
       <div class="pv-wrap"><div class="pv" id="pv"><div class="pv-status" id="pv-status">Loading parts…</div></div>
         <div class="viewer-hint">Drag to rotate · scroll to zoom · right-drag to pan · click a part</div></div>
       <div class="pcontrols">
-        <label class="prow">Object <select id="p-obj">${names.map((n) => `<option value="${n}">${label(n)}</option>`).join("")}</select></label>
+        <label class="prow">Object <select id="p-obj"></select></label>
         <div class="seg" role="group" aria-label="Which parts to show">
           <button type="button" id="pm-completed" aria-pressed="true">Completed parts</button><button type="button" id="pm-split" aria-pressed="false">Split surface</button>
         </div>
         <p class="pnote" id="pm-note"></p>
+        <div class="verdict" id="verdict">
+          <div class="prow"><span>This version:</span>
+            <button type="button" class="vbtn good" id="v-good">Good</button>
+            <button type="button" class="vbtn bad" id="v-bad">Needs fix</button></div>
+          <textarea id="v-note" rows="2" placeholder="What needs fixing? (optional)"></textarea>
+          <p class="pnote" id="v-status"></p>
+        </div>
         <label class="prow">Explode <input type="range" id="p-explode" min="0" max="100" value="0" /></label>
         <div class="prow"><label><input type="checkbox" id="p-bypart" /> Colour by part</label>
           <button type="button" class="pbtn" id="p-showall">Show all parts</button></div>
@@ -100,6 +119,38 @@
     cam.position.copy(S.center).add(new THREE.Vector3(S.radius * 1.2, S.radius * 0.45, S.radius * 1.2));  // fits tall objects (ladle)
     ctl.target.copy(S.center); ctl.update();
   }
+  function markOf(n) {  // menu mark: needs fix anywhere -> ✗, every existing version good -> ✓
+    const vs = ["completed", "split"].filter((m) => index[n][m]).map((m) => getVerdict(n, m));
+    if (vs.some((v) => v && v.verdict === "needs_fix")) return "✗ ";
+    if (vs.length && vs.every((v) => v && v.verdict === "good")) return "✓ ";
+    return "";
+  }
+  function fillMenu() {
+    $("p-obj").innerHTML = names.map((n) => `<option value="${n}">${markOf(n)}${label(n)}</option>`).join("");
+    $("p-obj").value = S.name;
+  }
+  function showVerdict() {
+    const v = getVerdict(S.name, S.mode), cur = ((index[S.name] || {})[S.mode] || {}).updated;
+    $("v-good").setAttribute("aria-pressed", String(!!v && v.verdict === "good"));
+    $("v-bad").setAttribute("aria-pressed", String(!!v && v.verdict === "needs_fix"));
+    $("v-note").value = (v && v.note) || "";
+    $("v-status").textContent = !v ? "Not reviewed yet."
+      : v.mesh_updated && cur && v.mesh_updated < cur ? "Your verdict was for an earlier version of this mesh; it has been regenerated since."
+      : `Saved ${new Date(v.at).toLocaleString()}.`;
+  }
+  function saveVerdict(verdict) {
+    const entry = (index[S.name] || {})[S.mode] || {};
+    const prev = getVerdict(S.name, S.mode);
+    const v = { verdict: verdict || (prev && prev.verdict) || null, note: $("v-note").value.trim(),
+                at: new Date().toISOString(), mesh_updated: entry.updated || null };
+    if (!v.verdict) { $("v-status").textContent = "Pick Good or Needs fix first."; return; }
+    try { localStorage.setItem(vKey(S.name, S.mode), JSON.stringify(v)); } catch (e) {}
+    fillMenu(); showVerdict();
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ participant: participant || "(no ID)", group: "part-mesh-review",
+        results: { study: "part_mesh_review", item: S.name, version: S.mode, source: entry.source, participant_id: participant, ...v } }) })
+      .catch(() => ($("v-status").textContent = "Saved in this browser; could not reach the sheet (it will be sent with your next change)."));
+  }
   function load() {
     const entry = index[S.name] || {};
     if (!entry[S.mode]) S.mode = S.mode === "completed" ? "split" : "completed";  // this version does not exist yet
@@ -111,6 +162,7 @@
     $("pm-split").disabled = !entry.split;
     $("pm-split").textContent = (entry.split || {}).source === "hand-drawn regions" ? "Split (hand-drawn regions)" : "Split surface";
     $("pm-note").textContent = NOTES[`${mode}:${src}`] || NOTES[mode];
+    showVerdict();
     $("part-now").textContent = "";
     clear(); list(); status.hidden = false; status.textContent = "Loading parts…";
     new THREE.GLTFLoader().load(`meshes/parts/${name}__${mode}.glb`, (gltf) => {
@@ -203,6 +255,10 @@
     homeView(); ctl.enabled = true; S.playing = false;
     list(); $("part-now").textContent = `Selected: ${pretty(p)}`;
   }
+  $("v-good").addEventListener("click", () => saveVerdict("good"));
+  $("v-bad").addEventListener("click", () => saveVerdict("needs_fix"));
+  $("v-note").addEventListener("change", () => saveVerdict(null));
+  fillMenu();
   $("p-explode").addEventListener("input", explode);
   $("p-bypart").addEventListener("change", colours);
   $("p-showall").addEventListener("click", () => { S.parts.forEach((p) => (p.group.visible = true)); list(); });
