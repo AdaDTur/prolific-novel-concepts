@@ -21,42 +21,22 @@
  "comb_hair__original__0": {
   "completed": {
    "source": "X-Part",
-   "updated": "2026-12-16T18:28:09Z",
+   "updated": "2026-12-20T06:04:45Z",
    "parts": [
     {
      "part": "part_00",
-     "name": null,
-     "surface_share": 0.078
+     "name": "Teeth",
+     "surface_share": 0.304
     },
     {
      "part": "part_01",
-     "name": null,
-     "surface_share": 0.072
+     "name": "Spine",
+     "surface_share": 0.271
     },
     {
      "part": "part_02",
-     "name": null,
-     "surface_share": 0.041
-    },
-    {
-     "part": "part_03",
-     "name": null,
-     "surface_share": 0.146
-    },
-    {
-     "part": "part_04",
-     "name": null,
-     "surface_share": 0.049
-    },
-    {
-     "part": "part_05",
-     "name": null,
-     "surface_share": 0.212
-    },
-    {
-     "part": "part_06",
-     "name": null,
-     "surface_share": 0.401
+     "name": "Handle",
+     "surface_share": 0.426
     }
    ]
   },
@@ -193,7 +173,22 @@
   }
  },
  "scoop_stir_soup__original__0": {
-  "completed": null,
+  "completed": {
+   "source": "X-Part",
+   "updated": "2026-12-20T06:06:05Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Bowl",
+     "surface_share": 0.539
+    },
+    {
+     "part": "part_01",
+     "name": "Handle",
+     "surface_share": 0.461
+    }
+   ]
+  },
   "split": {
    "source": "hand-drawn regions",
    "updated": "2026-12-19T14:59:09Z",

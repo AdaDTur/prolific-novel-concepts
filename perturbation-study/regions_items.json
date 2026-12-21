@@ -27,6 +27,37 @@
   ]
  },
  {
+  "key": "comb_hair__deform__2",
+  "object": "comb_hair",
+  "kind": "deform",
+  "level": 2,
+  "label": "shape deformation, level 2 (selected)",
+  "image": "images/comb_hair__deform__2.jpg",
+  "task": "detangling and combing hair",
+  "suggest": [
+   "Handle",
+   "Comb spine",
+   "Teeth"
+  ]
+ },
+ {
+  "key": "comb_hair__add__5",
+  "object": "comb_hair",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/comb_hair__add__5.jpg",
+  "task": "detangling and combing hair",
+  "suggest": [
+   "Handle",
+   "Spray dispenser",
+   "Wide-tooth comb",
+   "Massage pad",
+   "Fine-tooth comb",
+   "Hair pick"
+  ]
+ },
+ {
   "key": "comb_hair__remove__3",
   "object": "comb_hair",
   "kind": "remove",
@@ -64,6 +95,35 @@
   "suggest": [
    "Handle",
    "Blade"
+  ]
+ },
+ {
+  "key": "cut_food__deform__5",
+  "object": "cut_food",
+  "kind": "deform",
+  "level": 5,
+  "label": "shape deformation, level 5 (selected)",
+  "image": "images/cut_food__deform__5.jpg",
+  "task": "cutting food",
+  "suggest": [
+   "Blade",
+   "Handle"
+  ]
+ },
+ {
+  "key": "cut_food__add__5",
+  "object": "cut_food",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/cut_food__add__5.jpg",
+  "task": "cutting food",
+  "suggest": [
+   "Blade",
+   "Handle",
+   "Grater",
+   "Slider",
+   "Fold-out fork"
   ]
  },
  {
@@ -105,6 +165,37 @@
   "suggest": [
    "Handle",
    "Blade"
+  ]
+ },
+ {
+  "key": "dig_soil__deform__5",
+  "object": "dig_soil",
+  "kind": "deform",
+  "level": 5,
+  "label": "shape deformation, level 5 (selected)",
+  "image": "images/dig_soil__deform__5.jpg",
+  "task": "digging a small hole in garden soil",
+  "suggest": [
+   "Handle",
+   "Neck",
+   "Digging blade"
+  ]
+ },
+ {
+  "key": "dig_soil__add__5",
+  "object": "dig_soil",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/dig_soil__add__5.jpg",
+  "task": "digging a small hole in garden soil",
+  "suggest": [
+   "Handle",
+   "Trowel blade",
+   "Sifting compartment",
+   "Pruning blade",
+   "Cultivator tines",
+   "Sprayer"
   ]
  },
  {
@@ -150,6 +241,37 @@
   ]
  },
  {
+  "key": "hammer_nail__deform__2",
+  "object": "hammer_nail",
+  "kind": "deform",
+  "level": 2,
+  "label": "shape deformation, level 2 (selected)",
+  "image": "images/hammer_nail__deform__2.jpg",
+  "task": "hammering a nail into a wooden board",
+  "suggest": [
+   "Hammer head",
+   "Claw",
+   "Handle"
+  ]
+ },
+ {
+  "key": "hammer_nail__add__5",
+  "object": "hammer_nail",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/hammer_nail__add__5.jpg",
+  "task": "hammering a nail into a wooden board",
+  "suggest": [
+   "Hammer head",
+   "Handle",
+   "Claw",
+   "Work light",
+   "Saw",
+   "Utility knife"
+  ]
+ },
+ {
   "key": "hammer_nail__remove__2",
   "object": "hammer_nail",
   "kind": "remove",
@@ -188,6 +310,37 @@
    "Handle",
    "Shaft",
    "Phillips tip"
+  ]
+ },
+ {
+  "key": "insert_screw__deform__4",
+  "object": "insert_screw",
+  "kind": "deform",
+  "level": 4,
+  "label": "shape deformation, level 4 (selected)",
+  "image": "images/insert_screw__deform__4.jpg",
+  "task": "driving a screw into a piece of wood",
+  "suggest": [
+   "Handle",
+   "Shaft",
+   "Phillips tip"
+  ]
+ },
+ {
+  "key": "insert_screw__add__5",
+  "object": "insert_screw",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/insert_screw__add__5.jpg",
+  "task": "driving a screw into a piece of wood",
+  "suggest": [
+   "Handle and controls",
+   "Screwdriver shaft and tip",
+   "Folding work light",
+   "Tape measure",
+   "Spirit level",
+   "Folding knife blade"
   ]
  },
  {
@@ -233,6 +386,37 @@
   ]
  },
  {
+  "key": "peel_vegetable__deform__5",
+  "object": "peel_vegetable",
+  "kind": "deform",
+  "level": 5,
+  "label": "shape deformation, level 5 (selected)",
+  "image": "images/peel_vegetable__deform__5.jpg",
+  "task": "peeling the skin off a potato",
+  "suggest": [
+   "Handle",
+   "Peeler head",
+   "Peeling blade"
+  ]
+ },
+ {
+  "key": "peel_vegetable__add__5",
+  "object": "peel_vegetable",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/peel_vegetable__add__5.jpg",
+  "task": "peeling the skin off a potato",
+  "suggest": [
+   "Handle and body",
+   "Peeling blade",
+   "Measuring tape",
+   "Coring tube",
+   "Serrated insert",
+   "Hinged attachment"
+  ]
+ },
+ {
   "key": "peel_vegetable__remove__2",
   "object": "peel_vegetable",
   "kind": "remove",
@@ -274,6 +458,22 @@
   ]
  },
  {
+  "key": "roll_dough__add__2",
+  "object": "roll_dough",
+  "kind": "add",
+  "level": 2,
+  "label": "part addition, level 2 (selected)",
+  "image": "images/roll_dough__add__2.jpg",
+  "task": "rolling out dough flat",
+  "suggest": [
+   "Handle and frame",
+   "Dough roller",
+   "Roller end caps",
+   "Adjustment dial",
+   "Adjustable guide assembly"
+  ]
+ },
+ {
   "key": "roll_dough__remove__1",
   "object": "roll_dough",
   "kind": "remove",
@@ -311,6 +511,36 @@
   "suggest": [
    "Handle",
    "Bowl"
+  ]
+ },
+ {
+  "key": "scoop_stir_soup__deform__1",
+  "object": "scoop_stir_soup",
+  "kind": "deform",
+  "level": 1,
+  "label": "shape deformation, level 1 (selected)",
+  "image": "images/scoop_stir_soup__deform__1.jpg",
+  "task": "scooping and stirring soup",
+  "suggest": [
+   "Bowl",
+   "Handle"
+  ]
+ },
+ {
+  "key": "scoop_stir_soup__add__4",
+  "object": "scoop_stir_soup",
+  "kind": "add",
+  "level": 4,
+  "label": "part addition, level 4 (selected)",
+  "image": "images/scoop_stir_soup__add__4.jpg",
+  "task": "scooping and stirring soup",
+  "suggest": [
+   "Handle and support frame",
+   "Scooping bowl",
+   "Hinged strainer",
+   "Mesh infuser",
+   "Water reservoir",
+   "Filter funnel"
   ]
  },
  {
@@ -355,6 +585,39 @@
    "Cutting jaws",
    "Pivot bolt",
    "Return spring"
+  ]
+ },
+ {
+  "key": "snip_stems__deform__5",
+  "object": "snip_stems",
+  "kind": "deform",
+  "level": 5,
+  "label": "shape deformation, level 5 (selected)",
+  "image": "images/snip_stems__deform__5.jpg",
+  "task": "snipping the stems of cut flowers",
+  "suggest": [
+   "Upper handle",
+   "Lower handle",
+   "Cutting jaws",
+   "Pivot pin",
+   "Return spring"
+  ]
+ },
+ {
+  "key": "snip_stems__add__5",
+  "object": "snip_stems",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/snip_stems__add__5.jpg",
+  "task": "snipping the stems of cut flowers",
+  "suggest": [
+   "Cutting head",
+   "Upper handle",
+   "Lower handle",
+   "Return spring",
+   "Work light",
+   "Clippings container"
   ]
  },
  {
@@ -407,6 +670,39 @@
   ]
  },
  {
+  "key": "squeeze_juice__deform__2",
+  "object": "squeeze_juice",
+  "kind": "deform",
+  "level": 2,
+  "label": "shape deformation, level 2 (selected)",
+  "image": "images/squeeze_juice__deform__2.jpg",
+  "task": "squeezing juice out of a citrus fruit",
+  "suggest": [
+   "Handle",
+   "Reaming cone",
+   "Straining bowl",
+   "Pouring spout",
+   "Supporting base"
+  ]
+ },
+ {
+  "key": "squeeze_juice__add__5",
+  "object": "squeeze_juice",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/squeeze_juice__add__5.jpg",
+  "task": "squeezing juice out of a citrus fruit",
+  "suggest": [
+   "Handle",
+   "Reaming cone",
+   "Strainer and supporting body",
+   "Juice jug",
+   "Seed-catching drawer",
+   "Pulp-control assembly"
+  ]
+ },
+ {
   "key": "squeeze_juice__remove__5",
   "object": "squeeze_juice",
   "kind": "remove",
@@ -448,6 +744,39 @@
    "Spout",
    "Sprinkler head",
    "Filling lid"
+  ]
+ },
+ {
+  "key": "water_plant__deform__1",
+  "object": "water_plant",
+  "kind": "deform",
+  "level": 1,
+  "label": "shape deformation, level 1 (selected)",
+  "image": "images/water_plant__deform__1.jpg",
+  "task": "watering a plant",
+  "suggest": [
+   "Water reservoir",
+   "Handle",
+   "Spout",
+   "Sprinkler head",
+   "Fill lid"
+  ]
+ },
+ {
+  "key": "water_plant__add__5",
+  "object": "water_plant",
+  "kind": "add",
+  "level": 5,
+  "label": "part addition, level 5 (selected)",
+  "image": "images/water_plant__add__5.jpg",
+  "task": "watering a plant",
+  "suggest": [
+   "Water reservoir",
+   "Handle",
+   "Watering spout",
+   "Solar panel",
+   "Watering controls and gauge",
+   "Retractable hose and sprayer"
   ]
  },
  {

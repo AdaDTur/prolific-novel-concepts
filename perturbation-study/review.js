@@ -9,8 +9,8 @@
 // 2026-12-16: two views, picked with the dropdown at the top (and kept in the URL hash, #images / #meshes):
 //   images  every object's deform / add / remove sequence as images 0-5 (from stimuli.json), click to enlarge
 //   meshes  the 3D mesh cards below, with the floating viewer
-const PERTS = ["deform", "remove"];
-const NAMES = { deform: "shape deformation", remove: "part removal" };
+const PERTS = ["deform", "add", "remove"];  // 2026-12-21: + part addition (selected in adjudication round 3)
+const NAMES = { deform: "shape deformation", add: "part addition", remove: "part removal" };
 const MESH_COLOR = 0x8f96a3;
 
 (async function () {
