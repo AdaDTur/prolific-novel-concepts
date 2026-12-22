@@ -23,6 +23,13 @@
     try { const v = JSON.parse(localStorage.getItem(vKey(n, m))); if (v) return v; } catch (e) {}
     return SERVER_VERDICTS[`${n}|${m}`] || null;
   };
+  // 2026-12-22 (user): a "Needs fix" given for an earlier version of the mesh is cleared once the mesh has been
+  // regenerated (shown as not reviewed, the old note kept for reference); "Good" stays, with a notice
+  const isStale = (n, m, v) => { const cur = ((index[n] || {})[m] || {}).updated; return !!(v && v.mesh_updated && cur && v.mesh_updated < cur); };
+  const currentVerdict = (n, m) => {
+    const v = getVerdict(n, m);
+    return v && v.verdict === "needs_fix" && isStale(n, m, v) ? { ...v, verdict: null, cleared: true } : v;
+  };
   if (!names.length) return;
   const REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   const POSES = [[0, 15, "turn 0°"], [45, 15, "turn 45°"], [90, 15, "turn 90°"], [135, 15, "turn 135°"],
@@ -120,7 +127,7 @@
     ctl.target.copy(S.center); ctl.update();
   }
   function markOf(n) {  // menu mark: needs fix anywhere -> ✗, every existing version good -> ✓
-    const vs = ["completed", "split"].filter((m) => index[n][m]).map((m) => getVerdict(n, m));
+    const vs = ["completed", "split"].filter((m) => index[n][m]).map((m) => currentVerdict(n, m));
     if (vs.some((v) => v && v.verdict === "needs_fix")) return "✗ ";
     if (vs.length && vs.every((v) => v && v.verdict === "good")) return "✓ ";
     return "";
@@ -130,12 +137,13 @@
     $("p-obj").value = S.name;
   }
   function showVerdict() {
-    const v = getVerdict(S.name, S.mode), cur = ((index[S.name] || {})[S.mode] || {}).updated;
+    const v = currentVerdict(S.name, S.mode);
     $("v-good").setAttribute("aria-pressed", String(!!v && v.verdict === "good"));
     $("v-bad").setAttribute("aria-pressed", String(!!v && v.verdict === "needs_fix"));
     $("v-note").value = (v && v.note) || "";
     $("v-status").textContent = !v ? "Not reviewed yet."
-      : v.mesh_updated && cur && v.mesh_updated < cur ? "Your verdict was for an earlier version of this mesh; it has been regenerated since."
+      : v.cleared ? "Regenerated since you marked it Needs fix (your note is above). Not reviewed yet: mark it again."
+      : isStale(S.name, S.mode, v) ? "You marked an earlier version Good; it has been regenerated since."
       : `Saved ${new Date(v.at).toLocaleString()}.`;
   }
   function saveVerdict(verdict) {
