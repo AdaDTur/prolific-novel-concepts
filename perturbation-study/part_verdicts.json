@@ -2,18 +2,18 @@
  "comb_hair__add__5|split": {
   "verdict": "needs_fix",
   "note": "Some parts (like the hair pick base and massager) go outside of the part boundaries I had annotated...",
-  "at": "2026-12-22T14:17:57.198Z",
-  "mesh_updated": "2026-12-22T14:04:29Z",
+  "at": "2026-12-22T15:19:29.643Z",
+  "mesh_updated": "2026-12-22T14:38:45Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
  "comb_hair__canonical__0|split": {
   "verdict": "needs_fix",
   "note": "Still after the smoother boundaries (2026-12-22): end tines at both ends go with the spine; the photo outline lands about half a tine off on the 3D mesh. Needs 3D painting.",
-  "at": "2026-12-22T13:22:16.000Z",
-  "mesh_updated": "2026-12-22T12:05:32Z",
+  "at": "2026-12-22T15:18:46.594Z",
+  "mesh_updated": "2026-12-22T14:38:35Z",
   "source": "hand-drawn regions",
-  "participant_id": "(flagged by Claude)"
+  "participant_id": "AD"
  },
  "comb_hair__deform__2|split": {
   "verdict": "good",
@@ -25,9 +25,9 @@
  },
  "comb_hair__original__0|split": {
   "verdict": "needs_fix",
-  "note": "One of the comb's tines is connected to the handle.",
-  "at": "2026-12-22T14:17:39.991Z",
-  "mesh_updated": "2026-12-22T14:04:59Z",
+  "note": "The left-most tine of the comb is connected to the handle part.",
+  "at": "2026-12-22T15:19:10.645Z",
+  "mesh_updated": "2026-12-22T14:38:34Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -42,8 +42,8 @@
  "cut_food__add__5|split": {
   "verdict": "needs_fix",
   "note": "The grater is not correctly partitioned, some of it is still attached to the handle.",
-  "at": "2026-12-22T13:53:21.150Z",
-  "mesh_updated": "2026-12-22T12:06:07Z",
+  "at": "2026-12-22T15:19:16.129Z",
+  "mesh_updated": "2026-12-22T14:04:22Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -81,9 +81,9 @@
  },
  "dig_soil__add__5|split": {
   "verdict": "needs_fix",
-  "note": "The sifting compartment is still connected to the blade (although this newest attempt is much closer!)",
-  "at": "2026-12-22T14:15:55.629Z",
-  "mesh_updated": "2026-12-22T14:04:27Z",
+  "note": "The sifting compartment is still connected to the blade.",
+  "at": "2026-12-22T15:19:43.161Z",
+  "mesh_updated": "2026-12-22T14:38:41Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -120,10 +120,10 @@
   "participant_id": "AD"
  },
  "hammer_nail__add__5|split": {
-  "verdict": "needs_fix",
-  "note": "The hammer head is not properly partitioned.",
-  "at": "2026-12-22T13:54:33.605Z",
-  "mesh_updated": "2026-12-22T13:43:06Z",
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T15:19:53.811Z",
+  "mesh_updated": "2026-12-22T14:04:22Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -144,10 +144,10 @@
   "participant_id": "AD"
  },
  "hammer_nail__original__0|split": {
-  "verdict": "needs_fix",
-  "note": "Hammer head was not properly partitioned again.",
-  "at": "2026-12-22T13:55:31.353Z",
-  "mesh_updated": "2026-12-22T13:43:36Z",
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T15:20:00.294Z",
+  "mesh_updated": "2026-12-22T14:04:21Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -192,18 +192,18 @@
   "participant_id": "AD"
  },
  "peel_vegetable__canonical__0|split": {
-  "verdict": "needs_fix",
+  "verdict": "good",
   "note": "Handle partition is super choppy and jagged.",
-  "at": "2026-12-22T14:16:50.408Z",
-  "mesh_updated": "2026-12-22T14:04:53Z",
+  "at": "2026-12-22T15:20:05.308Z",
+  "mesh_updated": "2026-12-22T14:38:34Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
  "peel_vegetable__deform__5|split": {
   "verdict": "needs_fix",
-  "note": "The peeling blade looks round and not sharp.",
-  "at": "2026-12-22T14:17:13.825Z",
-  "mesh_updated": "2026-12-22T13:58:24Z",
+  "note": "Bring back the old blade, this new one looks terrible.",
+  "at": "2026-12-22T15:20:26.513Z",
+  "mesh_updated": "2026-12-22T14:50:53Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
