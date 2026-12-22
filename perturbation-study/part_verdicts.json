@@ -1,4 +1,12 @@
 {
+ "comb_hair__add__5|split": {
+  "verdict": "needs_fix",
+  "note": "Make edges smoother. Some parts (like the light and massager) go outside of the part boundaries I had annotated...",
+  "at": "2026-12-22T11:54:21.655Z",
+  "mesh_updated": "2026-12-22T11:42:53Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
  "comb_hair__canonical__0|split": {
   "verdict": "needs_fix",
   "note": "End tines at both ends go with the spine: the photo outline lands about half a tine off on the 3D mesh (projection limit on thin repeated parts). Needs 3D painting.",
@@ -6,5 +14,69 @@
   "mesh_updated": "2026-12-19T14:58:41Z",
   "source": "hand-drawn regions",
   "participant_id": "(flagged by Claude)"
+ },
+ "comb_hair__deform__2|split": {
+  "verdict": "needs_fix",
+  "note": "Make boundaries smoother",
+  "at": "2026-12-22T11:54:38.376Z",
+  "mesh_updated": "2026-12-22T11:42:47Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "comb_hair__original__0|split": {
+  "verdict": "needs_fix",
+  "note": "Make boundaries smoother, make sure tines are connected and not separated.",
+  "at": "2026-12-22T11:42:55.880Z",
+  "mesh_updated": "2026-12-19T14:58:42Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "comb_hair__remove__3|split": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T11:42:27.779Z",
+  "mesh_updated": "2026-12-19T14:58:40Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "cut_food__canonical__0|split": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T11:43:08.229Z",
+  "mesh_updated": "2026-12-19T14:58:37Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "cut_food__original__0|split": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T11:43:15.892Z",
+  "mesh_updated": "2026-12-19T14:59:05Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "cut_food__remove__3|split": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T11:43:21.111Z",
+  "mesh_updated": "2026-12-19T14:59:10Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "dig_soil__canonical__0|split": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T11:43:28.661Z",
+  "mesh_updated": "2026-12-19T14:59:11Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "scoop_stir_soup__original__0|split": {
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T11:43:34.361Z",
+  "mesh_updated": "2026-12-19T14:59:09Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
  }
 }

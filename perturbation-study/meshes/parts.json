@@ -3,42 +3,42 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:42:53Z",
+   "updated": "2026-12-22T12:05:43Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spray dispenser",
-     "surface_share": 0.025
+     "surface_share": 0.026
     },
     {
      "part": "part_01",
      "name": "Massage pad",
-     "surface_share": 0.148
+     "surface_share": 0.137
     },
     {
      "part": "part_02",
      "name": "Fine-tooth comb",
-     "surface_share": 0.032
+     "surface_share": 0.036
     },
     {
      "part": "part_03",
      "name": "Wide-tooth comb",
-     "surface_share": 0.33
+     "surface_share": 0.356
     },
     {
      "part": "part_04",
      "name": "Hair pick",
-     "surface_share": 0.04
+     "surface_share": 0.032
     },
     {
      "part": "part_05",
      "name": "Handle",
-     "surface_share": 0.362
+     "surface_share": 0.357
     },
     {
      "part": "part_06",
      "name": "Light",
-     "surface_share": 0.062
+     "surface_share": 0.056
     }
    ]
   }
@@ -47,17 +47,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:58:41Z",
+   "updated": "2026-12-22T12:05:32Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spine",
-     "surface_share": 0.476
+     "surface_share": 0.454
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.524
+     "surface_share": 0.546
     }
    ]
   }
@@ -66,22 +66,22 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:42:47Z",
+   "updated": "2026-12-22T12:05:36Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.321
+     "surface_share": 0.312
     },
     {
      "part": "part_01",
      "name": "Comb spine",
-     "surface_share": 0.327
+     "surface_share": 0.303
     },
     {
      "part": "part_02",
      "name": "Teeth",
-     "surface_share": 0.351
+     "surface_share": 0.385
     }
    ]
   }
@@ -110,22 +110,22 @@
   },
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:58:42Z",
+   "updated": "2026-12-22T12:05:34Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spine",
-     "surface_share": 0.256
+     "surface_share": 0.234
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.313
+     "surface_share": 0.331
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.431
+     "surface_share": 0.436
     }
    ]
   }
@@ -134,17 +134,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:58:40Z",
+   "updated": "2026-12-22T12:06:03Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Grip / spine",
-     "surface_share": 0.506
+     "surface_share": 0.498
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.494
+     "surface_share": 0.502
     }
    ]
   }
@@ -153,32 +153,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:42:49Z",
+   "updated": "2026-12-22T12:06:07Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Grater",
-     "surface_share": 0.09
+     "surface_share": 0.054
     },
     {
      "part": "part_01",
      "name": "Slider",
-     "surface_share": 0.107
+     "surface_share": 0.027
     },
     {
      "part": "part_02",
      "name": "Fold-out fork",
-     "surface_share": 0.089
+     "surface_share": 0.083
     },
     {
      "part": "part_03",
      "name": "Blade",
-     "surface_share": 0.456
+     "surface_share": 0.453
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.257
+     "surface_share": 0.383
     }
    ]
   }
@@ -187,22 +187,22 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:58:37Z",
+   "updated": "2026-12-22T12:06:03Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Blade",
-     "surface_share": 0.546
+     "surface_share": 0.534
     },
     {
      "part": "part_01",
      "name": "Bolster",
-     "surface_share": 0.077
+     "surface_share": 0.076
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.377
+     "surface_share": 0.39
     }
    ]
   }
@@ -211,17 +211,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:42:47Z",
+   "updated": "2026-12-22T12:06:13Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Blade",
-     "surface_share": 0.545
+     "surface_share": 0.542
     },
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.455
+     "surface_share": 0.458
     }
    ]
   }
@@ -230,17 +230,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:59:05Z",
+   "updated": "2026-12-22T12:06:31Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Blade",
-     "surface_share": 0.563
+     "surface_share": 0.551
     },
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.437
+     "surface_share": 0.449
     }
    ]
   }
@@ -249,17 +249,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:59:10Z",
+   "updated": "2026-12-22T12:06:33Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Blade",
-     "surface_share": 0.206
+     "surface_share": 0.239
     },
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.794
+     "surface_share": 0.761
     }
    ]
   }
@@ -268,12 +268,12 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:43:26Z",
+   "updated": "2026-12-22T12:06:45Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Pruning blade",
-     "surface_share": 0.085
+     "surface_share": 0.06
     },
     {
      "part": "part_01",
@@ -283,17 +283,17 @@
     {
      "part": "part_02",
      "name": "Cultivator tines",
-     "surface_share": 0.135
+     "surface_share": 0.131
     },
     {
      "part": "part_03",
      "name": "Sifting compartment",
-     "surface_share": 0.068
+     "surface_share": 0.061
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.328
+     "surface_share": 0.363
     },
     {
      "part": "part_05",
@@ -307,27 +307,27 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:43:18Z",
+   "updated": "2026-12-22T12:06:43Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Ferrule",
-     "surface_share": 0.048
+     "surface_share": 0.001
     },
     {
      "part": "part_01",
      "name": "Shank",
-     "surface_share": 0.045
+     "surface_share": 0.003
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.33
+     "surface_share": 0.392
     },
     {
      "part": "part_03",
      "name": "Blade",
-     "surface_share": 0.577
+     "surface_share": 0.603
     }
    ]
   }
@@ -336,22 +336,22 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:43:27Z",
+   "updated": "2026-12-22T12:07:07Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.32
+     "surface_share": 0.315
     },
     {
      "part": "part_01",
      "name": "Neck",
-     "surface_share": 0.133
+     "surface_share": 0.136
     },
     {
      "part": "part_02",
      "name": "Digging blade",
-     "surface_share": 0.547
+     "surface_share": 0.549
     }
    ]
   }
@@ -360,17 +360,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T11:43:24Z",
+   "updated": "2026-12-22T12:07:03Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.444
+     "surface_share": 0.449
     },
     {
      "part": "part_01",
      "name": "Blade",
-     "surface_share": 0.556
+     "surface_share": 0.551
     }
    ]
   }
@@ -394,17 +394,17 @@
   },
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:59:09Z",
+   "updated": "2026-12-22T12:07:11Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Bowl",
-     "surface_share": 0.594
+     "surface_share": 0.591
     },
     {
      "part": "part_01",
      "name": "Handle",
-     "surface_share": 0.406
+     "surface_share": 0.409
     }
    ]
   }
