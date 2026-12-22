@@ -1,9 +1,9 @@
 {
  "comb_hair__add__5|split": {
   "verdict": "needs_fix",
-  "note": "Some parts (like the light and massager) go outside of the part boundaries I had annotated...",
-  "at": "2026-12-22T13:52:40.685Z",
-  "mesh_updated": "2026-12-22T12:05:43Z",
+  "note": "Some parts (like the hair pick base and massager) go outside of the part boundaries I had annotated...",
+  "at": "2026-12-22T14:17:57.198Z",
+  "mesh_updated": "2026-12-22T14:04:29Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -25,9 +25,9 @@
  },
  "comb_hair__original__0|split": {
   "verdict": "needs_fix",
-  "note": "Make boundaries smoother, make sure tines are connected and not separated.",
-  "at": "2026-12-22T13:52:49.830Z",
-  "mesh_updated": "2026-12-22T12:05:34Z",
+  "note": "One of the comb's tines is connected to the handle.",
+  "at": "2026-12-22T14:17:39.991Z",
+  "mesh_updated": "2026-12-22T14:04:59Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -81,9 +81,9 @@
  },
  "dig_soil__add__5|split": {
   "verdict": "needs_fix",
-  "note": "The sifting compartment is still connected to the blade.",
-  "at": "2026-12-22T13:53:47.333Z",
-  "mesh_updated": "2026-12-22T12:06:45Z",
+  "note": "The sifting compartment is still connected to the blade (although this newest attempt is much closer!)",
+  "at": "2026-12-22T14:15:55.629Z",
+  "mesh_updated": "2026-12-22T14:04:27Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -136,10 +136,10 @@
   "participant_id": "AD"
  },
  "hammer_nail__deform__2|split": {
-  "verdict": "needs_fix",
-  "note": "Partitions are good, make sure the parts aren't hollow (like they aren't empty inside when you rotate to look at them).",
-  "at": "2026-12-22T13:55:13.866Z",
-  "mesh_updated": "2026-12-22T13:43:04Z",
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T14:16:15.947Z",
+  "mesh_updated": "2026-12-22T14:04:19Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -152,18 +152,18 @@
   "participant_id": "AD"
  },
  "hammer_nail__remove__2|split": {
-  "verdict": "needs_fix",
-  "note": "Handle boundary is choppy (prioritize the color boundaries more for this since it's an obvious division). Hammer head boundary also looks choppy and uneven.",
-  "at": "2026-12-22T13:56:08.563Z",
-  "mesh_updated": "2026-12-22T13:43:37Z",
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T14:16:44.646Z",
+  "mesh_updated": "2026-12-22T14:04:52Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
  "insert_screw__canonical__0|split": {
-  "verdict": "needs_fix",
-  "note": "Some of the tip is still on the shaft part. Prioritize color boundary here too.",
-  "at": "2026-12-22T13:56:26.513Z",
-  "mesh_updated": "2026-12-22T13:43:32Z",
+  "verdict": "good",
+  "note": "",
+  "at": "2026-12-22T14:16:33.696Z",
+  "mesh_updated": "2026-12-22T14:04:49Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
@@ -194,16 +194,24 @@
  "peel_vegetable__canonical__0|split": {
   "verdict": "needs_fix",
   "note": "Handle partition is super choppy and jagged.",
-  "at": "2026-12-22T13:57:05.458Z",
-  "mesh_updated": "2026-12-22T13:44:08Z",
+  "at": "2026-12-22T14:16:50.408Z",
+  "mesh_updated": "2026-12-22T14:04:53Z",
+  "source": "hand-drawn regions",
+  "participant_id": "AD"
+ },
+ "peel_vegetable__deform__5|split": {
+  "verdict": "needs_fix",
+  "note": "The peeling blade looks round and not sharp.",
+  "at": "2026-12-22T14:17:13.825Z",
+  "mesh_updated": "2026-12-22T13:58:24Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
  "peel_vegetable__original__0|split": {
-  "verdict": "needs_fix",
+  "verdict": "good",
   "note": "Some of the blade support is attached to the peeling blade (color boundary helps here too).",
-  "at": "2026-12-22T13:57:27.228Z",
-  "mesh_updated": "2026-12-22T13:44:09Z",
+  "at": "2026-12-22T14:17:24.525Z",
+  "mesh_updated": "2026-12-22T14:04:54Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
  },
