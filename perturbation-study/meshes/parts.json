@@ -1,4 +1,48 @@
 {
+ "comb_hair__add__5": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:42:53Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Spray dispenser",
+     "surface_share": 0.025
+    },
+    {
+     "part": "part_01",
+     "name": "Massage pad",
+     "surface_share": 0.148
+    },
+    {
+     "part": "part_02",
+     "name": "Fine-tooth comb",
+     "surface_share": 0.032
+    },
+    {
+     "part": "part_03",
+     "name": "Wide-tooth comb",
+     "surface_share": 0.33
+    },
+    {
+     "part": "part_04",
+     "name": "Hair pick",
+     "surface_share": 0.04
+    },
+    {
+     "part": "part_05",
+     "name": "Handle",
+     "surface_share": 0.362
+    },
+    {
+     "part": "part_06",
+     "name": "Light",
+     "surface_share": 0.062
+    }
+   ]
+  }
+ },
  "comb_hair__canonical__0": {
   "completed": null,
   "split": {
@@ -14,6 +58,30 @@
      "part": "part_01",
      "name": "Teeth",
      "surface_share": 0.524
+    }
+   ]
+  }
+ },
+ "comb_hair__deform__2": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:42:47Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Handle",
+     "surface_share": 0.321
+    },
+    {
+     "part": "part_01",
+     "name": "Comb spine",
+     "surface_share": 0.327
+    },
+    {
+     "part": "part_02",
+     "name": "Teeth",
+     "surface_share": 0.351
     }
    ]
   }
@@ -81,6 +149,40 @@
    ]
   }
  },
+ "cut_food__add__5": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:42:49Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Grater",
+     "surface_share": 0.09
+    },
+    {
+     "part": "part_01",
+     "name": "Slider",
+     "surface_share": 0.107
+    },
+    {
+     "part": "part_02",
+     "name": "Fold-out fork",
+     "surface_share": 0.089
+    },
+    {
+     "part": "part_03",
+     "name": "Blade",
+     "surface_share": 0.456
+    },
+    {
+     "part": "part_04",
+     "name": "Handle",
+     "surface_share": 0.257
+    }
+   ]
+  }
+ },
  "cut_food__canonical__0": {
   "completed": null,
   "split": {
@@ -101,6 +203,25 @@
      "part": "part_02",
      "name": "Handle",
      "surface_share": 0.377
+    }
+   ]
+  }
+ },
+ "cut_food__deform__5": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:42:47Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Blade",
+     "surface_share": 0.545
+    },
+    {
+     "part": "part_01",
+     "name": "Handle",
+     "surface_share": 0.455
     }
    ]
   }
@@ -143,11 +264,50 @@
    ]
   }
  },
+ "dig_soil__add__5": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:43:26Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Pruning blade",
+     "surface_share": 0.085
+    },
+    {
+     "part": "part_01",
+     "name": "Sprayer",
+     "surface_share": 0.0
+    },
+    {
+     "part": "part_02",
+     "name": "Cultivator tines",
+     "surface_share": 0.135
+    },
+    {
+     "part": "part_03",
+     "name": "Sifting compartment",
+     "surface_share": 0.068
+    },
+    {
+     "part": "part_04",
+     "name": "Handle",
+     "surface_share": 0.328
+    },
+    {
+     "part": "part_05",
+     "name": "Trowel blade",
+     "surface_share": 0.384
+    }
+   ]
+  }
+ },
  "dig_soil__canonical__0": {
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-19T14:59:11Z",
+   "updated": "2026-12-22T11:43:18Z",
    "parts": [
     {
      "part": "part_00",
@@ -168,6 +328,49 @@
      "part": "part_03",
      "name": "Blade",
      "surface_share": 0.577
+    }
+   ]
+  }
+ },
+ "dig_soil__deform__5": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:43:27Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Handle",
+     "surface_share": 0.32
+    },
+    {
+     "part": "part_01",
+     "name": "Neck",
+     "surface_share": 0.133
+    },
+    {
+     "part": "part_02",
+     "name": "Digging blade",
+     "surface_share": 0.547
+    }
+   ]
+  }
+ },
+ "dig_soil__original__0": {
+  "completed": null,
+  "split": {
+   "source": "hand-drawn regions",
+   "updated": "2026-12-22T11:43:24Z",
+   "parts": [
+    {
+     "part": "part_00",
+     "name": "Handle",
+     "surface_share": 0.444
+    },
+    {
+     "part": "part_01",
+     "name": "Blade",
+     "surface_share": 0.556
     }
    ]
   }
