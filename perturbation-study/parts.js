@@ -3,6 +3,10 @@
 // nvrd/embodied/sync_review_meshes.py from part_decompose.py). Two versions per object:
 //   completed  X-Part's parts: each a closed solid, so hiding one leaves no hole (vertex colours from the texture)
 //   split      the original textured mesh cut along the same parts (exact texture, open shells)
+// 3D paint (2026-12-22): on the split version, "Paint" lets the reviewer brush faces onto the part they belong to;
+// strokes (points in the mesh's own coordinates + brush radius + part) are kept in this browser and saved to the sheet
+// (group "part-paint"); nvrd/embodied/pull_regions.py turns them into fixed labels for regions_to_parts.py, and
+// part_paint_saved.json brings saved strokes back on any browser.
 // Controls: object picker, version switch, explode slider, colour by part, per-part hide and Inspect (the same 10
 // poses as the agent's Inspect action, played on that part alone), click a part in the view to select it.
 (async function () {
@@ -18,6 +22,8 @@
   const participant = (new URLSearchParams(location.search).get("ID") || "").trim();
   let SERVER_VERDICTS = {};
   try { SERVER_VERDICTS = await fetch("part_verdicts.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})); } catch (e) {}
+  let SERVER_PAINT = {};
+  try { SERVER_PAINT = await fetch("part_paint_saved.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})); } catch (e) {}
   const vKey = (n, m) => `part-verdict-${n}-${m}-${participant || "anon"}`;
   const getVerdict = (n, m) => {
     try { const v = JSON.parse(localStorage.getItem(vKey(n, m))); if (v) return v; } catch (e) {}
@@ -56,7 +62,7 @@
       Hide a part to remove it, or inspect one part on its own with the same 10 poses as the Inspect action. Click a part in the view to select it.</p>
     <div class="parts-grid">
       <div class="pv-wrap"><div class="pv" id="pv"><div class="pv-status" id="pv-status">Loading parts…</div></div>
-        <div class="viewer-hint">Drag to rotate · scroll to zoom · right-drag to pan · click a part</div></div>
+        <div class="viewer-hint" id="pv-hint">Drag to rotate · scroll to zoom · right-drag to pan · click a part</div></div>
       <div class="pcontrols">
         <label class="prow">Object <select id="p-obj"></select></label>
         <div class="seg" role="group" aria-label="Which parts to show">
@@ -69,6 +75,15 @@
             <button type="button" class="vbtn bad" id="v-bad">Needs fix</button></div>
           <textarea id="v-note" rows="2" placeholder="What needs fixing? (optional)"></textarea>
           <p class="pnote" id="v-status"></p>
+        </div>
+        <div class="paint" id="paint">
+          <div class="prow"><button type="button" class="vbtn" id="pt-toggle" aria-pressed="false">Paint</button>
+            <label>as <select id="pt-part"></select></label></div>
+          <label class="prow">Brush <input type="range" id="pt-size" min="0.5" max="10" step="0.5" value="1.5" /></label>
+          <div class="prow"><button type="button" class="pbtn" id="pt-undo">Undo stroke</button>
+            <button type="button" class="pbtn" id="pt-clear">Clear</button>
+            <button type="button" class="vbtn good" id="pt-save">Save paint</button></div>
+          <p class="pnote" id="pt-status"></p>
         </div>
         <label class="prow">Explode <input type="range" id="p-explode" min="0" max="100" value="0" /></label>
         <div class="prow"><label><input type="checkbox" id="p-bypart" /> Colour by part</label>
@@ -107,8 +122,84 @@
   })();
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   let down = null;
+  // ---- paint: left-drag paints while Paint is on (right-drag rotates, wheel zooms)
+  const P = { on: false, strokes: [], cur: null, group: new THREE.Group() };
+  scene.add(P.group);
+  const dot = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+    g.beginPath(); g.arc(32, 32, 30, 0, 2 * Math.PI); g.fillStyle = "#fff"; g.fill(); return new THREE.CanvasTexture(c); })();
+  const pKey = (n) => `part-paint-${n}-${participant || "anon"}`;
+  const brush = () => Number($("pt-size").value) / 100 * S.radius;
+  function hitAt(e) {
+    const b = r.domElement.getBoundingClientRect();
+    ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    return ray.intersectObjects(S.parts.filter((p) => p.group.visible).map((p) => p.group), true)[0];
+  }
+  function drawStrokes() {
+    P.group.children.slice().forEach((o) => { P.group.remove(o); o.geometry.dispose(); o.material.dispose(); });
+    P.strokes.forEach((st) => {
+      if (!st.points.length) return;
+      const k = S.parts.findIndex((p) => p.name === st.part);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute((st.show || st.points).flat(), 3));
+      P.group.add(new THREE.Points(g, new THREE.PointsMaterial({ size: st.radius * 2, sizeAttenuation: true, map: dot,
+        alphaTest: 0.5, transparent: true, opacity: 0.85, color: k >= 0 ? S.parts[k].color : "#000" })));
+    });
+  }
+  function paintStatus(msg) {
+    const n = P.strokes.length;
+    $("pt-status").textContent = msg || (n ? `${n} stroke${n > 1 ? "s" : ""} (not saved yet)` : "Turn on Paint, pick the part, and brush over the faces that belong to it. Right-drag rotates while painting.");
+  }
+  function keepLocal() { try { localStorage.setItem(pKey(S.name), JSON.stringify(P.strokes.map(({ show, ...s }) => s))); } catch (e) {} }
+  function loadPaint() {
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(pKey(S.name))); } catch (e) {}
+    const srv = SERVER_PAINT[S.name];
+    P.strokes = st || (srv ? srv.strokes : []);
+    drawStrokes();
+    paintStatus(!st && srv ? `${srv.strokes.length} saved stroke(s) from ${new Date(srv.saved_at).toLocaleString()}.` : null);
+  }
+  function setPaint(on) {
+    P.on = on && S.mode === "split";
+    $("pt-toggle").setAttribute("aria-pressed", String(P.on));
+    ctl.mouseButtons.RIGHT = P.on ? THREE.MOUSE.ROTATE : THREE.MOUSE.PAN;
+    if (P.on) { $("p-explode").value = 0; explode(); }  // paint in the assembled object's coordinates
+    $("p-explode").disabled = P.on;
+    pv.classList.toggle("painting", P.on);
+    $("pv-hint").textContent = P.on ? "Painting: left-drag paints · right-drag rotates · scroll to zoom"
+      : "Drag to rotate · scroll to zoom · right-drag to pan · click a part";
+  }
+  function addPoint(e) {
+    const hit = hitAt(e);
+    if (!hit) return;
+    let o = hit.object; while (o && !o.userData.isPart) o = o.parent;
+    const part = S.parts.find((p) => p.group === o);
+    const q = hit.point.clone().sub(part ? part.group.position.clone().sub(part.home) : new THREE.Vector3());  // mesh coordinates
+    const last = P.cur.points[P.cur.points.length - 1];
+    if (last && Math.hypot(q.x - last[0], q.y - last[1], q.z - last[2]) < P.cur.radius * 0.4) return;
+    const n = hit.face ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld) : new THREE.Vector3();
+    const sh = hit.point.clone().addScaledVector(n, P.cur.radius * 0.3);
+    P.cur.points.push([+q.x.toFixed(5), +q.y.toFixed(5), +q.z.toFixed(5)]);
+    (P.cur.show = P.cur.show || []).push([sh.x, sh.y, sh.z]);
+    drawStrokes();
+  }
+  pv.addEventListener("pointerdown", (e) => {  // capture: before OrbitControls sees it
+    if (!P.on || e.button !== 0 || S.playing) return;
+    ctl.enabled = false;
+    const tgt = S.parts[Number($("pt-part").value)];
+    P.cur = { part: tgt.name, name: pretty(tgt), radius: +brush().toFixed(5), points: [] };
+    P.strokes.push(P.cur);
+    addPoint(e);
+  }, true);
+  pv.addEventListener("pointermove", (e) => { if (P.cur && (e.buttons & 1)) addPoint(e); });
+  window.addEventListener("pointerup", () => {
+    if (!P.cur) return;
+    if (!P.cur.points.length) P.strokes.pop();
+    P.cur = null; ctl.enabled = true; keepLocal(); paintStatus();
+  });
   r.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
   r.domElement.addEventListener("pointerup", (e) => {
+    if (P.on) return;
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4 || S.playing) return;
     const b = r.domElement.getBoundingClientRect();
     ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
@@ -173,6 +264,8 @@
     showVerdict();
     $("part-now").textContent = "";
     clear(); list(); status.hidden = false; status.textContent = "Loading parts…";
+    setPaint(false); P.strokes = []; drawStrokes();
+    $("paint").hidden = mode !== "split";
     new THREE.GLTFLoader().load(`meshes/parts/${name}__${mode}.glb`, (gltf) => {
       if (token !== S.token) return;
       const root = gltf.scene;
@@ -204,6 +297,8 @@
       });
       ctl.minDistance = S.radius * 0.1; ctl.maxDistance = S.radius * 4;
       resize(); homeView(); explode(); colours(); list();
+      $("pt-part").innerHTML = S.parts.map((p, i) => `<option value="${i}">${pretty(p)}</option>`).join("");
+      if (mode === "split") loadPaint();
       status.hidden = true;
     }, undefined, () => { if (token === S.token) status.textContent = "Could not load the part meshes."; });
   }
@@ -238,6 +333,7 @@
   }
   function select(i) {
     S.sel = i == null || i < 0 ? null : i;
+    if (S.sel != null) $("pt-part").value = String(S.sel);
     colours(); list();
     $("part-now").textContent = S.sel == null ? "" : `Selected: ${pretty(S.parts[S.sel])}`;
   }
@@ -263,6 +359,18 @@
     homeView(); ctl.enabled = true; S.playing = false;
     list(); $("part-now").textContent = `Selected: ${pretty(p)}`;
   }
+  $("pt-toggle").addEventListener("click", () => setPaint(!P.on));
+  $("pt-undo").addEventListener("click", () => { P.strokes.pop(); drawStrokes(); keepLocal(); paintStatus(); });
+  $("pt-clear").addEventListener("click", () => { if (P.strokes.length && confirm("Remove all paint strokes on this object?")) { P.strokes = []; drawStrokes(); keepLocal(); paintStatus(); } });
+  $("pt-save").addEventListener("click", () => {
+    const strokes = P.strokes.map(({ show, ...s }) => s);
+    keepLocal();
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ participant: participant || "(no ID)", group: "part-paint",
+        results: { study: "part_paint", item: S.name, saved_at: new Date().toISOString(), participant_id: participant, strokes } }) })
+      .then(() => paintStatus(`Saved ${strokes.length} stroke(s). The split is recomputed with them at the next pull.`))
+      .catch(() => paintStatus("Could not reach the sheet; your strokes are kept in this browser. Try Save again."));
+  });
   $("v-good").addEventListener("click", () => saveVerdict("good"));
   $("v-bad").addEventListener("click", () => saveVerdict("needs_fix"));
   $("v-note").addEventListener("change", () => saveVerdict(null));

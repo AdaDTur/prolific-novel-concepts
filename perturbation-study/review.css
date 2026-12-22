@@ -172,3 +172,7 @@ main.with-viewer { padding-bottom: 380px; }
 .vbtn.good[aria-pressed="true"] { background: #e3f1e5; border-color: #7cbf86; color: #0c7a0c; font-weight: 600; }
 .vbtn.bad[aria-pressed="true"] { background: #fbe9e7; border-color: #e39a90; color: #b3261e; font-weight: 600; }
 .verdict textarea { font: inherit; font-size: 0.85rem; padding: 6px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+.paint { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.paint .vbtn[aria-pressed="true"] { background: #fff4d6; border-color: #e0b84a; font-weight: 600; }
+.pv.painting canvas { cursor: crosshair; }
+.paint[hidden] { display: none; }
