@@ -885,7 +885,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:32:59Z",
+   "updated": "2026-12-29T17:22:57Z",
    "parts": [
     {
      "part": "part_00",
@@ -1215,7 +1215,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:00Z",
+   "updated": "2026-12-29T17:25:40Z",
    "parts": [
     {
      "part": "part_00",
@@ -1225,22 +1225,22 @@
     {
      "part": "part_01",
      "name": "Solar panel",
-     "surface_share": 0.111
+     "surface_share": 0.109
     },
     {
      "part": "part_02",
      "name": "Watering controls and gauge",
-     "surface_share": 0.031
+     "surface_share": 0.02
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.141
+     "surface_share": 0.142
     },
     {
      "part": "part_04",
      "name": "Watering spout",
-     "surface_share": 0.058
+     "surface_share": 0.057
     },
     {
      "part": "part_05",
@@ -1250,7 +1250,7 @@
     {
      "part": "part_06",
      "name": "Water reservoir",
-     "surface_share": 0.437
+     "surface_share": 0.451
     }
    ]
   }
@@ -1322,7 +1322,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:01Z",
+   "updated": "2026-12-29T17:23:35Z",
    "parts": [
     {
      "part": "part_00",
@@ -1356,7 +1356,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:01Z",
+   "updated": "2026-12-29T17:24:16Z",
    "parts": [
     {
      "part": "part_00",
