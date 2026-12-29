@@ -3,7 +3,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:32:59Z",
+   "updated": "2026-12-29T17:44:31Z",
    "parts": [
     {
      "part": "part_00",
@@ -13,7 +13,7 @@
     {
      "part": "part_01",
      "name": "Massage pad",
-     "surface_share": 0.187
+     "surface_share": 0.111
     },
     {
      "part": "part_02",
@@ -23,7 +23,7 @@
     {
      "part": "part_03",
      "name": "Wide-tooth comb",
-     "surface_share": 0.29
+     "surface_share": 0.361
     },
     {
      "part": "part_04",
@@ -38,7 +38,7 @@
     {
      "part": "part_06",
      "name": "Light",
-     "surface_share": 0.065
+     "surface_share": 0.07
     }
    ]
   }
@@ -153,32 +153,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:32:59Z",
+   "updated": "2026-12-29T17:45:09Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Grater",
-     "surface_share": 0.042
+     "surface_share": 0.038
     },
     {
      "part": "part_01",
      "name": "Slider",
-     "surface_share": 0.056
+     "surface_share": 0.032
     },
     {
      "part": "part_02",
      "name": "Fold-out fork",
-     "surface_share": 0.092
+     "surface_share": 0.093
     },
     {
      "part": "part_03",
      "name": "Blade",
-     "surface_share": 0.461
+     "surface_share": 0.46
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.349
+     "surface_share": 0.378
     }
    ]
   }
@@ -268,37 +268,37 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:32:59Z",
+   "updated": "2026-12-29T17:34:20Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Pruning blade",
-     "surface_share": 0.067
+     "surface_share": 0.052
     },
     {
      "part": "part_01",
      "name": "Sprayer",
-     "surface_share": 0.016
+     "surface_share": 0.021
     },
     {
      "part": "part_02",
      "name": "Cultivator tines",
-     "surface_share": 0.13
+     "surface_share": 0.132
     },
     {
      "part": "part_03",
      "name": "Sifting compartment",
-     "surface_share": 0.08
+     "surface_share": 0.105
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.301
+     "surface_share": 0.337
     },
     {
      "part": "part_05",
      "name": "Trowel blade",
-     "surface_share": 0.407
+     "surface_share": 0.353
     }
    ]
   }
@@ -654,7 +654,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:32:59Z",
+   "updated": "2026-12-29T17:41:16Z",
    "parts": [
     {
      "part": "part_00",
@@ -664,7 +664,7 @@
     {
      "part": "part_01",
      "name": "Measuring tape",
-     "surface_share": 0.045
+     "surface_share": 0.043
     },
     {
      "part": "part_02",
@@ -674,7 +674,7 @@
     {
      "part": "part_03",
      "name": "Handle and body",
-     "surface_share": 0.58
+     "surface_share": 0.581
     },
     {
      "part": "part_04",
@@ -722,27 +722,27 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:32:59Z",
+   "updated": "2026-12-29T17:40:12Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Lemon squeezer",
-     "surface_share": 0.048
+     "surface_share": 0.06
     },
     {
      "part": "part_01",
      "name": "Peeling blade",
-     "surface_share": 0.069
+     "surface_share": 0.068
     },
     {
      "part": "part_02",
      "name": "Blade support",
-     "surface_share": 0.166
+     "surface_share": 0.167
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.717
+     "surface_share": 0.705
     }
    ]
   }
@@ -996,17 +996,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:00Z",
+   "updated": "2026-12-29T17:49:20Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.335
+     "surface_share": 0.29
     },
     {
      "part": "part_01",
      "name": "Bowl",
-     "surface_share": 0.665
+     "surface_share": 0.71
     }
    ]
   }
@@ -1142,32 +1142,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:00Z",
+   "updated": "2026-12-29T17:48:27Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Loop handle",
-     "surface_share": 0.471
+     "surface_share": 0.422
     },
     {
      "part": "part_01",
      "name": "Curved handle",
-     "surface_share": 0.335
+     "surface_share": 0.332
     },
     {
      "part": "part_02",
      "name": "Pivot bolt",
-     "surface_share": 0.002
+     "surface_share": 0.004
     },
     {
      "part": "part_03",
      "name": "Right Blade",
-     "surface_share": 0.044
+     "surface_share": 0.088
     },
     {
      "part": "part_04",
      "name": "Left Blade",
-     "surface_share": 0.148
+     "surface_share": 0.153
     }
    ]
   }
@@ -1176,7 +1176,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:00Z",
+   "updated": "2026-12-29T17:53:01Z",
    "parts": [
     {
      "part": "part_00",
@@ -1215,12 +1215,12 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T17:25:40Z",
+   "updated": "2026-12-29T17:51:41Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Retractable hose and sprayer",
-     "surface_share": 0.191
+     "surface_share": 0.166
     },
     {
      "part": "part_01",
@@ -1235,7 +1235,7 @@
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.142
+     "surface_share": 0.141
     },
     {
      "part": "part_04",
@@ -1250,7 +1250,7 @@
     {
      "part": "part_06",
      "name": "Water reservoir",
-     "surface_share": 0.451
+     "surface_share": 0.478
     }
    ]
   }
@@ -1288,27 +1288,27 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T16:33:00Z",
+   "updated": "2026-12-29T17:42:19Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spout",
-     "surface_share": 0.118
+     "surface_share": 0.113
     },
     {
      "part": "part_01",
      "name": "Sprinkler head",
-     "surface_share": 0.025
+     "surface_share": 0.026
     },
     {
      "part": "part_02",
      "name": "Fill lid",
-     "surface_share": 0.084
+     "surface_share": 0.086
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.217
+     "surface_share": 0.218
     },
     {
      "part": "part_04",
