@@ -3,42 +3,42 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T14:38:45Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spray dispenser",
-     "surface_share": 0.025
+     "surface_share": 0.036
     },
     {
      "part": "part_01",
      "name": "Massage pad",
-     "surface_share": 0.141
+     "surface_share": 0.187
     },
     {
      "part": "part_02",
      "name": "Fine-tooth comb",
-     "surface_share": 0.033
+     "surface_share": 0.032
     },
     {
      "part": "part_03",
      "name": "Wide-tooth comb",
-     "surface_share": 0.351
+     "surface_share": 0.29
     },
     {
      "part": "part_04",
      "name": "Hair pick",
-     "surface_share": 0.042
+     "surface_share": 0.046
     },
     {
      "part": "part_05",
      "name": "Handle",
-     "surface_share": 0.349
+     "surface_share": 0.344
     },
     {
      "part": "part_06",
      "name": "Light",
-     "surface_share": 0.059
+     "surface_share": 0.065
     }
    ]
   }
@@ -153,32 +153,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T14:04:22Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Grater",
-     "surface_share": 0.044
+     "surface_share": 0.042
     },
     {
      "part": "part_01",
      "name": "Slider",
-     "surface_share": 0.039
+     "surface_share": 0.056
     },
     {
      "part": "part_02",
      "name": "Fold-out fork",
-     "surface_share": 0.086
+     "surface_share": 0.092
     },
     {
      "part": "part_03",
      "name": "Blade",
-     "surface_share": 0.456
+     "surface_share": 0.461
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.375
+     "surface_share": 0.349
     }
    ]
   }
@@ -268,37 +268,37 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T14:38:41Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Pruning blade",
-     "surface_share": 0.073
+     "surface_share": 0.067
     },
     {
      "part": "part_01",
      "name": "Sprayer",
-     "surface_share": 0.033
+     "surface_share": 0.016
     },
     {
      "part": "part_02",
      "name": "Cultivator tines",
-     "surface_share": 0.133
+     "surface_share": 0.13
     },
     {
      "part": "part_03",
      "name": "Sifting compartment",
-     "surface_share": 0.054
+     "surface_share": 0.08
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.311
+     "surface_share": 0.301
     },
     {
      "part": "part_05",
      "name": "Trowel blade",
-     "surface_share": 0.393
+     "surface_share": 0.407
     }
    ]
   }
@@ -654,42 +654,42 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:12:53Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Peeling blade",
-     "surface_share": 0.075
+     "surface_share": 0.074
     },
     {
      "part": "part_01",
      "name": "Measuring tape",
-     "surface_share": 0.011
+     "surface_share": 0.045
     },
     {
      "part": "part_02",
      "name": "Serrated insert",
-     "surface_share": 0.047
+     "surface_share": 0.045
     },
     {
      "part": "part_03",
      "name": "Handle and body",
-     "surface_share": 0.619
+     "surface_share": 0.58
     },
     {
      "part": "part_04",
      "name": "Light",
-     "surface_share": 0.0
+     "surface_share": 0.008
     },
     {
      "part": "part_05",
      "name": "Scissors",
-     "surface_share": 0.248
+     "surface_share": 0.228
     },
     {
      "part": "part_06",
      "name": "Spiked Side",
-     "surface_share": 0.0
+     "surface_share": 0.02
     }
    ]
   }
@@ -722,27 +722,27 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:12:54Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Lemon squeezer",
-     "surface_share": 0.095
+     "surface_share": 0.048
     },
     {
      "part": "part_01",
      "name": "Peeling blade",
-     "surface_share": 0.058
+     "surface_share": 0.069
     },
     {
      "part": "part_02",
      "name": "Blade support",
-     "surface_share": 0.14
+     "surface_share": 0.166
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.706
+     "surface_share": 0.717
     }
    ]
   }
@@ -775,17 +775,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:12:52Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Peeling blade",
-     "surface_share": 0.157
+     "surface_share": 0.104
     },
     {
      "part": "part_01",
      "name": "Handle and frame",
-     "surface_share": 0.843
+     "surface_share": 0.896
     }
    ]
   }
@@ -885,17 +885,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:13:35Z",
+   "updated": "2026-12-29T16:32:59Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Mesh infuser",
-     "surface_share": 0.12
+     "surface_share": 0.119
     },
     {
      "part": "part_01",
      "name": "Filter funnel",
-     "surface_share": 0.124
+     "surface_share": 0.112
     },
     {
      "part": "part_02",
@@ -905,17 +905,17 @@
     {
      "part": "part_03",
      "name": "Handle and support frame",
-     "surface_share": 0.313
+     "surface_share": 0.312
     },
     {
      "part": "part_04",
      "name": "Scooping bowl",
-     "surface_share": 0.302
+     "surface_share": 0.348
     },
     {
      "part": "part_05",
      "name": "Hinged strainer",
-     "surface_share": 0.058
+     "surface_share": 0.027
     }
    ]
   }
@@ -996,17 +996,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:14:05Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.354
+     "surface_share": 0.335
     },
     {
      "part": "part_01",
      "name": "Bowl",
-     "surface_share": 0.646
+     "surface_share": 0.665
     }
    ]
   }
@@ -1015,47 +1015,47 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:14:16Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Clippings container",
-     "surface_share": 0.219
+     "surface_share": 0.233
     },
     {
      "part": "part_01",
      "name": "Work light",
-     "surface_share": 0.055
+     "surface_share": 0.054
     },
     {
      "part": "part_02",
      "name": "Right Handle",
-     "surface_share": 0.346
+     "surface_share": 0.329
     },
     {
      "part": "part_03",
      "name": "Left Handle",
-     "surface_share": 0.225
+     "surface_share": 0.205
     },
     {
      "part": "part_04",
      "name": "Return spring",
-     "surface_share": 0.055
+     "surface_share": 0.039
     },
     {
      "part": "part_05",
      "name": "Right Blade",
-     "surface_share": 0.031
+     "surface_share": 0.033
     },
     {
      "part": "part_06",
      "name": "Pivot Pin",
-     "surface_share": 0.0
+     "surface_share": 0.002
     },
     {
      "part": "part_07",
      "name": "Left Blade",
-     "surface_share": 0.068
+     "surface_share": 0.104
     }
    ]
   }
@@ -1064,32 +1064,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:14:42Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Right Blade",
-     "surface_share": 0.099
+     "surface_share": 0.091
     },
     {
      "part": "part_01",
      "name": "Left Blade",
-     "surface_share": 0.07
+     "surface_share": 0.079
     },
     {
      "part": "part_02",
      "name": "Return spring",
-     "surface_share": 0.104
+     "surface_share": 0.101
     },
     {
      "part": "part_03",
      "name": "Right Handle",
-     "surface_share": 0.317
+     "surface_share": 0.318
     },
     {
      "part": "part_04",
      "name": "Left Handle",
-     "surface_share": 0.274
+     "surface_share": 0.275
     },
     {
      "part": "part_05",
@@ -1103,7 +1103,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:14:45Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
@@ -1113,27 +1113,27 @@
     {
      "part": "part_01",
      "name": "Left Handle",
-     "surface_share": 0.375
+     "surface_share": 0.364
     },
     {
      "part": "part_02",
      "name": "Return spring",
-     "surface_share": 0.046
+     "surface_share": 0.032
     },
     {
      "part": "part_03",
      "name": "Right Blade",
-     "surface_share": 0.036
+     "surface_share": 0.033
     },
     {
      "part": "part_04",
      "name": "Pivot pin",
-     "surface_share": 0.0
+     "surface_share": 0.002
     },
     {
      "part": "part_05",
      "name": "Left Blade",
-     "surface_share": 0.047
+     "surface_share": 0.074
     }
    ]
   }
@@ -1142,32 +1142,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:14:43Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Loop handle",
-     "surface_share": 0.439
+     "surface_share": 0.471
     },
     {
      "part": "part_01",
      "name": "Curved handle",
-     "surface_share": 0.343
+     "surface_share": 0.335
     },
     {
      "part": "part_02",
      "name": "Pivot bolt",
-     "surface_share": 0.0
+     "surface_share": 0.002
     },
     {
      "part": "part_03",
      "name": "Right Blade",
-     "surface_share": 0.041
+     "surface_share": 0.044
     },
     {
      "part": "part_04",
      "name": "Left Blade",
-     "surface_share": 0.176
+     "surface_share": 0.148
     }
    ]
   }
@@ -1176,207 +1176,37 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:14:58Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Return spring",
-     "surface_share": 0.084
+     "surface_share": 0.059
     },
     {
      "part": "part_01",
      "name": "Pivot bolt",
-     "surface_share": 0.0
+     "surface_share": 0.011
     },
     {
      "part": "part_02",
      "name": "Left Handle",
-     "surface_share": 0.138
+     "surface_share": 0.099
     },
     {
      "part": "part_03",
      "name": "Left Blade",
-     "surface_share": 0.276
+     "surface_share": 0.315
     },
     {
      "part": "part_04",
      "name": "Right Handle",
-     "surface_share": 0.406
+     "surface_share": 0.418
     },
     {
      "part": "part_05",
      "name": "Right Blade",
-     "surface_share": 0.096
-    }
-   ]
-  }
- },
- "squeeze_juice__add__5": {
-  "completed": null,
-  "split": {
-   "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:15:33Z",
-   "parts": [
-    {
-     "part": "part_00",
-     "name": "Reaming cone",
-     "surface_share": 0.178
-    },
-    {
-     "part": "part_01",
-     "name": "Handle",
-     "surface_share": 0.101
-    },
-    {
-     "part": "part_02",
-     "name": "Strainer and supporting body",
-     "surface_share": 0.472
-    },
-    {
-     "part": "part_03",
-     "name": "Seed-catching drawer",
-     "surface_share": 0.012
-    },
-    {
-     "part": "part_04",
-     "name": "Juice jug",
-     "surface_share": 0.14
-    },
-    {
-     "part": "part_05",
-     "name": "Juice lid",
-     "surface_share": 0.041
-    },
-    {
-     "part": "part_06",
-     "name": "Pulp-control assembly",
-     "surface_share": 0.054
-    }
-   ]
-  }
- },
- "squeeze_juice__canonical__0": {
-  "completed": null,
-  "split": {
-   "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:15:29Z",
-   "parts": [
-    {
-     "part": "part_00",
-     "name": "Handle",
-     "surface_share": 0.051
-    },
-    {
-     "part": "part_01",
-     "name": "Pouring spout",
-     "surface_share": 0.0
-    },
-    {
-     "part": "part_02",
-     "name": "Reaming cone",
-     "surface_share": 0.331
-    },
-    {
-     "part": "part_03",
-     "name": "Strainer tray",
-     "surface_share": 0.077
-    },
-    {
-     "part": "part_04",
-     "name": "Juice container",
-     "surface_share": 0.541
-    }
-   ]
-  }
- },
- "squeeze_juice__deform__2": {
-  "completed": null,
-  "split": {
-   "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:15:31Z",
-   "parts": [
-    {
-     "part": "part_00",
-     "name": "Reaming cone",
-     "surface_share": 0.155
-    },
-    {
-     "part": "part_01",
-     "name": "Pouring spout",
-     "surface_share": 0.164
-    },
-    {
-     "part": "part_02",
-     "name": "Straining bowl",
-     "surface_share": 0.181
-    },
-    {
-     "part": "part_03",
-     "name": "Handle",
-     "surface_share": 0.081
-    },
-    {
-     "part": "part_04",
-     "name": "Supporting base",
-     "surface_share": 0.412
-    }
-   ]
-  }
- },
- "squeeze_juice__original__0": {
-  "completed": null,
-  "split": {
-   "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:15:47Z",
-   "parts": [
-    {
-     "part": "part_00",
-     "name": "Reamer",
-     "surface_share": 0.358
-    },
-    {
-     "part": "part_01",
-     "name": "Feet",
-     "surface_share": 0.247
-    },
-    {
-     "part": "part_02",
-     "name": "Handle",
-     "surface_share": 0.041
-    },
-    {
-     "part": "part_03",
-     "name": "Strainer",
-     "surface_share": 0.0
-    },
-    {
-     "part": "part_04",
-     "name": "Juice bowl",
-     "surface_share": 0.296
-    },
-    {
-     "part": "part_05",
-     "name": "Pouring spout",
-     "surface_share": 0.054
-    }
-   ]
-  }
- },
- "squeeze_juice__remove__5": {
-  "completed": null,
-  "split": {
-   "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:16:06Z",
-   "parts": [
-    {
-     "part": "part_00",
-     "name": "Reaming cone",
-     "surface_share": 0.581
-    },
-    {
-     "part": "part_01",
-     "name": "Strainer base",
-     "surface_share": 0.419
+     "surface_share": 0.098
     }
    ]
   }
@@ -1385,42 +1215,42 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:31:40Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Retractable hose and sprayer",
-     "surface_share": 0.142
+     "surface_share": 0.191
     },
     {
      "part": "part_01",
      "name": "Solar panel",
-     "surface_share": 0.081
+     "surface_share": 0.111
     },
     {
      "part": "part_02",
      "name": "Watering controls and gauge",
-     "surface_share": 0.0
+     "surface_share": 0.031
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.158
+     "surface_share": 0.141
     },
     {
      "part": "part_04",
      "name": "Watering spout",
-     "surface_share": 0.076
+     "surface_share": 0.058
     },
     {
      "part": "part_05",
      "name": "Head",
-     "surface_share": 0.0
+     "surface_share": 0.03
     },
     {
      "part": "part_06",
      "name": "Water reservoir",
-     "surface_share": 0.542
+     "surface_share": 0.437
     }
    ]
   }
@@ -1429,12 +1259,12 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:16:13Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Handle",
-     "surface_share": 0.067
+     "surface_share": 0.093
     },
     {
      "part": "part_01",
@@ -1444,12 +1274,12 @@
     {
      "part": "part_02",
      "name": "Reservoir",
-     "surface_share": 0.795
+     "surface_share": 0.765
     },
     {
      "part": "part_03",
      "name": "Spout",
-     "surface_share": 0.1
+     "surface_share": 0.105
     }
    ]
   }
@@ -1458,32 +1288,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:16:32Z",
+   "updated": "2026-12-29T16:33:00Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spout",
-     "surface_share": 0.172
+     "surface_share": 0.118
     },
     {
      "part": "part_01",
      "name": "Sprinkler head",
-     "surface_share": 0.016
+     "surface_share": 0.025
     },
     {
      "part": "part_02",
      "name": "Fill lid",
-     "surface_share": 0.077
+     "surface_share": 0.084
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.229
+     "surface_share": 0.217
     },
     {
      "part": "part_04",
      "name": "Water reservoir",
-     "surface_share": 0.506
+     "surface_share": 0.556
     }
    ]
   }
@@ -1492,32 +1322,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:16:48Z",
+   "updated": "2026-12-29T16:33:01Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Sprinkler head",
-     "surface_share": 0.018
+     "surface_share": 0.038
     },
     {
      "part": "part_01",
      "name": "Filling lid",
-     "surface_share": 0.059
+     "surface_share": 0.068
     },
     {
      "part": "part_02",
      "name": "Spout",
-     "surface_share": 0.088
+     "surface_share": 0.072
     },
     {
      "part": "part_03",
      "name": "Handle",
-     "surface_share": 0.272
+     "surface_share": 0.264
     },
     {
      "part": "part_04",
      "name": "Water reservoir",
-     "surface_share": 0.562
+     "surface_share": 0.558
     }
    ]
   }
@@ -1526,32 +1356,32 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T15:17:02Z",
+   "updated": "2026-12-29T16:33:01Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Sprinkler head",
-     "surface_share": 0.026
+     "surface_share": 0.054
     },
     {
      "part": "part_01",
      "name": "Spout",
-     "surface_share": 0.101
+     "surface_share": 0.071
     },
     {
      "part": "part_02",
      "name": "Handle",
-     "surface_share": 0.216
+     "surface_share": 0.225
     },
     {
      "part": "part_03",
      "name": "Filling lid",
-     "surface_share": 0.064
+     "surface_share": 0.103
     },
     {
      "part": "part_04",
      "name": "Water reservoir",
-     "surface_share": 0.592
+     "surface_share": 0.548
     }
    ]
   }

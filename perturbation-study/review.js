@@ -15,6 +15,8 @@ const MESH_COLOR = 0x8f96a3;
 
 (async function () {
   const data = await fetch("stimuli.json", { cache: "no-cache" }).then((r) => r.json());
+  const EXCLUDED = ["squeeze_juice"];  // 2026-12-29: dropped from the project (nvrd/embodied/excluded_objects.json)
+  data.stimuli = data.stimuli.filter((s) => !EXCLUDED.includes(s.object));
   const adj = await fetch("adjudication_results.json", { cache: "no-cache" }).then((r) => r.json());  // which version is selected
   let available = [];
   try { available = await fetch("meshes.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])); } catch (e) {}
