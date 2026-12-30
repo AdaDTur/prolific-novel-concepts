@@ -153,17 +153,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T17:45:09Z",
+   "updated": "2026-12-30T21:40:03Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Grater",
-     "surface_share": 0.038
+     "surface_share": 0.06
     },
     {
      "part": "part_01",
      "name": "Slider",
-     "surface_share": 0.032
+     "surface_share": 0.028
     },
     {
      "part": "part_02",
@@ -178,7 +178,7 @@
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.378
+     "surface_share": 0.36
     }
    ]
   }
@@ -268,7 +268,7 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-29T17:34:20Z",
+   "updated": "2026-12-30T21:39:58Z",
    "parts": [
     {
      "part": "part_00",
@@ -288,17 +288,17 @@
     {
      "part": "part_03",
      "name": "Sifting compartment",
-     "surface_share": 0.105
+     "surface_share": 0.143
     },
     {
      "part": "part_04",
      "name": "Handle",
-     "surface_share": 0.337
+     "surface_share": 0.336
     },
     {
      "part": "part_05",
      "name": "Trowel blade",
-     "surface_share": 0.353
+     "surface_share": 0.316
     }
    ]
   }

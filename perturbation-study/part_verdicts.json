@@ -41,8 +41,8 @@
  },
  "cut_food__add__5|split": {
   "verdict": "needs_fix",
-  "note": "Let's directly edit this image to remove the grater from the object, and then re-mesh without that part.",
-  "at": "2026-12-30T21:25:44.869Z",
+  "note": "Added paint.",
+  "at": "2026-12-30T21:39:04.537Z",
   "mesh_updated": "2026-12-29T17:45:09Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
@@ -81,8 +81,8 @@
  },
  "dig_soil__add__5|split": {
   "verdict": "needs_fix",
-  "note": "All of it looks bad.",
-  "at": "2026-12-30T21:26:03.730Z",
+  "note": "Process the paint as for sifting compartment!",
+  "at": "2026-12-30T21:38:43.726Z",
   "mesh_updated": "2026-12-29T17:34:20Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
@@ -290,7 +290,7 @@
  "scoop_stir_soup__original__0|split": {
   "verdict": "good",
   "note": "",
-  "at": "2026-12-30T21:27:49.147Z",
+  "at": "2026-12-30T21:38:08.354Z",
   "mesh_updated": "2026-12-22T12:07:11Z",
   "source": "hand-drawn regions",
   "participant_id": "AD"
