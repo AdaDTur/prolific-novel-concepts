@@ -266,7 +266,7 @@
     clear(); list(); status.hidden = false; status.textContent = "Loading parts…";
     setPaint(false); P.strokes = []; drawStrokes();
     $("paint").hidden = mode !== "split";
-    new THREE.GLTFLoader().load(`meshes/parts/${name}__${mode}.glb`, (gltf) => {
+    new THREE.GLTFLoader().load(`meshes/parts/${name}__${mode}.glb?v=${encodeURIComponent((entry[mode] || {}).updated || "")}`, (gltf) => {
       if (token !== S.token) return;
       const root = gltf.scene;
       root.updateMatrixWorld(true);
