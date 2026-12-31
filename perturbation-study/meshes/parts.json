@@ -47,17 +47,17 @@
   "completed": null,
   "split": {
    "source": "hand-drawn regions",
-   "updated": "2026-12-22T14:38:35Z",
+   "updated": "2026-12-31T15:30:27Z",
    "parts": [
     {
      "part": "part_00",
      "name": "Spine",
-     "surface_share": 0.49
+     "surface_share": 0.435
     },
     {
      "part": "part_01",
      "name": "Teeth",
-     "surface_share": 0.51
+     "surface_share": 0.565
     }
    ]
   }
